@@ -3,13 +3,9 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-<<<<<<< HEAD
             <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/view/viewaccountBalanceandtransactionhistory.java</file>
-=======
-            <file>file:/D:/netbeans/Group-6_Banking_application/src/database/DatabaseConnection.java</file>
-            <file>file:/D:/netbeans/Group-6_Banking_application/src/database/MySqlConnection.java</file>
-            <file>file:/D:/netbeans/Group-6_Banking_application/src/group/pkg6_banking_application/Group6_Banking_application.java</file>
->>>>>>> b932e3c4b630e03b587c7e3c563adaf020927b12
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/database/DatabaseConnection.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/database/MySqlConnection.java</file>
         </group>
     </open-files>
 </project-private>
