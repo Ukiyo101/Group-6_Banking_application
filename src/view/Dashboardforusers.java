@@ -3,20 +3,65 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
 /**
  *
  * @author Asus
  */
-public class viewaccountBalanceandtransactionhistory extends javax.swing.JFrame {
+public class Dashboardforusers extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(viewaccountBalanceandtransactionhistory.class.getName());
-
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Dashboardforusers.class.getName());
+          private double balance = 50000.00;
+         private boolean balanceVisible = false;
+         private javax.swing.table.DefaultTableModel tableModel;
     /**
      * Creates new form viewaccountBalanceandtransactionhistory
      */
-    public viewaccountBalanceandtransactionhistory() {
+    public Dashboardforusers() {
         initComponents();
+         setLocationRelativeTo(null);
+      // Create a non-editable transaction history table
+tableModel = new javax.swing.table.DefaultTableModel(
+    new Object[]{"Transaction Name", "Amount"}, 0
+) {
+    @Override
+    public boolean isCellEditable(int row, int column) {
+        return false;
+    }
+};
+
+tableleval.setModel(tableModel);
+    amountleavel.setText("*************");
+
+    // Add sample transaction statements
+    tableModel.setRowCount(0);
+
+    tableModel.addRow(new Object[]{"Salary Received", "Rs. 50000"});
+    tableModel.addRow(new Object[]{"Mobile Recharge", "Rs. 200"});
+    tableModel.addRow(new Object[]{"Shopping", "Rs. 1500"});
+
+    // Connect buttons
+    fundtransferbutton.addActionListener(e -> transferMoney());
+
+    Viewallbutton.addActionListener(e -> showAllTransactions());
+
+    transactioncategorizationbutton.addActionListener(
+        e -> showCategories()
+    );
+
+    SurchiconButton.addActionListener(e -> searchTransaction());
+
+    notifacationButton.addActionListener(e ->
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "You have no new notifications."
+        )
+    );
+
+    scanebutton.addActionListener(e ->
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "Scan feature is working successfully!"
+        )
+       );
+      updateBalance();
     }
 
     /**
@@ -162,14 +207,23 @@ public class viewaccountBalanceandtransactionhistory extends javax.swing.JFrame 
 
     private void FundtransferbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FundtransferbuttonActionPerformed
         // TODO add your handling code here:
+         transferMoney();
     }//GEN-LAST:event_FundtransferbuttonActionPerformed
 
     private void loanbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loanbuttonActionPerformed
         // TODO add your handling code here:
+         javax.swing.JOptionPane.showMessageDialog(
+        this,
+        "Loan Application\n\n"
+        + "Your loan section is working successfully!"
+       );
     }//GEN-LAST:event_loanbuttonActionPerformed
 
     private void iconeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_iconeButtonActionPerformed
         // TODO add your handling code here:
+        balanceVisible = !balanceVisible;
+
+        updateBalance();
     }//GEN-LAST:event_iconeButtonActionPerformed
 
     /**
@@ -194,7 +248,7 @@ public class viewaccountBalanceandtransactionhistory extends javax.swing.JFrame 
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new viewaccountBalanceandtransactionhistory().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Dashboardforusers().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -224,4 +278,152 @@ public class viewaccountBalanceandtransactionhistory extends javax.swing.JFrame 
     private javax.swing.JLabel transactioncategorizationlogoleval;
     private javax.swing.JLabel userimageleval;
     // End of variables declaration//GEN-END:variables
+     
+private void updateBalance() {
+    if (balanceVisible) {
+        amountleavel.setText(String.format("Rs. %.2f", balance));
+    } else {
+        amountleavel.setText("*************");
+    }
 }
+
+private void transferMoney() {
+
+    String receiver = javax.swing.JOptionPane.showInputDialog(
+        this, "Enter Receiver Name:"
+    );
+
+    if (receiver == null || receiver.trim().isEmpty()) {
+        return;
+    }
+
+    String input = javax.swing.JOptionPane.showInputDialog(
+        this, "Enter Transfer Amount:"
+    );
+
+    if (input == null) {
+        return;
+    }
+
+    try {
+        double amount = Double.parseDouble(input);
+
+        if (amount <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Please enter a valid amount!"
+            );
+            return;
+        }
+
+        if (amount > balance) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Insufficient Balance!"
+            );
+            return;
+        }
+
+        balance -= amount;
+
+        tableModel.addRow(new Object[]{
+            "Transfer to " + receiver,
+            String.format("Rs. %.2f", amount)
+        });
+
+        updateBalance();
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Fund Transfer Successful!\n\n"
+            + "Receiver: " + receiver
+            + "\nAmount: Rs. " + amount
+            + "\nRemaining Balance: Rs. " + balance
+        );
+
+    } catch (NumberFormatException e) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "Please enter a valid number!"
+        );
+    }
+   }
+  
+private void showCategories() {
+
+    String[] categories = {
+        "Food",
+        "Shopping",
+        "Education",
+        "Transport",
+        "Bills",
+        "Other"
+    };
+
+    javax.swing.JOptionPane.showMessageDialog(
+        this,
+        "Transaction Categories:\n\n"
+        + String.join("\n", categories),
+        "Transaction Categorization",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE
+    );
+}
+
+
+private void showAllTransactions() {
+
+    if (tableleval.getRowSorter() != null) {
+        javax.swing.table.TableRowSorter<?> sorter =
+            (javax.swing.table.TableRowSorter<?>) tableleval.getRowSorter();
+
+        sorter.setRowFilter(null);
+    }
+
+    javax.swing.JOptionPane.showMessageDialog(
+        this,
+        "Total Transactions: " + tableModel.getRowCount(),
+        "Easy History",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE
+    );
+}
+
+private void searchTransaction() {
+
+    String search = javax.swing.JOptionPane.showInputDialog(
+        this,
+        "Enter transaction name to search:"
+    );
+
+    if (search == null) {
+        return;
+    }
+
+    search = search.trim();
+
+    javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel>
+        sorter = new javax.swing.table.TableRowSorter<>(tableModel);
+
+    tableleval.setRowSorter(sorter);
+
+    if (search.isEmpty()) {
+        sorter.setRowFilter(null);
+        return;
+    }
+
+    sorter.setRowFilter(
+        javax.swing.RowFilter.regexFilter(
+            "(?i)" + java.util.regex.Pattern.quote(search)
+        )
+    );
+
+    if (tableleval.getRowCount() == 0) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "No matching transaction found!"
+        );
+    }
+}
+
+}
+      
+
+
+
