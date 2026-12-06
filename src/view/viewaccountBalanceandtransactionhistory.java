@@ -28,172 +28,72 @@ public class viewaccountBalanceandtransactionhistory extends javax.swing.JFrame 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        GoodMorninguserlevel = new javax.swing.JLabel();
-        AccountBalanceandtransactionHistorylevel = new javax.swing.JLabel();
-        jPanel4 = new javax.swing.JPanel();
-        totalavilablebalancelevel = new javax.swing.JLabel();
-        NRPLEVEL = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
-        Currentlevel = new javax.swing.JLabel();
-        NRP1leval = new javax.swing.JLabel();
-        jPanel7 = new javax.swing.JPanel();
-        Depositleval = new javax.swing.JLabel();
-        NRP2leval = new javax.swing.JLabel();
-        resenttransactionsleval = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        NRP3leval = new javax.swing.JTable();
-        viewalltransactions = new javax.swing.JButton();
+        userimageleval = new javax.swing.JLabel();
+        hiuserleval = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        Savingleval = new javax.swing.JLabel();
-        NRPleval = new javax.swing.JLabel();
-
-        jLabel2.setText("jLabel2");
-
-        jLabel3.setText("jLabel3");
-
-        jLabel4.setText("jLabel4");
-
-        jLabel5.setText("jLabel5");
-
-        jLabel6.setText("jLabel6");
-
-        jLabel7.setText("jLabel7");
+        UserAccountleval = new javax.swing.JLabel();
+        AvaliableBalanceleval = new javax.swing.JLabel();
+        nrpleval = new javax.swing.JLabel();
+        amountleavel = new javax.swing.JLabel();
+        EasyBalanceleval = new javax.swing.JLabel();
+        Easyhistoryleval = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tableleval = new javax.swing.JTable();
+        Fundtransferbutton = new javax.swing.JButton();
+        scanebutton = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        iconeButton = new javax.swing.JButton();
+        SurchiconButton = new javax.swing.JButton();
+        notifacationButton = new javax.swing.JButton();
+        logofundtransferleval = new javax.swing.JLabel();
+        transactioncategorizationlogoleval = new javax.swing.JLabel();
+        logoofloanleval = new javax.swing.JLabel();
+        logoofviewallleval = new javax.swing.JLabel();
+        fundtransferbutton = new javax.swing.JButton();
+        loanbutton = new javax.swing.JButton();
+        transactioncategorizationbutton = new javax.swing.JButton();
+        Viewallbutton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(780, 680));
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        userimageleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hi usre.png"))); // NOI18N
+        userimageleval.setText("jLabel2");
+        getContentPane().add(userimageleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 70, 60));
 
-        jPanel3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jPanel3.setForeground(new java.awt.Color(204, 204, 204));
+        hiuserleval.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        hiuserleval.setText("Hi User");
+        getContentPane().add(hiuserleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 80, -1));
 
-        GoodMorninguserlevel.setText("Good Morning User");
+        jPanel2.setBackground(new java.awt.Color(51, 204, 255));
+        jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addComponent(GoodMorninguserlevel, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 12, Short.MAX_VALUE))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(GoodMorninguserlevel, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
+        UserAccountleval.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        UserAccountleval.setText("User A/C");
+        jPanel2.add(UserAccountleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 120, -1));
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 170, 40));
+        AvaliableBalanceleval.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        AvaliableBalanceleval.setText("Avaliable Balance");
+        jPanel2.add(AvaliableBalanceleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 60, -1, -1));
 
-        AccountBalanceandtransactionHistorylevel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        AccountBalanceandtransactionHistorylevel.setText("Account Balance & Transaction History");
-        jPanel1.add(AccountBalanceandtransactionHistorylevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, 260, 20));
+        nrpleval.setText("NRP");
+        jPanel2.add(nrpleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 0, 50, 20));
 
-        jPanel4.setBackground(new java.awt.Color(51, 0, 153));
-        jPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jPanel4.setForeground(new java.awt.Color(255, 255, 255));
+        amountleavel.setText("*************");
+        jPanel2.add(amountleavel, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 40, -1, -1));
 
-        totalavilablebalancelevel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        totalavilablebalancelevel.setForeground(new java.awt.Color(255, 255, 255));
-        totalavilablebalancelevel.setText("TOTAL AVALIABLEBALANCE");
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 340, 760, 90));
 
-        NRPLEVEL.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        NRPLEVEL.setForeground(new java.awt.Color(255, 255, 255));
-        NRPLEVEL.setText("NRP ********");
+        EasyBalanceleval.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        EasyBalanceleval.setText("Easy Balance");
+        getContentPane().add(EasyBalanceleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, -1, -1));
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(totalavilablebalancelevel, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(NRPLEVEL, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(490, Short.MAX_VALUE))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(totalavilablebalancelevel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(NRPLEVEL)
-                .addGap(44, 44, 44))
-        );
+        Easyhistoryleval.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Easyhistoryleval.setText("Easy History");
+        getContentPane().add(Easyhistoryleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 460, 120, -1));
 
-        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 130, 750, 70));
-
-        jPanel6.setBackground(new java.awt.Color(204, 204, 255));
-        jPanel6.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-
-        Currentlevel.setText("Current");
-
-        NRP1leval.setText("NRP ********");
-
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(Currentlevel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(NRP1leval, javax.swing.GroupLayout.DEFAULT_SIZE, 76, Short.MAX_VALUE))
-                .addContainerGap(124, Short.MAX_VALUE))
-        );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addComponent(Currentlevel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(NRP1leval))
-        );
-
-        jPanel1.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 230, 210, 50));
-
-        jPanel7.setBackground(new java.awt.Color(204, 204, 255));
-        jPanel7.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-
-        Depositleval.setText("Deposits");
-
-        NRP2leval.setText("NRP ********");
-
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Depositleval, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(NRP2leval, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(144, Short.MAX_VALUE))
-        );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addComponent(Depositleval)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(NRP2leval))
-        );
-
-        jPanel1.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 230, 230, 40));
-
-        resenttransactionsleval.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        resenttransactionsleval.setText("RESENT TRANSACTIONS");
-        jPanel1.add(resenttransactionsleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 320, -1, -1));
-
-        NRP3leval.setModel(new javax.swing.table.DefaultTableModel(
+        tableleval.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null},
                 {null, null},
@@ -201,63 +101,76 @@ public class viewaccountBalanceandtransactionhistory extends javax.swing.JFrame 
                 {null, null}
             },
             new String [] {
-                "NAME", "NRP"
+                "name", "amount"
             }
         ));
-        jScrollPane1.setViewportView(NRP3leval);
+        jScrollPane1.setViewportView(tableleval);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 760, 180));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 490, 760, 120));
 
-        viewalltransactions.setBackground(new java.awt.Color(0, 0, 153));
-        viewalltransactions.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        viewalltransactions.setForeground(new java.awt.Color(255, 255, 255));
-        viewalltransactions.setText("View All Transactions");
-        jPanel1.add(viewalltransactions, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 610, 770, -1));
+        Fundtransferbutton.setBackground(new java.awt.Color(102, 255, 255));
+        Fundtransferbutton.setText("Fund Transfer");
+        Fundtransferbutton.addActionListener(this::FundtransferbuttonActionPerformed);
+        getContentPane().add(Fundtransferbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 650, -1, -1));
 
-        jPanel2.setBackground(new java.awt.Color(204, 204, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        scanebutton.setBackground(new java.awt.Color(102, 255, 255));
+        scanebutton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        scanebutton.setText("Scane");
+        getContentPane().add(scanebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 650, -1, -1));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 310, -1, -1));
 
-        Savingleval.setText("Saving");
+        iconeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/eye.png"))); // NOI18N
+        iconeButton.setText("jButton1");
+        iconeButton.addActionListener(this::iconeButtonActionPerformed);
+        getContentPane().add(iconeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 20, 80, 60));
 
-        NRPleval.setText("NRP *******");
+        SurchiconButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/surchicon.png"))); // NOI18N
+        SurchiconButton.setText("jButton1");
+        getContentPane().add(SurchiconButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 20, 70, 60));
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Savingleval, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(NRPleval, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(121, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(Savingleval)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 8, Short.MAX_VALUE)
-                .addComponent(NRPleval))
-        );
+        notifacationButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/notification.png"))); // NOI18N
+        notifacationButton.setText("jButton1");
+        getContentPane().add(notifacationButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 20, 80, 60));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 200, 50));
+        logofundtransferleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fundtransfer.png"))); // NOI18N
+        getContentPane().add(logofundtransferleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 130, -1, -1));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 817, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 12, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 680, Short.MAX_VALUE)
-        );
+        transactioncategorizationlogoleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/transaction.png"))); // NOI18N
+        getContentPane().add(transactioncategorizationlogoleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 120, -1, -1));
+
+        logoofloanleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/loan.png"))); // NOI18N
+        getContentPane().add(logoofloanleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 120, -1, -1));
+
+        logoofviewallleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/viewall.png"))); // NOI18N
+        getContentPane().add(logoofviewallleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 100, -1, -1));
+
+        fundtransferbutton.setText("Fund Transfer");
+        getContentPane().add(fundtransferbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 220, -1, -1));
+
+        loanbutton.setText("Loan");
+        loanbutton.addActionListener(this::loanbuttonActionPerformed);
+        getContentPane().add(loanbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 210, -1, -1));
+
+        transactioncategorizationbutton.setText(" Transaction Categorization");
+        getContentPane().add(transactioncategorizationbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 210, 180, -1));
+
+        Viewallbutton.setText("View All");
+        getContentPane().add(Viewallbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 220, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void FundtransferbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FundtransferbuttonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_FundtransferbuttonActionPerformed
+
+    private void loanbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loanbuttonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_loanbuttonActionPerformed
+
+    private void iconeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_iconeButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_iconeButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -285,31 +198,30 @@ public class viewaccountBalanceandtransactionhistory extends javax.swing.JFrame 
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel AccountBalanceandtransactionHistorylevel;
-    private javax.swing.JLabel Currentlevel;
-    private javax.swing.JLabel Depositleval;
-    private javax.swing.JLabel GoodMorninguserlevel;
-    private javax.swing.JLabel NRP1leval;
-    private javax.swing.JLabel NRP2leval;
-    private javax.swing.JTable NRP3leval;
-    private javax.swing.JLabel NRPLEVEL;
-    private javax.swing.JLabel NRPleval;
-    private javax.swing.JLabel Savingleval;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel AvaliableBalanceleval;
+    private javax.swing.JLabel EasyBalanceleval;
+    private javax.swing.JLabel Easyhistoryleval;
+    private javax.swing.JButton Fundtransferbutton;
+    private javax.swing.JButton SurchiconButton;
+    private javax.swing.JLabel UserAccountleval;
+    private javax.swing.JButton Viewallbutton;
+    private javax.swing.JLabel amountleavel;
+    private javax.swing.JButton fundtransferbutton;
+    private javax.swing.JLabel hiuserleval;
+    private javax.swing.JButton iconeButton;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel resenttransactionsleval;
-    private javax.swing.JLabel totalavilablebalancelevel;
-    private javax.swing.JButton viewalltransactions;
+    private javax.swing.JButton loanbutton;
+    private javax.swing.JLabel logofundtransferleval;
+    private javax.swing.JLabel logoofloanleval;
+    private javax.swing.JLabel logoofviewallleval;
+    private javax.swing.JButton notifacationButton;
+    private javax.swing.JLabel nrpleval;
+    private javax.swing.JButton scanebutton;
+    private javax.swing.JTable tableleval;
+    private javax.swing.JButton transactioncategorizationbutton;
+    private javax.swing.JLabel transactioncategorizationlogoleval;
+    private javax.swing.JLabel userimageleval;
     // End of variables declaration//GEN-END:variables
 }
