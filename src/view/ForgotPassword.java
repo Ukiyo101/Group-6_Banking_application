@@ -15,10 +15,43 @@ public class ForgotPassword extends javax.swing.JFrame {
     /**
      * Creates new form ForgotPassword
      */
+        /**
+     * Creates new form ForgotPassword
+     */
     public ForgotPassword() {
         initComponents();
+
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+        jLabel1.setText("<html>Enter your registered email address and<br>we'll send you a link to reset your password.</html>");
+
+        backtologin.addActionListener(e -> {
+            // new Login().setVisible(true);
+            this.dispose();
+        });
+
+        back.addActionListener(e -> this.dispose());
+
+        enteryouremailaddress.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (enteryouremailaddress.getText().equals("Enter your email address")) {
+                    enteryouremailaddress.setText("");
+                    enteryouremailaddress.setForeground(java.awt.Color.BLACK);
+                }
+            }
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (enteryouremailaddress.getText().trim().isEmpty()) {
+                    enteryouremailaddress.setText("Enter your email address");
+                    enteryouremailaddress.setForeground(new java.awt.Color(102, 102, 102));
+                }
+            }
+        });
     }
 
+    /**
+     * This method is called from within the constructor to initialize the form.
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,117 +61,155 @@ public class ForgotPassword extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        sendresetlink = new javax.swing.JButton();
         forgotpassword = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         emailaddress = new javax.swing.JLabel();
         enteryouremailaddress = new javax.swing.JTextField();
-        sentresetlink = new javax.swing.JButton();
         backtologin = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        codefield = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        back = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        sendresetlink.setBackground(new java.awt.Color(51, 102, 255));
+        sendresetlink.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        sendresetlink.setForeground(new java.awt.Color(255, 255, 255));
+        sendresetlink.setText("Send reset link");
+        sendresetlink.addActionListener(this::sendresetlinkActionPerformed);
+        getContentPane().add(sendresetlink, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 590, 460, 58));
 
         forgotpassword.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         forgotpassword.setText("Forgot password ?");
+        forgotpassword.setPreferredSize(new java.awt.Dimension(441, 32));
+        getContentPane().add(forgotpassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 290, 225, -1));
 
         jLabel1.setForeground(new java.awt.Color(102, 102, 102));
         jLabel1.setText("Enter your registered email address and \nwe'll send you a link to reset your password.");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 350, 490, -1));
 
         emailaddress.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         emailaddress.setText("Email address");
+        getContentPane().add(emailaddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 410, 186, 30));
 
         enteryouremailaddress.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         enteryouremailaddress.setForeground(new java.awt.Color(102, 102, 102));
         enteryouremailaddress.setText("Enter your email address");
-
-        sentresetlink.setBackground(new java.awt.Color(51, 102, 255));
-        sentresetlink.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        sentresetlink.setForeground(new java.awt.Color(255, 255, 255));
-        sentresetlink.setText("Sent reset link");
-        sentresetlink.addActionListener(this::sentresetlinkActionPerformed);
+        enteryouremailaddress.addActionListener(this::enteryouremailaddressActionPerformed);
+        getContentPane().add(enteryouremailaddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 470, 379, 36));
 
         backtologin.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         backtologin.setForeground(new java.awt.Color(51, 102, 255));
         backtologin.setText("Back to log in");
+        getContentPane().add(backtologin, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 670, -1, 30));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 466, Short.MAX_VALUE)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(enteryouremailaddress, javax.swing.GroupLayout.PREFERRED_SIZE, 379, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(emailaddress, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(forgotpassword, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(0, 0, Short.MAX_VALUE))))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(59, 59, 59)
-                        .addComponent(sentresetlink, javax.swing.GroupLayout.PREFERRED_SIZE, 359, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(176, 176, 176)
-                .addComponent(backtologin)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo no bg.png"))); // NOI18N
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 110, 390, 100));
+
+        codefield.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        codefield.setForeground(new java.awt.Color(102, 102, 102));
+        codefield.setText("Code  field");
+        codefield.addActionListener(this::codefieldActionPerformed);
+        getContentPane().add(codefield, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 530, 380, 30));
+
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Bank card.png"))); // NOI18N
+        jLabel6.setText("jLabel6");
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 110, 220, -1));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Chart.png"))); // NOI18N
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 630, 250, -1));
+
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Shield.png"))); // NOI18N
+        getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 110, -1, -1));
+
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/arrow.png"))); // NOI18N
+        getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 90, 30, 20));
+
+        back.setText("Back");
+        getContentPane().add(back, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 90, -1, -1));
+
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector (1).png"))); // NOI18N
+        jLabel5.setText("jLabel5");
+        jLabel5.setMaximumSize(new java.awt.Dimension(1280, 800));
+        jLabel5.setPreferredSize(new java.awt.Dimension(1280, 800));
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 70, 980, -1));
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(forgotpassword)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel1)
-                .addGap(31, 31, 31)
-                .addComponent(emailaddress, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(enteryouremailaddress, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(44, 44, 44)
-                .addComponent(sentresetlink, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(backtologin)
-                .addContainerGap(34, Short.MAX_VALUE))
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jLabel2.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setText("No longer have access to your email? Contact support");
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(17, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(15, 15, 15))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(14, Short.MAX_VALUE))
-        );
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(565, 255, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void sentresetlinkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sentresetlinkActionPerformed
+    private void sendresetlinkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sendresetlinkActionPerformed
+              String email = enteryouremailaddress.getText().trim();
+
+        if (email.isEmpty() || email.equals("Enter your email address")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter your email address.",
+                    "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (!email.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid email address.",
+                    "Invalid Email", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String token = java.util.UUID.randomUUID().toString();
+
+        sendresetlink.setEnabled(false);
+        new javax.swing.SwingWorker<Boolean, Void>() {
+            @Override
+            protected Boolean doInBackground() {
+                try {
+                    Thread.sleep(1000); // simulates sending the email
+                    return true;
+                } catch (Exception ex) {
+                    return false;
+                }
+            }
+
+            @Override
+            protected void done() {
+                sendresetlink.setEnabled(true);
+                try {
+                    if (get()) {
+                        javax.swing.JOptionPane.showMessageDialog(ForgotPassword.this,
+                                "A reset link has been sent to " + email);
+                    } else {
+                        javax.swing.JOptionPane.showMessageDialog(ForgotPassword.this,
+                                "Failed to send email. Try again.", "Error",
+                                javax.swing.JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (Exception ignored) {}
+            }
+        }.execute();
+    }//GEN-LAST:event_sendresetlinkActionPerformed
+
+    private void enteryouremailaddressActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_enteryouremailaddressActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_sentresetlinkActionPerformed
+    }//GEN-LAST:event_enteryouremailaddressActionPerformed
+
+    private void codefieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_codefieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_codefieldActionPerformed
 
     /**
      * @param args the command line arguments
@@ -166,13 +237,20 @@ public class ForgotPassword extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton back;
     private javax.swing.JButton backtologin;
+    private javax.swing.JTextField codefield;
     private javax.swing.JLabel emailaddress;
     private javax.swing.JTextField enteryouremailaddress;
     private javax.swing.JLabel forgotpassword;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JButton sentresetlink;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JButton sendresetlink;
     // End of variables declaration//GEN-END:variables
 }
