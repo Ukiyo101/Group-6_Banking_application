@@ -18,7 +18,7 @@ public class MySqlConnection implements DatabaseConnection {
         try{
             String database = "banking application";
             String username = "root";
-            String password = "Orekihyouk@#123";
+            String password = "hello123";
             Connection connection;
             connection = DriverManager.getConnection(
             "jdbc:mysql://localhost:3306/"+database, username, password);
