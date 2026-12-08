@@ -44,6 +44,13 @@ public class mobileutilitybillpayament extends javax.swing.JFrame {
         froudalertsbutton = new javax.swing.JButton();
         billpayamentsleval = new javax.swing.JLabel();
         paymobileandutilitybillsinafewtapslevel = new javax.swing.JLabel();
+        mobilerechargebutton = new javax.swing.JButton();
+        electricitybutton = new javax.swing.JButton();
+        waterbutton = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -158,12 +165,53 @@ public class mobileutilitybillpayament extends javax.swing.JFrame {
         paymobileandutilitybillsinafewtapslevel.setText("pay  mobile  and utility bills in a few taps");
         getContentPane().add(paymobileandutilitybillsinafewtapslevel, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 80, 270, -1));
 
+        mobilerechargebutton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        mobilerechargebutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-phone.png"))); // NOI18N
+        mobilerechargebutton.setText("Mobile Recharge");
+        mobilerechargebutton.addActionListener(this::mobilerechargebuttonActionPerformed);
+        getContentPane().add(mobilerechargebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 130, 290, 60));
+
+        electricitybutton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        electricitybutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-zap.png"))); // NOI18N
+        electricitybutton.setText("  Electricity");
+        electricitybutton.addActionListener(this::electricitybuttonActionPerformed);
+        getContentPane().add(electricitybutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 130, 280, 60));
+
+        waterbutton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        waterbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-drop.png"))); // NOI18N
+        waterbutton.setText("   Water");
+        getContentPane().add(waterbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 130, 280, 60));
+
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-wifi.png"))); // NOI18N
+        jButton1.setText("  Internet");
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 250, 280, 60));
+
+        jButton2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-monitor.png"))); // NOI18N
+        jButton2.setText("  TV");
+        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 250, 280, 60));
+
+        jButton3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-shield.png"))); // NOI18N
+        jButton3.setText("  Insurence");
+        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 250, 280, 60));
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 400, -1, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void notificationsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationsbuttonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_notificationsbuttonActionPerformed
+
+    private void mobilerechargebuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mobilerechargebuttonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mobilerechargebuttonActionPerformed
+
+    private void electricitybuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_electricitybuttonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_electricitybuttonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -196,16 +244,23 @@ public class mobileutilitybillpayament extends javax.swing.JFrame {
     private javax.swing.JButton billsbutton;
     private javax.swing.JButton cardbutton;
     private javax.swing.JButton dipositsbutton;
+    private javax.swing.JButton electricitybutton;
     private javax.swing.JButton froudalertsbutton;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JButton locatorbutton;
     private javax.swing.JButton logoutbutton;
+    private javax.swing.JButton mobilerechargebutton;
     private javax.swing.JButton notificationsbutton;
     private javax.swing.JLabel paymobileandutilitybillsinafewtapslevel;
     private javax.swing.JButton qrpaybutton;
     private javax.swing.JButton securitybutton;
     private javax.swing.JButton ststmentsbutton;
     private javax.swing.JButton supportbutton;
+    private javax.swing.JButton waterbutton;
     // End of variables declaration//GEN-END:variables
 }
