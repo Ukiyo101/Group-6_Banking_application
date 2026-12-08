@@ -100,6 +100,7 @@ tableleval.setModel(tableModel);
         Viewallbutton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         userimageleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hi usre.png"))); // NOI18N
@@ -108,9 +109,9 @@ tableleval.setModel(tableModel);
 
         hiuserleval.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         hiuserleval.setText("Hi User");
-        getContentPane().add(hiuserleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 80, -1));
+        getContentPane().add(hiuserleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 80, -1));
 
-        jPanel2.setBackground(new java.awt.Color(51, 204, 255));
+        jPanel2.setBackground(new java.awt.Color(51, 102, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -128,15 +129,15 @@ tableleval.setModel(tableModel);
         amountleavel.setText("*************");
         jPanel2.add(amountleavel, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 40, -1, -1));
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 340, 760, 90));
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 760, 110));
 
         EasyBalanceleval.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        EasyBalanceleval.setText("Easy Balance");
-        getContentPane().add(EasyBalanceleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, -1, -1));
+        EasyBalanceleval.setText("Balance");
+        getContentPane().add(EasyBalanceleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, -1, -1));
 
         Easyhistoryleval.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        Easyhistoryleval.setText("Easy History");
-        getContentPane().add(Easyhistoryleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 460, 120, -1));
+        Easyhistoryleval.setText("History");
+        getContentPane().add(Easyhistoryleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 430, 120, -1));
 
         tableleval.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -151,16 +152,16 @@ tableleval.setModel(tableModel);
         ));
         jScrollPane1.setViewportView(tableleval);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 490, 760, 120));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 470, 760, 120));
 
-        Fundtransferbutton.setBackground(new java.awt.Color(102, 255, 255));
+        Fundtransferbutton.setBackground(new java.awt.Color(51, 102, 255));
         Fundtransferbutton.setText("Fund Transfer");
         Fundtransferbutton.addActionListener(this::FundtransferbuttonActionPerformed);
         getContentPane().add(Fundtransferbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 650, -1, -1));
 
-        scanebutton.setBackground(new java.awt.Color(102, 255, 255));
+        scanebutton.setBackground(new java.awt.Color(51, 102, 255));
         scanebutton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        scanebutton.setText("Scane");
+        scanebutton.setText("Scan");
         getContentPane().add(scanebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 650, -1, -1));
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 310, -1, -1));
 
@@ -170,37 +171,36 @@ tableleval.setModel(tableModel);
         getContentPane().add(iconeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 20, 80, 60));
 
         SurchiconButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/surchicon.png"))); // NOI18N
-        SurchiconButton.setText("jButton1");
+        SurchiconButton.setBorder(null);
         getContentPane().add(SurchiconButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 20, 70, 60));
 
         notifacationButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/notification.png"))); // NOI18N
-        notifacationButton.setText("jButton1");
-        getContentPane().add(notifacationButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 20, 80, 60));
+        getContentPane().add(notifacationButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 20, 80, 60));
 
         logofundtransferleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fundtransfer.png"))); // NOI18N
-        getContentPane().add(logofundtransferleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 130, -1, -1));
+        getContentPane().add(logofundtransferleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 150, -1, -1));
 
         transactioncategorizationlogoleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/transaction.png"))); // NOI18N
-        getContentPane().add(transactioncategorizationlogoleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 120, -1, -1));
+        getContentPane().add(transactioncategorizationlogoleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 150, -1, 70));
 
         logoofloanleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/loan.png"))); // NOI18N
-        getContentPane().add(logoofloanleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 120, -1, -1));
+        getContentPane().add(logoofloanleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 150, -1, 70));
 
         logoofviewallleval.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/viewall.png"))); // NOI18N
-        getContentPane().add(logoofviewallleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 100, -1, -1));
+        getContentPane().add(logoofviewallleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 140, -1, 90));
 
         fundtransferbutton.setText("Fund Transfer");
-        getContentPane().add(fundtransferbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 220, -1, -1));
+        getContentPane().add(fundtransferbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 230, -1, -1));
 
         loanbutton.setText("Loan");
         loanbutton.addActionListener(this::loanbuttonActionPerformed);
-        getContentPane().add(loanbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 210, -1, -1));
+        getContentPane().add(loanbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 230, -1, -1));
 
         transactioncategorizationbutton.setText(" Transaction Categorization");
-        getContentPane().add(transactioncategorizationbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 210, 180, -1));
+        getContentPane().add(transactioncategorizationbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 230, 180, -1));
 
         Viewallbutton.setText("View All");
-        getContentPane().add(Viewallbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 220, -1, -1));
+        getContentPane().add(Viewallbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 240, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
