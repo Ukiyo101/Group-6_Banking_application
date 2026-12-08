@@ -28,161 +28,104 @@ public class Login extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        logo = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jPasswordField1 = new javax.swing.JPasswordField();
-        jLabel5 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jLabel6 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        mainPanel = new javax.swing.JPanel();
+        email = new javax.swing.JLabel();
+        emailFeild = new javax.swing.JTextField();
+        password = new javax.swing.JLabel();
+        passwordField = new javax.swing.JPasswordField();
+        forgotPassword = new javax.swing.JLabel();
+        loginButton = new javax.swing.JButton();
+        goodmorningUser = new javax.swing.JLabel();
+        welcomeBack = new javax.swing.JLabel();
+        logo = new javax.swing.JLabel();
+        bankCard = new javax.swing.JLabel();
+        sheild = new javax.swing.JLabel();
+        chart = new javax.swing.JLabel();
+        donthavelogin = new javax.swing.JLabel();
+        KYCButton = new javax.swing.JButton();
+        backgroung = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(229, 233, 246));
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 54)); // NOI18N
-        jLabel1.setText("Good morning, User");
+        mainPanel.setBackground(new java.awt.Color(255, 255, 255));
+        mainPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        mainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jLabel2.setText("Welcome back!");
+        email.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 18)); // NOI18N
+        email.setText("Email");
+        mainPanel.add(email, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, -1, -1));
 
-        logo.setBackground(new java.awt.Color(153, 204, 255));
-        logo.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        logo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        emailFeild.setBackground(new java.awt.Color(224, 224, 224));
+        mainPanel.add(emailFeild, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 71, 594, 61));
 
-        javax.swing.GroupLayout logoLayout = new javax.swing.GroupLayout(logo);
-        logo.setLayout(logoLayout);
-        logoLayout.setHorizontalGroup(
-            logoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 532, Short.MAX_VALUE)
-        );
-        logoLayout.setVerticalGroup(
-            logoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 230, Short.MAX_VALUE)
-        );
+        password.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 18)); // NOI18N
+        password.setText("Password");
+        mainPanel.add(password, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 160, -1, -1));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        passwordField.setBackground(new java.awt.Color(215, 215, 215));
+        passwordField.setText("jPasswordField1");
+        mainPanel.add(passwordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 191, 594, 63));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel3.setText("Email");
+        forgotPassword.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        forgotPassword.setForeground(new java.awt.Color(31, 79, 216));
+        forgotPassword.setText("Forgot password?");
+        mainPanel.add(forgotPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(526, 272, -1, -1));
 
-        jTextField1.setBackground(new java.awt.Color(204, 204, 204));
+        loginButton.setBackground(new java.awt.Color(31, 79, 216));
+        loginButton.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 24)); // NOI18N
+        loginButton.setForeground(new java.awt.Color(255, 255, 255));
+        loginButton.setText("Login");
+        loginButton.addActionListener(this::loginButtonActionPerformed);
+        mainPanel.add(loginButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 298, 594, 63));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel4.setText("Password");
+        getContentPane().add(mainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(576, 192, 670, 460));
 
-        jPasswordField1.setBackground(new java.awt.Color(204, 204, 204));
-        jPasswordField1.setText("jPasswordField1");
+        goodmorningUser.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 54)); // NOI18N
+        goodmorningUser.setText("Good morning, User");
+        getContentPane().add(goodmorningUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 190, -1, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(51, 51, 255));
-        jLabel5.setText("Forgot password?");
+        welcomeBack.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 24)); // NOI18N
+        welcomeBack.setText("Welcome back!");
+        getContentPane().add(welcomeBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 270, -1, -1));
 
-        jButton1.setBackground(new java.awt.Color(31, 79, 216));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Login");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        logo.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\Screenshot 2026-12-06 223532.png")); // NOI18N
+        logo.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        getContentPane().add(logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, 480, -1));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(39, 39, 39)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jLabel5)
-                        .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jPasswordField1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 594, Short.MAX_VALUE)
-                        .addComponent(jButton1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.LEADING)))
-                .addContainerGap(21, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(39, 39, 39)
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(138, Short.MAX_VALUE))
-        );
+        bankCard.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\Bank card.png")); // NOI18N
+        getContentPane().add(bankCard, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 29, -1, -1));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jLabel6.setText("Don't have login ?");
+        sheild.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\Shield.png")); // NOI18N
+        getContentPane().add(sheild, new org.netbeans.lib.awtextra.AbsoluteConstraints(1090, 20, -1, -1));
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jButton2.setText("Register with KYC");
-        jButton2.setAlignmentY(0.0F);
-        jButton2.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(31, 79, 216)));
+        chart.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\Chart.png")); // NOI18N
+        getContentPane().add(chart, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 530, -1, -1));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(111, 111, 111)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(100, 100, 100))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(36, 36, 36)
-                        .addComponent(jLabel6)))
-                .addGap(612, 612, 612))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel2)
-                        .addGap(18, 18, 18)
-                        .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(42, 42, 42)
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(180, 180, 180)
-                .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton2)
-                .addContainerGap(390, Short.MAX_VALUE))
-        );
+        donthavelogin.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 12)); // NOI18N
+        donthavelogin.setText("Don't have login ?");
+        getContentPane().add(donthavelogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 720, -1, -1));
+
+        KYCButton.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        KYCButton.setText("Register with KYC");
+        KYCButton.addActionListener(this::KYCButtonActionPerformed);
+        getContentPane().add(KYCButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 740, -1, -1));
+
+        backgroung.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Gradient.png"))); // NOI18N
+        backgroung.setText("jLabel1");
+        getContentPane().add(backgroung, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_loginButtonActionPerformed
+
+    private void KYCButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KYCButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_KYCButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -210,17 +153,21 @@ public class Login extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JPanel logo;
+    private javax.swing.JButton KYCButton;
+    private javax.swing.JLabel backgroung;
+    private javax.swing.JLabel bankCard;
+    private javax.swing.JLabel chart;
+    private javax.swing.JLabel donthavelogin;
+    private javax.swing.JLabel email;
+    private javax.swing.JTextField emailFeild;
+    private javax.swing.JLabel forgotPassword;
+    private javax.swing.JLabel goodmorningUser;
+    private javax.swing.JButton loginButton;
+    private javax.swing.JLabel logo;
+    private javax.swing.JPanel mainPanel;
+    private javax.swing.JLabel password;
+    private javax.swing.JPasswordField passwordField;
+    private javax.swing.JLabel sheild;
+    private javax.swing.JLabel welcomeBack;
     // End of variables declaration//GEN-END:variables
 }
