@@ -150,7 +150,6 @@ private void addPlaceholder(javax.swing.JTextField field, String placeholder) {
         getContentPane().add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 690, 380, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background.png"))); // NOI18N
-        jLabel1.setText("jLabel1");
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 1280, 800));
 
         pack();
