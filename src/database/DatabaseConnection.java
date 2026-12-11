@@ -6,8 +6,9 @@ package database;
 
 /**
  *
- * @author DELL
+ * @author PRASANNA
  */
-public class Test {
+public class DatabaseConnection {
+  
     
 }
