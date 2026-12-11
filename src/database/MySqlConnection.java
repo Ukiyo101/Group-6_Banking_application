@@ -9,14 +9,26 @@ import java.sql.*;
 
 /**
  *
+<<<<<<< HEAD
  */
 public class MySqlConnection extends DatabaseConnection {
     
+=======
+ * @author DELL
+ */
+public class MySqlConnection implements DatabaseConnection {
+    
+    @Override
+>>>>>>> 279c773a25c5ee0584a655202337802cf45e8c0a
     public Connection openConnection(){
         try{
             String database = "banking application";
             String username = "root";
+<<<<<<< HEAD
             String password = "1535";
+=======
+            String password = "hello123";
+>>>>>>> 279c773a25c5ee0584a655202337802cf45e8c0a
             Connection connection;
             connection = DriverManager.getConnection(
             "jdbc:mysql://localhost:3306/"+database, username, password);
@@ -33,4 +45,8 @@ public class MySqlConnection extends DatabaseConnection {
         return null;
     }
     
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 279c773a25c5ee0584a655202337802cf45e8c0a
