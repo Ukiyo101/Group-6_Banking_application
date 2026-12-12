@@ -11,14 +11,297 @@ package view;
 public class CardManagement extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CardManagement.class.getName());
-
+    private int selectedCard = 1;
+     private boolean debitFrozen = false;      
+    private boolean creditFrozen = false;     
+    private javax.swing.Icon toggleOnIcon;    
+    private javax.swing.Icon toggleOffIcon;   
     /**
      * Creates new form CardManagement
      */
     public CardManagement() {
         initComponents();
+        toggleOnIcon  = makeToggleIcon(true);     
+        toggleOffIcon = makeToggleIcon(false);    
+       Offlabel.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        Offlabel.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                askToFreezeOrUnfreeze();
+            }
+        });
+         makeClickable(Debitcardlabel, 1);             
+        makeClickable(CreditCardlabel, 2);   
+        selectCard(1); 
+        
+        makeConfirmToggle(onlabel, true,  "Online payments");
+        makeConfirmToggle(jLabel3, false, "International usage");
+        makeConfirmToggle(jLabel4, true,  "ATM withdrawals");
+        makeConfirmToggle(jLabel5, true,  "Contactless");
+                
+        spendingLimitSlider.setMinimum(0);
+        spendingLimitSlider.setMaximum(100000);
+        spendingLimitSlider.setMajorTickSpacing(500);   
+        spendingLimitSlider.setSnapToTicks(true);
+        spendingLimitSlider.setValue(50000);
+
+        atmLimitSlider.setMinimum(0);
+        atmLimitSlider.setMaximum(80000);
+        atmLimitSlider.setMajorTickSpacing(500);
+        atmLimitSlider.setSnapToTicks(true);
+        atmLimitSlider.setValue(25000);
+        
+         spendingLimitSlider.setUI(new ModernSliderUI());   
+        atmLimitSlider.setUI(new ModernSliderUI());
+        spendingLimitSlider.setOpaque(false);              
+        atmLimitSlider.setOpaque(false);
+
+        spendingLimitSlider.addChangeListener(e -> updateLimitLabels());   
+        atmLimitSlider.addChangeListener(e -> updateLimitLabels());
+        updateLimitLabels();  
+        
+             
+        saveLimitsButton.addActionListener(e -> saveLimits());
+        addNewCardButton.addActionListener(e -> addNewCard());
+
+        makeNavItem(navBillsLabel, "Bills");
+        makeNavItem(navQrPayLabel, "QR Pay");
+        makeNavItem(navDepositsLabel, "Deposits");
+        makeNavItem(navStatementsLabel, "Statements");
+        makeNavItem(navAutoPayLabel, "Auto-Pay");
+        makeNavItem(navFraudAlertsLabel, "Fraud Alerts");
+        makeNavItem(navSecurityLabel, "Security");
+        makeNavItem(navNotificationsLabel, "Notifications");
+        makeNavItem(navSupportLabel, "Support");
+        makeNavItem(navLocatorLabel, "Locator");
+
+        navLocatorLabel1.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        navLocatorLabel1.addMouseListener(new java.awt.event.MouseAdapter() {   // the Logout item
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                logout();
+            }
+        });
+       
+    }
+        // Draws a pill-shaped switch picture (ON = blue, OFF = light grey)
+    private javax.swing.Icon makeToggleIcon(boolean on) {
+        int w = 46, h = 26;
+        java.awt.image.BufferedImage img =
+                new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        java.awt.Graphics2D g2 = img.createGraphics();
+        g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+
+        // the pill-shaped track
+        g2.setColor(on ? new java.awt.Color(0x1D4ED8) : new java.awt.Color(0xD5DBE7));
+        g2.fillRoundRect(0, 0, w, h, h, h);
+
+        // the white round knob (right side when ON, left side when OFF)
+        int d = h - 6;
+        int x = on ? w - d - 3 : 3;
+        g2.setColor(java.awt.Color.WHITE);
+        g2.fillOval(x, 3, d, d);
+        if (!on) {
+            g2.setColor(new java.awt.Color(0xC3CBDA));    // faint outline so the knob is visible on grey
+            g2.drawOval(x, 3, d - 1, d - 1);
+        }
+        g2.dispose();
+        return new javax.swing.ImageIcon(img);
     }
 
+    // A cleaner slider: thick rounded track, blue filled part, white knob with a blue ring
+    private static class ModernSliderUI extends javax.swing.plaf.basic.BasicSliderUI {
+
+        public ModernSliderUI() {
+            super(null);
+        }
+
+        @Override
+        protected java.awt.Dimension getThumbSize() {
+            return new java.awt.Dimension(24, 24);       // knob size
+        }
+
+        @Override
+        public void paintTrack(java.awt.Graphics g) {
+            java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+            g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                    java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+            int cy = trackRect.y + trackRect.height / 2;
+            int left = trackRect.x;
+            int width = trackRect.width;
+            int knobX = thumbRect.x + thumbRect.width / 2;
+
+            g2.setColor(new java.awt.Color(0xDDE4F0));                 // grey track
+            g2.fillRoundRect(left, cy - 3, width, 6, 6, 6);
+            g2.setColor(new java.awt.Color(0x1D4ED8));                 // blue filled part
+            g2.fillRoundRect(left, cy - 3, knobX - left, 6, 6, 6);
+            g2.dispose();
+        }
+
+        @Override
+        public void paintThumb(java.awt.Graphics g) {
+            java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+            g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                    java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+            int d = 20;
+            int x = thumbRect.x + (thumbRect.width - d) / 2;
+            int y = thumbRect.y + (thumbRect.height - d) / 2;
+
+            g2.setColor(java.awt.Color.WHITE);                         // white knob
+            g2.fillOval(x, y, d, d);
+            g2.setColor(new java.awt.Color(0x1D4ED8));                 // blue ring
+            g2.setStroke(new java.awt.BasicStroke(3f));
+            g2.drawOval(x + 1, y + 1, d - 3, d - 3);
+            g2.dispose();
+        }
+
+        @Override
+        public void paintFocus(java.awt.Graphics g) {
+            
+      
+        }
+                
+        
+    }
+       
+    private void selectCard(int cardNumber) {
+        
+        selectedCard = cardNumber;
+
+       
+        javax.swing.border.Border highlight =
+                javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0x38BDF8), 3);
+        javax.swing.border.Border noBorder =
+                javax.swing.BorderFactory.createEmptyBorder(3, 3, 3, 3);
+
+        if (cardNumber == 1) {
+            Debitcardlabel.setBorder(highlight);
+            CreditCardlabel.setBorder(noBorder);
+            cardcontrolnumnerlabel.setText("Debit \u2022\u2022\u2022\u2022 4821");
+        } else {
+            CreditCardlabel.setBorder(highlight);
+            Debitcardlabel.setBorder(noBorder);
+            cardcontrolnumnerlabel.setText("Credit \u2022\u2022\u2022\u2022 7316");
+           }
+            refreshFreezeStatus();   
+    }
+        
+    private void askToFreezeOrUnfreeze() {
+        boolean frozen = (selectedCard == 1) ? debitFrozen : creditFrozen;
+        String cardName = (selectedCard == 1) ? "debit" : "credit";
+        String action = frozen ? "unfreeze" : "freeze";
+
+        int answer = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Do you want to " + action + " your " + cardName + " card?",
+                "Confirm", javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (answer == javax.swing.JOptionPane.YES_OPTION) {
+            if (selectedCard == 1) {
+                debitFrozen = !debitFrozen;      
+            } else {
+                creditFrozen = !creditFrozen;
+            }
+            refreshFreezeStatus();
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Your " + cardName + " card has been " + (frozen ? "unfrozen." : "frozen."));
+        }
+    }
+
+   
+    private void refreshFreezeStatus() {
+        Debitcardlabel.setEnabled(!debitFrozen);     
+        CreditCardlabel.setEnabled(!creditFrozen);
+
+        boolean frozen = (selectedCard == 1) ? debitFrozen : creditFrozen;
+        Offlabel.setIcon(frozen ? toggleOnIcon : toggleOffIcon);
+
+        String base = (selectedCard == 1) ? "Debit \u2022\u2022\u2022\u2022 4821"
+                                          : "Credit \u2022\u2022\u2022\u2022 7316";
+        cardcontrolnumnerlabel.setText(frozen ? base + " - Frozen" : base);
+    }
+    
+        
+    private void updateLimitLabels() {
+        onlineLimitValueLabel1.setText(String.format(java.util.Locale.US, "Rs. %,d", spendingLimitSlider.getValue()));
+        onlineLimitValueLabel.setText(String.format(java.util.Locale.US, "Rs. %,d", atmLimitSlider.getValue()));
+    }
+
+   
+    private void makeClickable(javax.swing.JLabel card, int cardNumber) {
+        card.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                selectCard(cardNumber);
+            }
+        });
+        card.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+    }
+        // Save limits button: asks, then confirms
+    private void saveLimits() {
+        int online = spendingLimitSlider.getValue();
+        int atm = atmLimitSlider.getValue();
+
+        int answer = javax.swing.JOptionPane.showConfirmDialog(this,
+                String.format(java.util.Locale.US,
+                        "Save these limits?\n\nDaily online / POS: Rs. %,d\nDaily ATM: Rs. %,d", online, atm),
+                "Save limits", javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (answer == javax.swing.JOptionPane.YES_OPTION) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Your spending limits have been saved.");
+        }
+    }
+
+    // Add new card button: placeholder for now
+    private void addNewCard() {
+        javax.swing.JOptionPane.showMessageDialog(this, "Adding a new card will be available soon.");
+    }
+
+    // Makes a sidebar item clickable (hand cursor + message)
+    private void makeNavItem(javax.swing.JLabel item, String pageName) {
+        item.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        item.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                javax.swing.JOptionPane.showMessageDialog(CardManagement.this,
+                        "The " + pageName + " page is not built yet.");
+            }
+        });
+    }
+
+    // Logout item: asks, then closes this screen
+    private void logout() {
+        int answer = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Do you want to log out?", "Log out", javax.swing.JOptionPane.YES_NO_OPTION);
+        if (answer == javax.swing.JOptionPane.YES_OPTION) {
+            dispose();   // closes this window. Tomorrow we can open the login screen here
+        }
+    }
+    private void makeConfirmToggle(javax.swing.JLabel toggle, boolean startsOn, String featureName) {
+        toggle.putClientProperty("on", startsOn);
+        toggle.setIcon(startsOn ? toggleOnIcon : toggleOffIcon);
+        toggle.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+
+        toggle.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                boolean isOn = (Boolean) toggle.getClientProperty("on");
+                String action = isOn ? "turn OFF" : "turn ON";
+
+                int answer = javax.swing.JOptionPane.showConfirmDialog(CardManagement.this,
+                        "Do you want to " + action + " " + featureName + "?",
+                        "Confirm", javax.swing.JOptionPane.YES_NO_OPTION);
+
+                if (answer == javax.swing.JOptionPane.YES_OPTION) {
+                    boolean nowOn = !isOn;
+                    toggle.putClientProperty("on", nowOn);
+                    toggle.setIcon(nowOn ? toggleOnIcon : toggleOffIcon);
+                    javax.swing.JOptionPane.showMessageDialog(CardManagement.this,
+                            featureName + " has been turned " + (nowOn ? "ON." : "OFF."));
+                }
+            }
+        });
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -48,7 +331,7 @@ public class CardManagement extends javax.swing.JFrame {
         Debitcardlabel = new javax.swing.JLabel();
         CreditCardlabel = new javax.swing.JLabel();
         addNewCardButton = new javax.swing.JButton();
-        jPanel1 = new javax.swing.JPanel();
+        CardControlPanel = new javax.swing.JPanel();
         controltitlelabel = new javax.swing.JLabel();
         cardcontrolnumnerlabel = new javax.swing.JLabel();
         freezeCardLabel = new javax.swing.JLabel();
@@ -64,8 +347,8 @@ public class CardManagement extends javax.swing.JFrame {
         spendingLimitSlider = new javax.swing.JSlider();
         onlineLimitValueLabel1 = new javax.swing.JLabel();
         saveLimitsButton = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        Offlabel = new javax.swing.JLabel();
+        onlabel = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -166,15 +449,6 @@ public class CardManagement extends javax.swing.JFrame {
             .addComponent(navFraudAlertsLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(sidebarPanelLayout.createSequentialGroup()
                 .addGroup(sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(sidebarPanelLayout.createSequentialGroup()
-                        .addGap(36, 36, 36)
-                        .addComponent(logoLabel))
-                    .addGroup(sidebarPanelLayout.createSequentialGroup()
-                        .addGap(27, 27, 27)
-                        .addComponent(navLocatorLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(sidebarPanelLayout.createSequentialGroup()
-                .addGroup(sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(navBillsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(navQrPayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(navCardsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -185,6 +459,15 @@ public class CardManagement extends javax.swing.JFrame {
                     .addComponent(navSupportLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(navLocatorLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 52, Short.MAX_VALUE))
+            .addGroup(sidebarPanelLayout.createSequentialGroup()
+                .addGroup(sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(sidebarPanelLayout.createSequentialGroup()
+                        .addGap(36, 36, 36)
+                        .addComponent(logoLabel))
+                    .addGroup(sidebarPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(navLocatorLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         sidebarPanelLayout.setVerticalGroup(
             sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -213,9 +496,9 @@ public class CardManagement extends javax.swing.JFrame {
                 .addComponent(navSupportLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(navLocatorLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 233, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 232, Short.MAX_VALUE)
                 .addComponent(navLocatorLabel)
-                .addGap(53, 53, 53))
+                .addGap(54, 54, 54))
         );
 
         mainPanel.add(sidebarPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 240, 840));
@@ -245,65 +528,66 @@ public class CardManagement extends javax.swing.JFrame {
         addNewCardButton.setPreferredSize(new java.awt.Dimension(400, 48));
         mainPanel.add(addNewCardButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 500, 340, 50));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(232, 236, 244), 1, true));
-        jPanel1.setMaximumSize(new java.awt.Dimension(540, 603));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        CardControlPanel.setBackground(new java.awt.Color(255, 255, 255));
+        CardControlPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(232, 236, 244), 1, true));
+        CardControlPanel.setMaximumSize(new java.awt.Dimension(540, 603));
+        CardControlPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         controltitlelabel.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         controltitlelabel.setForeground(new java.awt.Color(23, 35, 63));
         controltitlelabel.setText("Card controls");
         controltitlelabel.setMaximumSize(new java.awt.Dimension(250, 26));
-        jPanel1.add(controltitlelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 20, -1, -1));
+        CardControlPanel.add(controltitlelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 20, -1, -1));
 
         cardcontrolnumnerlabel.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         cardcontrolnumnerlabel.setForeground(new java.awt.Color(132, 144, 165));
+        cardcontrolnumnerlabel.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         cardcontrolnumnerlabel.setText("Debit •••• 4821");
-        jPanel1.add(cardcontrolnumnerlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 20, -1, -1));
+        CardControlPanel.add(cardcontrolnumnerlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 10, 220, -1));
 
         freezeCardLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         freezeCardLabel.setForeground(new java.awt.Color(42, 53, 80));
         freezeCardLabel.setText("Freeze card");
         freezeCardLabel.setMaximumSize(new java.awt.Dimension(300, 24));
-        jPanel1.add(freezeCardLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 78, -1, -1));
+        CardControlPanel.add(freezeCardLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 78, -1, -1));
 
         onlinePaymentLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         onlinePaymentLabel.setForeground(new java.awt.Color(42, 53, 80));
         onlinePaymentLabel.setText("Online payment");
         onlinePaymentLabel.setMaximumSize(new java.awt.Dimension(300, 24));
-        jPanel1.add(onlinePaymentLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, -1, 70));
+        CardControlPanel.add(onlinePaymentLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, -1, 70));
 
         internationalUsageLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         internationalUsageLabel.setForeground(new java.awt.Color(42, 53, 80));
         internationalUsageLabel.setText("International usage");
         internationalUsageLabel.setMaximumSize(new java.awt.Dimension(300, 24));
-        jPanel1.add(internationalUsageLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 190, -1, -1));
+        CardControlPanel.add(internationalUsageLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 190, -1, -1));
 
         contactlessLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         contactlessLabel.setForeground(new java.awt.Color(42, 53, 80));
         contactlessLabel.setText("Contactless");
         contactlessLabel.setMaximumSize(new java.awt.Dimension(300, 24));
-        jPanel1.add(contactlessLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, -1, -1));
+        CardControlPanel.add(contactlessLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, -1, -1));
 
         atmWithdrawalsLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         atmWithdrawalsLabel.setForeground(new java.awt.Color(42, 53, 80));
         atmWithdrawalsLabel.setText("ATM withdrawals");
         atmWithdrawalsLabel.setMaximumSize(new java.awt.Dimension(300, 24));
-        jPanel1.add(atmWithdrawalsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, -1, -1));
+        CardControlPanel.add(atmWithdrawalsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, -1, -1));
 
         spendingLimitsLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         spendingLimitsLabel.setForeground(new java.awt.Color(23, 35, 63));
         spendingLimitsLabel.setText("Spending limits");
-        jPanel1.add(spendingLimitsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, -1, -1));
+        CardControlPanel.add(spendingLimitsLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, -1, -1));
 
         atmLimitNameLabe.setForeground(new java.awt.Color(132, 144, 165));
         atmLimitNameLabe.setText("Daily ATM limit");
-        jPanel1.add(atmLimitNameLabe, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 470, -1, -1));
+        CardControlPanel.add(atmLimitNameLabe, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 470, -1, -1));
 
         onlineLimitValueLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         onlineLimitValueLabel.setForeground(new java.awt.Color(36, 80, 216));
         onlineLimitValueLabel.setText("Rs. 25,00");
-        jPanel1.add(onlineLimitValueLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 470, -1, -1));
+        CardControlPanel.add(onlineLimitValueLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 470, -1, -1));
 
         atmLimitSlider.setBackground(new java.awt.Color(255, 255, 255));
         atmLimitSlider.setForeground(new java.awt.Color(0, 51, 255));
@@ -312,11 +596,11 @@ public class CardManagement extends javax.swing.JFrame {
         atmLimitSlider.setValue(25000);
         atmLimitSlider.setMaximumSize(new java.awt.Dimension(488, 1));
         atmLimitSlider.setMinimumSize(new java.awt.Dimension(488, 1));
-        jPanel1.add(atmLimitSlider, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 500, 510, 30));
+        CardControlPanel.add(atmLimitSlider, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 500, 510, 30));
 
         onlineLimitNameLabel1.setForeground(new java.awt.Color(132, 144, 165));
         onlineLimitNameLabel1.setText("Daily online / POS limit");
-        jPanel1.add(onlineLimitNameLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, -1, -1));
+        CardControlPanel.add(onlineLimitNameLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, -1, -1));
 
         spendingLimitSlider.setBackground(new java.awt.Color(255, 255, 255));
         spendingLimitSlider.setForeground(new java.awt.Color(0, 51, 255));
@@ -324,12 +608,12 @@ public class CardManagement extends javax.swing.JFrame {
         spendingLimitSlider.setValue(50000);
         spendingLimitSlider.setMaximumSize(new java.awt.Dimension(488, 1));
         spendingLimitSlider.setMinimumSize(new java.awt.Dimension(488, 1));
-        jPanel1.add(spendingLimitSlider, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 440, 510, 30));
+        CardControlPanel.add(spendingLimitSlider, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 440, 510, 30));
 
         onlineLimitValueLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         onlineLimitValueLabel1.setForeground(new java.awt.Color(36, 80, 216));
         onlineLimitValueLabel1.setText("Rs. 50,000");
-        jPanel1.add(onlineLimitValueLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 420, -1, -1));
+        CardControlPanel.add(onlineLimitValueLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 420, -1, -1));
 
         saveLimitsButton.setBackground(new java.awt.Color(29, 78, 216));
         saveLimitsButton.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
@@ -338,25 +622,25 @@ public class CardManagement extends javax.swing.JFrame {
         saveLimitsButton.setBorderPainted(false);
         saveLimitsButton.setFocusPainted(false);
         saveLimitsButton.setPreferredSize(new java.awt.Dimension(488, 44));
-        jPanel1.add(saveLimitsButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 540, -1, -1));
+        CardControlPanel.add(saveLimitsButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 540, -1, -1));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\toggle-off.png")); // NOI18N
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 70, -1, -1));
+        Offlabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\toggle-off.png")); // NOI18N
+        CardControlPanel.add(Offlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 70, -1, -1));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\toggle-on.png")); // NOI18N
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 120, -1, -1));
+        onlabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\toggle-on.png")); // NOI18N
+        CardControlPanel.add(onlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 120, -1, -1));
 
         jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\toggle-off.png")); // NOI18N
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 180, -1, -1));
+        CardControlPanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 180, -1, -1));
 
         jLabel4.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\toggle-on.png")); // NOI18N
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 240, -1, -1));
+        CardControlPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 240, -1, -1));
 
         jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\toggle-on.png")); // NOI18N
-        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 300, -1, -1));
+        CardControlPanel.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 300, -1, -1));
 
-        mainPanel.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 110, 540, 603));
-        jPanel1.getAccessibleContext().setAccessibleName("");
+        mainPanel.add(CardControlPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 110, 540, 603));
+        CardControlPanel.getAccessibleContext().setAccessibleName("");
 
         Userlabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         Userlabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\user-profile.png")); // NOI18N
@@ -395,8 +679,10 @@ public class CardManagement extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel CardControlPanel;
     private javax.swing.JLabel CreditCardlabel;
     private javax.swing.JLabel Debitcardlabel;
+    private javax.swing.JLabel Offlabel;
     private javax.swing.JLabel Userlabel;
     private javax.swing.JButton addNewCardButton;
     private javax.swing.JLabel atmLimitNameLabe;
@@ -409,12 +695,9 @@ public class CardManagement extends javax.swing.JFrame {
     private javax.swing.JLabel controltitlelabel;
     private javax.swing.JLabel freezeCardLabel;
     private javax.swing.JLabel internationalUsageLabel;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel logoLabel;
     private javax.swing.JPanel mainPanel;
     private javax.swing.JLabel navAutoPayLabel;
@@ -429,6 +712,7 @@ public class CardManagement extends javax.swing.JFrame {
     private javax.swing.JLabel navSecurityLabel;
     private javax.swing.JLabel navStatementsLabel;
     private javax.swing.JLabel navSupportLabel;
+    private javax.swing.JLabel onlabel;
     private javax.swing.JLabel onlineLimitNameLabel1;
     private javax.swing.JLabel onlineLimitValueLabel;
     private javax.swing.JLabel onlineLimitValueLabel1;
