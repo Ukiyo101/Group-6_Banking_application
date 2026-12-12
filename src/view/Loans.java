@@ -28,300 +28,260 @@ public class Loans extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel2 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel25 = new javax.swing.JLabel();
-        jLabel24 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel12 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jLabel15 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jLabel16 = new javax.swing.JLabel();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel17 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        jLabel19 = new javax.swing.JLabel();
-        jLabel20 = new javax.swing.JLabel();
-        jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        Loan_progress_bar = new javax.swing.JProgressBar();
+        personal_progressBar = new javax.swing.JProgressBar();
+        home_progressBar = new javax.swing.JProgressBar();
+        loan_type_opt = new javax.swing.JComboBox<>();
+        purpose_field = new javax.swing.JTextField();
+        amt_field = new javax.swing.JTextField();
+        tenure_opt = new javax.swing.JComboBox<>();
         jButton1 = new javax.swing.JButton();
-        jLabel23 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
-        jPanel6 = new javax.swing.JPanel();
-        jLabel26 = new javax.swing.JLabel();
-        jLabel29 = new javax.swing.JLabel();
-        jLabel27 = new javax.swing.JLabel();
-        jLabel28 = new javax.swing.JLabel();
-        jLabel30 = new javax.swing.JLabel();
-        jLabel31 = new javax.swing.JLabel();
-        jLabel32 = new javax.swing.JLabel();
-        jLabel34 = new javax.swing.JLabel();
-        jLabel36 = new javax.swing.JLabel();
-        jLabel35 = new javax.swing.JLabel();
-        jLabel33 = new javax.swing.JLabel();
-        jLabel38 = new javax.swing.JLabel();
-        jLabel39 = new javax.swing.JLabel();
-        jLabel40 = new javax.swing.JLabel();
-        jLabel37 = new javax.swing.JLabel();
-        jButton3 = new javax.swing.JButton();
-        jLabel41 = new javax.swing.JLabel();
+        repayment_Schedule_btn = new javax.swing.JButton();
+        npr_0 = new javax.swing.JLabel();
+        npr_500000 = new javax.swing.JLabel();
+        top_panel = new javax.swing.JPanel();
+        home_icon = new javax.swing.JLabel();
+        home_base = new javax.swing.JLabel();
+        hi_user = new javax.swing.JLabel();
+        top_icons = new javax.swing.JLabel();
+        back_home = new javax.swing.JLabel();
         loans = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        back_to_home = new javax.swing.JButton();
+        tenure_box = new javax.swing.JLabel();
+        amount_box = new javax.swing.JLabel();
+        purpose_box = new javax.swing.JLabel();
+        intrest_Rate = new javax.swing.JLabel();
+        loan_limit_bar = new javax.swing.JLabel();
+        loan_type_box = new javax.swing.JLabel();
+        intrest = new javax.swing.JLabel();
+        estimated_EMI = new javax.swing.JLabel();
+        EMI = new javax.swing.JLabel();
+        total_payable = new javax.swing.JLabel();
+        payable_amt = new javax.swing.JLabel();
+        apply_loan_box = new javax.swing.JLabel();
+        apply_for_loan = new javax.swing.JLabel();
+        loan_type = new javax.swing.JLabel();
+        purpose = new javax.swing.JLabel();
+        tenure = new javax.swing.JLabel();
+        amount = new javax.swing.JLabel();
+        submit_box = new javax.swing.JLabel();
+        cancel = new javax.swing.JLabel();
+        active_loans = new javax.swing.JLabel();
+        home_loan = new javax.swing.JLabel();
+        apply_loan_panel = new javax.swing.JLabel();
+        home_loan_amt = new javax.swing.JLabel();
+        personal_loan = new javax.swing.JLabel();
+        personal_loan_amt = new javax.swing.JLabel();
+        EMI_due = new javax.swing.JLabel();
+        dec_15 = new javax.swing.JLabel();
+        EMI_due_amt = new javax.swing.JLabel();
+        active_loan_box = new javax.swing.JLabel();
+        active_loan_panel = new javax.swing.JLabel();
+        background = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(243, 246, 251));
         setForeground(new java.awt.Color(243, 246, 251));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(30, 91, 255));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        Loan_progress_bar.setBackground(new java.awt.Color(90, 134, 255));
+        getContentPane().add(Loan_progress_bar, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 220, 560, 10));
+        getContentPane().add(personal_progressBar, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 500, 390, 10));
+        getContentPane().add(home_progressBar, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 420, 390, 10));
 
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Loan limit");
-        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 26, -1, -1));
+        loan_type_opt.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Personal Loans", "Home & Housing Loans", "Auto / Vehicle Loans", "Education Loans" }));
+        loan_type_opt.setBorder(null);
+        getContentPane().add(loan_type_opt, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 390, 330, 30));
 
-        jTextField1.setBackground(new java.awt.Color(30, 91, 255));
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
-        jTextField1.setForeground(new java.awt.Color(255, 255, 255));
-        jTextField1.setText("NRP 500,000");
-        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 220, -1, 50));
+        purpose_field.setBorder(null);
+        getContentPane().add(purpose_field, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 390, 320, 30));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel6.setText("NPR 500,000");
-        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, -1, -1));
+        amt_field.setBorder(null);
+        getContentPane().add(amt_field, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 480, 310, 30));
 
-        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel8.setText("Used NPR 150,000  |  Available NPR 350,000");
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, -1, -1));
+        tenure_opt.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1 month", "3 months", "6 months", "1 year" }));
+        tenure_opt.setBorder(null);
+        getContentPane().add(tenure_opt, new org.netbeans.lib.awtextra.AbsoluteConstraints(422, 480, 330, 30));
 
-        jLabel9.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel9.setText("NPR 0");
-        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 90, -1, -1));
+        jButton1.setBackground(new java.awt.Color(30, 91, 255));
+        jButton1.setFont(new java.awt.Font("Inter 18pt", 1, 15)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("Submit Application");
+        jButton1.setBorder(null);
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(247, 683, 500, 40));
 
-        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel10.setText("NPR 500,000");
-        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(1090, 90, -1, -1));
+        jButton2.setForeground(new java.awt.Color(30, 91, 255));
+        jButton2.setText("Cancel");
+        jButton2.setBorder(null);
+        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 690, 150, 30));
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel11.setText("30% used");
-        jPanel2.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 40, -1, -1));
+        repayment_Schedule_btn.setFont(new java.awt.Font("Inter 18pt", 1, 15)); // NOI18N
+        repayment_Schedule_btn.setForeground(new java.awt.Color(30, 91, 255));
+        repayment_Schedule_btn.setText("View Repayment Schedule");
+        repayment_Schedule_btn.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(30, 91, 255)));
+        repayment_Schedule_btn.addActionListener(this::repayment_Schedule_btnActionPerformed);
+        getContentPane().add(repayment_Schedule_btn, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 690, 370, 40));
 
-        jLabel25.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/progress bar 1.5.png"))); // NOI18N
-        jPanel2.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 60, -1, -1));
+        npr_0.setFont(new java.awt.Font("Inter 18pt", 0, 12)); // NOI18N
+        npr_0.setForeground(new java.awt.Color(255, 255, 255));
+        npr_0.setText("NPR 0");
+        getContentPane().add(npr_0, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 250, -1, -1));
 
-        jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/progress bar 1.png"))); // NOI18N
-        jPanel2.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 60, -1, -1));
+        npr_500000.setFont(new java.awt.Font("Inter 18pt", 0, 12)); // NOI18N
+        npr_500000.setForeground(new java.awt.Color(255, 255, 255));
+        npr_500000.setText("NPR 500,000");
+        getContentPane().add(npr_500000, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 250, -1, -1));
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 140, 1200, 140));
+        top_panel.setBackground(new java.awt.Color(255, 255, 255));
+        top_panel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        home_icon.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\home.png")); // NOI18N
+        top_panel.add(home_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 20, 20));
 
-        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\home.png")); // NOI18N
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 20, 20));
+        home_base.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\Vector.png")); // NOI18N
+        top_panel.add(home_base, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\Vector.png")); // NOI18N
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+        hi_user.setFont(new java.awt.Font("Inter 18pt", 1, 24)); // NOI18N
+        hi_user.setText("Hi User");
+        top_panel.add(hi_user, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, -1, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel4.setText("Hi User");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, -1, -1));
+        top_icons.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/top_icons.png"))); // NOI18N
+        top_panel.add(top_icons, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 10, -1, 40));
 
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/top_icons.png"))); // NOI18N
-        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 10, -1, 40));
+        getContentPane().add(top_panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1389, 60));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1389, 60));
+        back_home.setFont(new java.awt.Font("Inter 18pt", 1, 14)); // NOI18N
+        back_home.setForeground(new java.awt.Color(30, 91, 255));
+        back_home.setText("Back to home");
+        getContentPane().add(back_home, new org.netbeans.lib.awtextra.AbsoluteConstraints(1150, 100, -1, -1));
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel12.setText("Apply for a loan");
-        jPanel3.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
-
-        jTextField2.setText("Personal loan");
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
-        jPanel3.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 280, 40));
-
-        jLabel13.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel13.setText("Loan type");
-        jPanel3.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, -1, -1));
-
-        jLabel14.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel14.setText("Purpose");
-        jPanel3.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 50, -1, -1));
-
-        jTextField3.setText("Select purpose");
-        jTextField3.addActionListener(this::jTextField3ActionPerformed);
-        jPanel3.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 70, 330, 40));
-
-        jLabel15.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel15.setText("Amount (NPR)");
-        jPanel3.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, -1, -1));
-
-        jTextField4.setText("100,000");
-        jPanel3.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 280, 40));
-
-        jLabel16.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel16.setText("Tenure");
-        jPanel3.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 130, -1, -1));
-
-        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel17.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel17.setText("Intrest rate");
-        jPanel4.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, -1, -1));
-
-        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel18.setText("11.5% p.a");
-        jPanel4.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, -1, -1));
-
-        jLabel19.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel19.setText("Estimated EMI");
-        jPanel4.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 10, -1, -1));
-
-        jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel20.setForeground(new java.awt.Color(30, 91, 255));
-        jLabel20.setText("NRP 4,720");
-        jPanel4.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 30, -1, -1));
-
-        jLabel21.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel21.setText("Total payable");
-        jPanel4.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 10, -1, -1));
-
-        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel22.setText("NRP 113,280");
-        jPanel4.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 30, -1, -1));
-
-        jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 650, 70));
-
-        jTextField5.setText("24 months");
-        jPanel3.add(jTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 150, 330, 40));
-
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(30, 91, 255));
-        jButton1.setText("Cancel");
-        jButton1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(30, 91, 255)));
-        jPanel3.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 380, 150, 40));
-        jPanel3.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 400, -1, -1));
-
-        jButton2.setBackground(new java.awt.Color(30, 91, 255));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("Submit Application");
-        jPanel3.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 380, 450, 40));
-
-        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 310, 690, 450));
-
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel26.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        jLabel26.setText("Active Loans");
-        jPanel6.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
-
-        jLabel29.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/abar1.5.png"))); // NOI18N
-        jPanel6.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, -1, 10));
-
-        jLabel27.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel27.setText("Home Loan");
-        jPanel6.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, -1, -1));
-
-        jLabel28.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel28.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/active_loan_bar.png"))); // NOI18N
-        jPanel6.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, 390, 10));
-
-        jLabel30.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel30.setText("60% repaid");
-        jPanel6.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, -1, -1));
-
-        jLabel31.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel31.setForeground(new java.awt.Color(30, 91, 255));
-        jLabel31.setText("NRP 12,400 /mo");
-        jPanel6.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 50, -1, -1));
-
-        jLabel32.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel32.setText("Personal Loan");
-        jPanel6.add(jLabel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, -1, -1));
-
-        jLabel34.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel34.setText("20% repaid");
-        jPanel6.add(jLabel34, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 190, -1, -1));
-
-        jLabel36.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/personal_loan_bar.png"))); // NOI18N
-        jPanel6.add(jLabel36, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 220, -1, -1));
-
-        jLabel35.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel35.setForeground(new java.awt.Color(30, 91, 255));
-        jLabel35.setText("NPR 4,100 /mo");
-        jPanel6.add(jLabel35, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 160, -1, -1));
-
-        jLabel33.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/active_loan_bar.png"))); // NOI18N
-        jPanel6.add(jLabel33, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 220, -1, 10));
-
-        jLabel38.setForeground(new java.awt.Color(107, 114, 128));
-        jLabel38.setText("Next EMI due");
-        jPanel6.add(jLabel38, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 280, -1, -1));
-
-        jLabel39.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel39.setText("Dec 15, 2026");
-        jPanel6.add(jLabel39, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 310, -1, -1));
-
-        jLabel40.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel40.setText("NPR 16,500");
-        jPanel6.add(jLabel40, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 310, -1, -1));
-
-        jLabel37.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/grey.png"))); // NOI18N
-        jPanel6.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 270, -1, -1));
-
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(30, 91, 255));
-        jButton3.setText("View Payment Schedule");
-        jButton3.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(30, 91, 255)));
-        jPanel6.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, 390, 50));
-
-        getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 310, 460, 450));
-
-        jLabel41.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel41.setForeground(new java.awt.Color(30, 91, 255));
-        jLabel41.setText("Back to home");
-        getContentPane().add(jLabel41, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 110, -1, -1));
-
-        loans.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        loans.setFont(new java.awt.Font("Inter 18pt", 1, 26)); // NOI18N
         loans.setText("Loans");
-        getContentPane().add(loans, new org.netbeans.lib.awtextra.AbsoluteConstraints(42, 99, -1, -1));
+        getContentPane().add(loans, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 100, -1, -1));
+        getContentPane().add(back_to_home, new org.netbeans.lib.awtextra.AbsoluteConstraints(1150, 100, 100, 20));
 
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background_loans.png"))); // NOI18N
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        tenure_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/loan_use.png"))); // NOI18N
+        getContentPane().add(tenure_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(418, 472, -1, -1));
+
+        amount_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/loan_use.png"))); // NOI18N
+        getContentPane().add(amount_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(64, 472, -1, -1));
+
+        purpose_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/loan_use.png"))); // NOI18N
+        getContentPane().add(purpose_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(418, 384, -1, -1));
+
+        intrest_Rate.setFont(new java.awt.Font("Inter 18pt", 0, 13)); // NOI18N
+        intrest_Rate.setText("Intrest rate");
+        getContentPane().add(intrest_Rate, new org.netbeans.lib.awtextra.AbsoluteConstraints(88, 565, -1, -1));
+
+        loan_limit_bar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Loan_Limit.png"))); // NOI18N
+        getContentPane().add(loan_limit_bar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 148, -1, -1));
+
+        loan_type_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/loan_use.png"))); // NOI18N
+        getContentPane().add(loan_type_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(64, 384, -1, -1));
+
+        intrest.setFont(new java.awt.Font("Inter 18pt", 1, 17)); // NOI18N
+        intrest.setText("11.5 % p.a");
+        getContentPane().add(intrest, new org.netbeans.lib.awtextra.AbsoluteConstraints(88, 593, -1, -1));
+
+        estimated_EMI.setFont(new java.awt.Font("Inter 18pt", 0, 13)); // NOI18N
+        estimated_EMI.setText("Estimated EMI");
+        getContentPane().add(estimated_EMI, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 565, -1, -1));
+
+        EMI.setFont(new java.awt.Font("Inter 18pt", 1, 17)); // NOI18N
+        EMI.setForeground(new java.awt.Color(30, 91, 255));
+        EMI.setText("NRP 4,720");
+        getContentPane().add(EMI, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 593, -1, -1));
+
+        total_payable.setFont(new java.awt.Font("Inter 18pt", 0, 13)); // NOI18N
+        total_payable.setText("Total payable");
+        getContentPane().add(total_payable, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 565, -1, -1));
+
+        payable_amt.setFont(new java.awt.Font("Inter 18pt", 1, 17)); // NOI18N
+        payable_amt.setText("NRP 113,280");
+        getContentPane().add(payable_amt, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 593, -1, -1));
+
+        apply_loan_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/intrest_bar.png"))); // NOI18N
+        getContentPane().add(apply_loan_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(64, 548, -1, -1));
+
+        apply_for_loan.setFont(new java.awt.Font("Inter 18pt", 1, 18)); // NOI18N
+        apply_for_loan.setText("Apply for a Loan");
+        getContentPane().add(apply_for_loan, new org.netbeans.lib.awtextra.AbsoluteConstraints(61, 337, -1, -1));
+
+        loan_type.setFont(new java.awt.Font("Inter 18pt", 0, 13)); // NOI18N
+        loan_type.setText("Loan type");
+        getContentPane().add(loan_type, new org.netbeans.lib.awtextra.AbsoluteConstraints(64, 363, -1, -1));
+
+        purpose.setFont(new java.awt.Font("Inter 18pt", 0, 13)); // NOI18N
+        purpose.setText("Purpose");
+        getContentPane().add(purpose, new org.netbeans.lib.awtextra.AbsoluteConstraints(418, 363, -1, -1));
+
+        tenure.setFont(new java.awt.Font("Inter 18pt", 0, 13)); // NOI18N
+        tenure.setText("Tenure");
+        getContentPane().add(tenure, new org.netbeans.lib.awtextra.AbsoluteConstraints(418, 451, -1, -1));
+
+        amount.setFont(new java.awt.Font("Inter 18pt", 0, 13)); // NOI18N
+        amount.setText("Amount (NPR)");
+        getContentPane().add(amount, new org.netbeans.lib.awtextra.AbsoluteConstraints(64, 451, -1, -1));
+
+        submit_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/submit_button.png"))); // NOI18N
+        getContentPane().add(submit_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 680, -1, -1));
+
+        cancel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btn_Cancel.png"))); // NOI18N
+        getContentPane().add(cancel, new org.netbeans.lib.awtextra.AbsoluteConstraints(64, 680, -1, -1));
+
+        active_loans.setFont(new java.awt.Font("Inter 18pt", 1, 18)); // NOI18N
+        active_loans.setText("Active Loans");
+        getContentPane().add(active_loans, new org.netbeans.lib.awtextra.AbsoluteConstraints(834, 348, -1, -1));
+
+        home_loan.setFont(new java.awt.Font("Inter 18pt", 1, 16)); // NOI18N
+        home_loan.setText("Home Loan");
+        getContentPane().add(home_loan, new org.netbeans.lib.awtextra.AbsoluteConstraints(834, 372, -1, -1));
+
+        apply_loan_panel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Apply_Loan (1).png"))); // NOI18N
+        getContentPane().add(apply_loan_panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 328, -1, -1));
+
+        home_loan_amt.setFont(new java.awt.Font("Inter 18pt", 1, 14)); // NOI18N
+        home_loan_amt.setForeground(new java.awt.Color(30, 91, 255));
+        home_loan_amt.setText("NRP 12,400/ mo");
+        getContentPane().add(home_loan_amt, new org.netbeans.lib.awtextra.AbsoluteConstraints(1102, 374, -1, -1));
+
+        personal_loan.setFont(new java.awt.Font("Inter 18pt", 1, 16)); // NOI18N
+        personal_loan.setText("Personal Loan");
+        getContentPane().add(personal_loan, new org.netbeans.lib.awtextra.AbsoluteConstraints(834, 460, -1, -1));
+
+        personal_loan_amt.setFont(new java.awt.Font("Inter 18pt", 1, 14)); // NOI18N
+        personal_loan_amt.setForeground(new java.awt.Color(30, 91, 255));
+        personal_loan_amt.setText("NPR 4,100/ mo");
+        getContentPane().add(personal_loan_amt, new org.netbeans.lib.awtextra.AbsoluteConstraints(1112, 462, -1, -1));
+
+        EMI_due.setFont(new java.awt.Font("Inter 18pt", 0, 13)); // NOI18N
+        EMI_due.setText("Next EMI due");
+        getContentPane().add(EMI_due, new org.netbeans.lib.awtextra.AbsoluteConstraints(854, 573, -1, -1));
+
+        dec_15.setFont(new java.awt.Font("Inter 18pt", 1, 17)); // NOI18N
+        dec_15.setText("Dec 15, 2026");
+        getContentPane().add(dec_15, new org.netbeans.lib.awtextra.AbsoluteConstraints(854, 597, -1, -1));
+
+        EMI_due_amt.setFont(new java.awt.Font("Inter 18pt", 1, 17)); // NOI18N
+        EMI_due_amt.setText("NRP 16,500");
+        getContentPane().add(EMI_due_amt, new org.netbeans.lib.awtextra.AbsoluteConstraints(1098, 597, -1, -1));
+
+        active_loan_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/activeloan_box.png"))); // NOI18N
+        getContentPane().add(active_loan_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(834, 556, -1, -1));
+
+        active_loan_panel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/active_loans.png"))); // NOI18N
+        getContentPane().add(active_loan_panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 328, -1, -1));
+
+        background.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/background_loans.png"))); // NOI18N
+        getContentPane().add(background, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+    private void repayment_Schedule_btnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_repayment_Schedule_btnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
-
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    }//GEN-LAST:event_repayment_Schedule_btnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -349,60 +309,56 @@ public class Loans extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel EMI;
+    private javax.swing.JLabel EMI_due;
+    private javax.swing.JLabel EMI_due_amt;
+    private javax.swing.JProgressBar Loan_progress_bar;
+    private javax.swing.JLabel active_loan_box;
+    private javax.swing.JLabel active_loan_panel;
+    private javax.swing.JLabel active_loans;
+    private javax.swing.JLabel amount;
+    private javax.swing.JLabel amount_box;
+    private javax.swing.JTextField amt_field;
+    private javax.swing.JLabel apply_for_loan;
+    private javax.swing.JLabel apply_loan_box;
+    private javax.swing.JLabel apply_loan_panel;
+    private javax.swing.JLabel back_home;
+    private javax.swing.JButton back_to_home;
+    private javax.swing.JLabel background;
+    private javax.swing.JLabel cancel;
+    private javax.swing.JLabel dec_15;
+    private javax.swing.JLabel estimated_EMI;
+    private javax.swing.JLabel hi_user;
+    private javax.swing.JLabel home_base;
+    private javax.swing.JLabel home_icon;
+    private javax.swing.JLabel home_loan;
+    private javax.swing.JLabel home_loan_amt;
+    private javax.swing.JProgressBar home_progressBar;
+    private javax.swing.JLabel intrest;
+    private javax.swing.JLabel intrest_Rate;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel25;
-    private javax.swing.JLabel jLabel26;
-    private javax.swing.JLabel jLabel27;
-    private javax.swing.JLabel jLabel28;
-    private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel30;
-    private javax.swing.JLabel jLabel31;
-    private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel33;
-    private javax.swing.JLabel jLabel34;
-    private javax.swing.JLabel jLabel35;
-    private javax.swing.JLabel jLabel36;
-    private javax.swing.JLabel jLabel37;
-    private javax.swing.JLabel jLabel38;
-    private javax.swing.JLabel jLabel39;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel40;
-    private javax.swing.JLabel jLabel41;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
+    private javax.swing.JLabel loan_limit_bar;
+    private javax.swing.JLabel loan_type;
+    private javax.swing.JLabel loan_type_box;
+    private javax.swing.JComboBox<String> loan_type_opt;
     private javax.swing.JLabel loans;
+    private javax.swing.JLabel npr_0;
+    private javax.swing.JLabel npr_500000;
+    private javax.swing.JLabel payable_amt;
+    private javax.swing.JLabel personal_loan;
+    private javax.swing.JLabel personal_loan_amt;
+    private javax.swing.JProgressBar personal_progressBar;
+    private javax.swing.JLabel purpose;
+    private javax.swing.JLabel purpose_box;
+    private javax.swing.JTextField purpose_field;
+    private javax.swing.JButton repayment_Schedule_btn;
+    private javax.swing.JLabel submit_box;
+    private javax.swing.JLabel tenure;
+    private javax.swing.JLabel tenure_box;
+    private javax.swing.JComboBox<String> tenure_opt;
+    private javax.swing.JLabel top_icons;
+    private javax.swing.JPanel top_panel;
+    private javax.swing.JLabel total_payable;
     // End of variables declaration//GEN-END:variables
 }
