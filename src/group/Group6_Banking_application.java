@@ -1,12 +1,11 @@
+package group;
 
-package Group6_Banking_application;
-
-import controller.AuthController;
 import database.DatabaseInitializer;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import view.Login;
 
-public class Main {
+public class Group6_Banking_application {
 
     public static void main(String[] args) {
 
@@ -21,8 +20,9 @@ public class Main {
         }
 
         SwingUtilities.invokeLater(() -> {
-            AuthController controller = new AuthController();
-            controller.showLogin();
+            Login login = new Login();
+            login.setLocationRelativeTo(null);
+            login.setVisible(true);
         });
     }
 }

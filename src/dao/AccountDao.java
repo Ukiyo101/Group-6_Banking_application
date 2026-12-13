@@ -4,9 +4,12 @@ package dao;
 import database.MySqlConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.math.BigDecimal;
 import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.List;
 import model.AccountData;
 
 public class AccountDao {
@@ -64,5 +67,76 @@ public class AccountDao {
         }
 
         return false;
+    }
+
+    public AccountData getAccount(int userId) {
+
+        String sql = "SELECT account_id, user_id, account_number, "
+                + "account_type, balance FROM accounts "
+                + "WHERE user_id = ? LIMIT 1";
+
+        try (Connection connection = database.openConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, userId);
+
+            try (ResultSet result = statement.executeQuery()) {
+
+                if (result.next()) {
+
+                    AccountData account = new AccountData(
+                            result.getInt("user_id"),
+                            result.getString("account_number"),
+                            result.getString("account_type"),
+                            result.getBigDecimal("balance")
+                    );
+
+                    return account;
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Get account error: " + e.getMessage());
+        }
+
+        return null;
+    }
+
+    public List<Object[]> getTransactionHistory(int userId) {
+
+        List<Object[]> transactions = new ArrayList<>();
+
+        String sql = "SELECT t.transaction_type, t.amount, "
+                + "t.description, t.transaction_date "
+                + "FROM transactions t "
+                + "INNER JOIN accounts a "
+                + "ON t.account_id = a.account_id "
+                + "WHERE a.user_id = ? "
+                + "ORDER BY t.transaction_date DESC";
+
+        try (Connection connection = database.openConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, userId);
+
+            try (ResultSet result = statement.executeQuery()) {
+
+                while (result.next()) {
+
+                    transactions.add(new Object[]{
+                        result.getString("transaction_type"),
+                        result.getBigDecimal("amount"),
+                        result.getString("description"),
+                        result.getTimestamp("transaction_date")
+                    });
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Transaction history error: "
+                    + e.getMessage());
+        }
+
+        return transactions;
     }
 }

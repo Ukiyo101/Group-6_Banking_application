@@ -1,34 +1,49 @@
 
 package controller;
 
-import view.Dashboardforusers;
-import view.FundTransfer;
+import dao.AccountDao;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
-import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
+import view.Dashboardforusers;
+import view.FundTransfer;
+import model.AccountData;
 
 public class DashboardController {
 
     private final Dashboardforusers view;
-    private boolean balanceVisible = false;
-    private final double balance = 50000.00;
+    private final AccountDao accountDao;
+    private final int userId;
+
+    private boolean balanceVisible = true;
+    private BigDecimal currentBalance = BigDecimal.ZERO;
 
     private DefaultTableModel tableModel;
     private TableRowSorter<DefaultTableModel> sorter;
 
-    public DashboardController(Dashboardforusers view) {
+    public DashboardController(Dashboardforusers view, int userId) {
 
         this.view = view;
+        this.userId = userId;
+        this.accountDao = new AccountDao();
 
         setupTransactionTable();
-        updateBalance();
+        loadAccountBalance();
+        loadTransactionHistory();
     }
 
     private void setupTransactionTable() {
 
         tableModel = new DefaultTableModel(
-                new Object[]{"Transaction Name", "Amount"}, 0
+                new Object[]{
+                    "Transaction Type",
+                    "Amount",
+                    "Description",
+                    "Date"
+                }, 0
         ) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -38,17 +53,26 @@ public class DashboardController {
 
         view.getTableleval().setModel(tableModel);
 
-        tableModel.addRow(new Object[]{"Salary Received", "Rs. 50000"});
-        tableModel.addRow(new Object[]{"Mobile Recharge", "Rs. 200"});
-        tableModel.addRow(new Object[]{"Shopping", "Rs. 1500"});
-
         sorter = new TableRowSorter<>(tableModel);
         view.getTableleval().setRowSorter(sorter);
     }
 
-    public void toggleBalance() {
+    private void loadAccountBalance() {
 
-        balanceVisible = !balanceVisible;
+        if (userId <= 0) {
+            currentBalance = BigDecimal.ZERO;
+            updateBalance();
+            return;
+        }
+
+        AccountData account = accountDao.getAccount(userId);
+
+        if (account != null && account.getBalance() != null) {
+            currentBalance = account.getBalance();
+        } else {
+            currentBalance = BigDecimal.ZERO;
+        }
+
         updateBalance();
     }
 
@@ -56,11 +80,33 @@ public class DashboardController {
 
         if (balanceVisible) {
             view.getAmountleavel().setText(
-                    String.format("Rs. %.2f", balance)
+                    "NPR " + currentBalance.toPlainString()
             );
         } else {
             view.getAmountleavel().setText("*************");
         }
+    }
+
+    private void loadTransactionHistory() {
+
+        tableModel.setRowCount(0);
+
+        if (userId <= 0) {
+            return;
+        }
+
+        List<Object[]> transactions =
+                accountDao.getTransactionHistory(userId);
+
+        for (Object[] transaction : transactions) {
+            tableModel.addRow(transaction);
+        }
+    }
+
+    public void toggleBalance() {
+
+        balanceVisible = !balanceVisible;
+        updateBalance();
     }
 
     public void openFundTransfer() {
@@ -74,7 +120,7 @@ public class DashboardController {
 
         JOptionPane.showMessageDialog(
                 view,
-                "Loan feature selected."
+                "Loan feature is coming soon."
         );
     }
 
@@ -82,25 +128,21 @@ public class DashboardController {
 
         JOptionPane.showMessageDialog(
                 view,
-                "Transaction Categories:\n\n"
-                + "1. Salary\n"
-                + "2. Shopping\n"
-                + "3. Mobile Recharge\n"
-                + "4. Bills\n"
-                + "5. Other Expenses"
+                "Transaction categorization feature is coming soon."
         );
     }
 
     public void showAllTransactions() {
 
         sorter.setRowFilter(null);
+        loadTransactionHistory();
     }
 
     public void searchTransaction() {
 
         String search = JOptionPane.showInputDialog(
                 view,
-                "Enter transaction name or amount:"
+                "Enter transaction name or description:"
         );
 
         if (search == null) {
@@ -114,16 +156,24 @@ public class DashboardController {
             return;
         }
 
-        sorter.setRowFilter(
-                RowFilter.regexFilter(
-                        "(?i)" + java.util.regex.Pattern.quote(search)
-                )
-        );
+        try {
+            sorter.setRowFilter(
+                    javax.swing.RowFilter.regexFilter(
+                            "(?i)" + Pattern.quote(search)
+                    )
+            );
 
-        if (view.getTableleval().getRowCount() == 0) {
+            if (view.getTableleval().getRowCount() == 0) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "No matching transactions found."
+                );
+            }
+
+        } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(
                     view,
-                    "No matching transaction found."
+                    "Invalid search."
             );
         }
     }
@@ -132,7 +182,7 @@ public class DashboardController {
 
         JOptionPane.showMessageDialog(
                 view,
-                "You have no new notifications."
+                "No new notifications."
         );
     }
 
@@ -140,7 +190,7 @@ public class DashboardController {
 
         JOptionPane.showMessageDialog(
                 view,
-                "Scan feature selected."
+                "QR scanner feature is coming soon."
         );
     }
 }

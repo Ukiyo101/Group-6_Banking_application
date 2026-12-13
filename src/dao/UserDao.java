@@ -7,7 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import model.UserData;
-import util.PasswordUtil;
+import controller.PasswordUtil;
 
 public class UserDao {
 
@@ -16,7 +16,7 @@ public class UserDao {
     public boolean registerUser(UserData user) {
 
         String sql = "INSERT INTO users (username, email, password) "
-                   + "VALUES (?, ?, ?)";
+                + "VALUES (?, ?, ?)";
 
         String hashedPassword =
                 PasswordUtil.hashPassword(user.getPassword());
@@ -46,7 +46,7 @@ public class UserDao {
     public UserData loginUser(String email, String password) {
 
         String sql = "SELECT user_id, username, email, password "
-                   + "FROM users WHERE email = ?";
+                + "FROM users WHERE email = ?";
 
         try (Connection connection = database.openConnection()) {
 

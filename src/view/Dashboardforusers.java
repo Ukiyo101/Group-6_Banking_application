@@ -1,4 +1,3 @@
-
 package view;
 
 import controller.DashboardController;
@@ -6,14 +5,21 @@ import controller.DashboardController;
 public class Dashboardforusers extends javax.swing.JFrame {
 
     private DashboardController controller;
+    private int userId;
 
     public Dashboardforusers() {
+        this(-1);
+    }
+
+    public Dashboardforusers(int userId) {
 
         initComponents();
 
+        this.userId = userId;
+
         setLocationRelativeTo(null);
 
-        controller = new DashboardController(this);
+        controller = new DashboardController(this, userId);
 
         Fundtransferbutton.addActionListener(
                 e -> controller.openFundTransfer()
@@ -50,6 +56,10 @@ public class Dashboardforusers extends javax.swing.JFrame {
         scanebutton.addActionListener(
                 e -> controller.scan()
         );
+    }
+
+    public int getUserId() {
+        return userId;
     }
 
     public javax.swing.JLabel getAmountleavel() {
