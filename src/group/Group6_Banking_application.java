@@ -1,5 +1,5 @@
 
-package main;
+package Group6_Banking_application;
 
 import controller.AuthController;
 import database.DatabaseInitializer;
