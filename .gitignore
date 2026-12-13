@@ -1,9 +1,17 @@
-/build/
-<<<<<<< HEAD
-/dist/
-=======
-<<<<<<< HEAD
-/dist/
-=======
->>>>>>> 279c773a25c5ee0584a655202337802cf45e8c0a
->>>>>>> origin/master
+
+# Private configuration
+config.properties
+
+# NetBeans private settings
+nbproject/private/
+
+# Build files
+build/
+dist/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log

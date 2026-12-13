@@ -7,22 +7,17 @@ import java.sql.SQLException;
 
 public class MySqlConnection implements DatabaseConnection {
 
-    private final String database = "banking application";
-    private final String username = "root";
-    private final String password = "1535";
-
     @Override
     public Connection openConnection() {
 
-        String url = "jdbc:mysql://localhost:3306/" + database;
-
         try {
             Connection connection = DriverManager.getConnection(
-                    url, username, password
+                    DatabaseConfig.getDatabaseUrl(),
+                    DatabaseConfig.getUsername(),
+                    DatabaseConfig.getPassword()
             );
 
-            System.out.println("Database connection successful");
-
+            System.out.println("Database connected successfully.");
             return connection;
 
         } catch (SQLException e) {
