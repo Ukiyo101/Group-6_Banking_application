@@ -1,3 +1,4 @@
+
 package view;
 
 import dao.UserDao;
@@ -14,7 +15,9 @@ public class Login extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         jPasswordField1.setText("");
 
-        jButton1.addActionListener(e -> loginUser());
+        loginbutton.addActionListener(e -> loginUser());
+
+        jButton2.addActionListener(e -> registerButtonActionPerformed());
     }
 
     private void loginUser() {
@@ -50,6 +53,14 @@ public class Login extends javax.swing.JFrame {
         }
     }
 
+    private void registerButtonActionPerformed() {
+
+        SignUp signup = new SignUp();
+        signup.setLocationRelativeTo(this);
+        signup.setVisible(true);
+        this.dispose();
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -63,7 +74,7 @@ public class Login extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jPasswordField1 = new javax.swing.JPasswordField();
         jLabel5 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        loginbutton = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
 
@@ -119,11 +130,11 @@ public class Login extends javax.swing.JFrame {
         jLabel5.setText("Forgot password?");
         jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(519, 272, -1, -1));
 
-        jButton1.setBackground(new java.awt.Color(31, 79, 216));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Login");
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 298, 594, 63));
+        loginbutton.setBackground(new java.awt.Color(31, 79, 216));
+        loginbutton.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        loginbutton.setForeground(new java.awt.Color(255, 255, 255));
+        loginbutton.setText("Login");
+        jPanel1.add(loginbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 298, 594, 63));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(606, 42, -1, 390));
 
@@ -141,7 +152,6 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -152,6 +162,7 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPasswordField jPasswordField1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton loginbutton;
     private javax.swing.JPanel logo;
     // End of variables declaration//GEN-END:variables
 }
