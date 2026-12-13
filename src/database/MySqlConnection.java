@@ -1,52 +1,34 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package database;
 
 import java.sql.Connection;
-import java.sql.*;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 
-/**
- *
-<<<<<<< HEAD
- */
-public class MySqlConnection extends DatabaseConnection {
-    
-=======
- * @author DELL
- */
 public class MySqlConnection implements DatabaseConnection {
-    
+
+    private final String database = "banking application";
+    private final String username = "root";
+    private final String password = "1535";
+
     @Override
->>>>>>> 279c773a25c5ee0584a655202337802cf45e8c0a
-    public Connection openConnection(){
-        try{
-            String database = "banking application";
-            String username = "root";
-<<<<<<< HEAD
-            String password = "1535";
-=======
-            String password = "hello123";
->>>>>>> 279c773a25c5ee0584a655202337802cf45e8c0a
-            Connection connection;
-            connection = DriverManager.getConnection(
-            "jdbc:mysql://localhost:3306/"+database, username, password);
-            if (connection == null){
-                System.out.println("not connection");
-            }else{
-                System.out.println("connection successful");
-                
-            }
+    public Connection openConnection() {
+
+        String url = "jdbc:mysql://localhost:3306/" + database;
+
+        try {
+            Connection connection = DriverManager.getConnection(
+                    url, username, password
+            );
+
+            System.out.println("Database connection successful");
+
             return connection;
-        }catch(Exception e){
-            System.out.print(e);
+
+        } catch (SQLException e) {
+            System.out.println("Database connection failed: "
+                    + e.getMessage());
+            return null;
         }
-        return null;
     }
-    
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 279c773a25c5ee0584a655202337802cf45e8c0a
