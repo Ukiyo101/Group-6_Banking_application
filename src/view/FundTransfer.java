@@ -4,8 +4,6 @@
  */
 package view;
 
-import javax.swing.JOptionPane;
-import javax.swing.JTextField;
 /**
  *
  * @author ~Aspire 5~
@@ -14,26 +12,28 @@ public class FundTransfer extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FundTransfer.class.getName());
 
-        // demo data (later this can come from your database)
-    private double balance = 125430.00;
-    private double dailyUsed = 28000.00;
-    private static final double DAILY_LIMIT = 100000.00;
-    private static final double PIN_LIMIT = 50000.00;
-    private static final String DEMO_PIN = "1234";
-    private final java.text.DecimalFormat money = new java.text.DecimalFormat("#,##0.00");
+    /**
+     * Creates new form FundTransfer
+     */
+        private double balance = 125430.00;
+    private static final double DAILY_LIMIT = 100000;
+    private static final double PIN_LIMIT = 50000;
+    private static final java.awt.Color GRAY = new java.awt.Color(102, 102, 102);
+        private double usedToday = 20000;   // amount already sent today (demo value)
 
     public FundTransfer() {
         initComponents();
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
         jTextField1.setEditable(false);
-        refreshBalance();
+        updateBalanceField();
+        updateLimitBar();
 
-        Selectbank.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
-            "Select bank", "Nabil Bank", "Global IME Bank", "NIC Asia Bank", "Everest Bank", "Nepal Bank"}));
-        Selectpurpose.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
-            "Select purpose", "Family support", "Rent", "Education", "Business", "Bills", "Other"}));
+        Selectbank.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {
+            "Select bank", "Nabil Bank", "Global IME Bank", "NIC Asia Bank", "Nepal Bank" }));
+        Selectpurpose.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {
+            "Select purpose", "Personal", "Family support", "Education", "Business", "Bills" }));
 
         addPlaceholder(Enteraccountnumber, "Enter account number");
         addPlaceholder(jTextField2, "0.00");
@@ -45,151 +45,14 @@ public class FundTransfer extends javax.swing.JFrame {
             public void changedUpdate(javax.swing.event.DocumentEvent e) { updateTotals(); }
         });
 
-        Cancel.addActionListener(e -> clearForm());
+        jButton9.addActionListener(e -> selectBeneficiary(jLabel4.getText()));
+        jButton10.addActionListener(e -> selectBeneficiary(jLabel5.getText()));
+        jButton11.addActionListener(e -> selectBeneficiary(jLabel6.getText()));
+        jButton12.addActionListener(e -> selectBeneficiary(jLabel7.getText()));
+
         Continue.addActionListener(e -> doTransfer());
+        Cancel.addActionListener(e -> clearForm());
         backtohome.addActionListener(e -> dispose());
-        jButton8.addActionListener(e -> dispose());
-
-        jButton3.addActionListener(e -> fillBeneficiary("01231234890"));
-        jButton4.addActionListener(e -> fillBeneficiary("9801123422"));
-        jButton6.addActionListener(e -> fillBeneficiary("04561234771"));
-        jButton7.addActionListener(e -> fillBeneficiary("07891234345"));
-    }
-
-    private void addPlaceholder(JTextField field, String placeholder) {
-        field.setText(placeholder);
-        field.setForeground(java.awt.Color.GRAY);
-        field.addFocusListener(new java.awt.event.FocusAdapter() {
-            @Override
-            public void focusGained(java.awt.event.FocusEvent e) {
-                if (field.getText().equals(placeholder)) {
-                    field.setText("");
-                    field.setForeground(java.awt.Color.BLACK);
-                }
-            }
-            @Override
-            public void focusLost(java.awt.event.FocusEvent e) {
-                if (field.getText().trim().isEmpty()) {
-                    field.setText(placeholder);
-                    field.setForeground(java.awt.Color.GRAY);
-                }
-            }
-        });
-    }
-
-    private void setPlaceholder(JTextField field, String placeholder) {
-        field.setText(placeholder);
-        field.setForeground(java.awt.Color.GRAY);
-    }
-
-    private void refreshBalance() {
-        jTextField1.setText("User A/C - NPR " + money.format(balance));
-        jProgressBar2.setValue((int) (dailyUsed / DAILY_LIMIT * 100));
-    }
-
-    private double getAmount() {
-        try {
-            String t = jTextField2.getText().trim().replace(",", "");
-            if (t.isEmpty()) return 0;
-            return Double.parseDouble(t);
-        } catch (NumberFormatException ex) {
-            return -1;
-        }
-    }
-
-    private double calcFee(double amount) {
-        if (amount <= 1000) return 0;
-        if (amount <= 25000) return 10;
-        if (amount <= 50000) return 25;
-        return 50;
-    }
-
-    private void updateTotals() {
-        double amount = getAmount();
-        if (amount <= 0) {
-            jLabel2.setText("NPR 0.00");
-            jLabel3.setText("NPR 0.00");
-            return;
-        }
-        double fee = calcFee(amount);
-        jLabel2.setText("NPR " + money.format(fee));
-        jLabel3.setText("NPR " + money.format(amount + fee));
-    }
-
-    private void fillBeneficiary(String accountNumber) {
-        Enteraccountnumber.setText(accountNumber);
-        Enteraccountnumber.setForeground(java.awt.Color.BLACK);
-    }
-
-    private void clearForm() {
-        setPlaceholder(Enteraccountnumber, "Enter account number");
-        setPlaceholder(jTextField2, "0.00");
-        setPlaceholder(Optional, "Optional");
-        Selectbank.setSelectedIndex(0);
-        Selectpurpose.setSelectedIndex(0);
-        updateTotals();
-    }
-
-    private void showError(String msg) {
-        JOptionPane.showMessageDialog(this, msg, "Fund Transfer", JOptionPane.ERROR_MESSAGE);
-    }
-
-    private void doTransfer() {
-        String acc = Enteraccountnumber.getText().trim();
-        if (!acc.matches("\\d{10,16}")) {
-            showError("Enter a valid account number (10 to 16 digits).");
-            Enteraccountnumber.requestFocus();
-            return;
-        }
-        if (Selectbank.getSelectedIndex() == 0) {
-            showError("Please select a bank.");
-            return;
-        }
-        double amount = getAmount();
-        if (amount <= 0) {
-            showError("Enter an amount greater than 0.");
-            jTextField2.requestFocus();
-            return;
-        }
-        if (Selectpurpose.getSelectedIndex() == 0) {
-            showError("Please select a purpose.");
-            return;
-        }
-
-        double fee = calcFee(amount);
-        double total = amount + fee;
-
-        if (total > balance) {
-            showError("Insufficient balance.");
-            return;
-        }
-        if (dailyUsed + amount > DAILY_LIMIT) {
-            showError("This transfer exceeds your daily limit of NPR 100,000.");
-            return;
-        }
-
-        if (amount > PIN_LIMIT) {
-            javax.swing.JPasswordField pin = new javax.swing.JPasswordField();
-            int r = JOptionPane.showConfirmDialog(this, pin, "Enter transaction PIN",
-                    JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-            if (r != JOptionPane.OK_OPTION) return;
-            if (!new String(pin.getPassword()).equals(DEMO_PIN)) {
-                showError("Wrong PIN.");
-                return;
-            }
-        }
-
-        int ok = JOptionPane.showConfirmDialog(this,
-                "Send NPR " + money.format(amount) + " to " + acc + " (" + Selectbank.getSelectedItem() + ")?\n"
-                + "Fee: NPR " + money.format(fee) + "\nTotal debit: NPR " + money.format(total),
-                "Confirm transfer", JOptionPane.YES_NO_OPTION);
-        if (ok != JOptionPane.YES_OPTION) return;
-
-        balance -= total;
-        dailyUsed += amount;
-        refreshBalance();
-        JOptionPane.showMessageDialog(this, "Transfer successful.");
-        clearForm();
     }
 
     /**
@@ -231,27 +94,36 @@ public class FundTransfer extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         MinaShrestha = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
+        jButton9 = new javax.swing.JButton();
+        jButton10 = new javax.swing.JButton();
+        jButton11 = new javax.swing.JButton();
+        jButton12 = new javax.swing.JButton();
+        jSeparator1 = new javax.swing.JSeparator();
+        jSeparator3 = new javax.swing.JSeparator();
+        jSeparator4 = new javax.swing.JSeparator();
+        jSeparator5 = new javax.swing.JSeparator();
+        jSeparator6 = new javax.swing.JSeparator();
+        jPanel3 = new javax.swing.JPanel();
+        Hiuser = new javax.swing.JLabel();
+        jButton13 = new javax.swing.JButton();
+        jButton14 = new javax.swing.JButton();
+        jButton15 = new javax.swing.JButton();
+        jButton16 = new javax.swing.JButton();
+        jPanel6 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         Transferlimit = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jProgressBar2 = new javax.swing.JProgressBar();
-        jPanel3 = new javax.swing.JPanel();
-        Hiuser = new javax.swing.JLabel();
-        jButton5 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
-        jButton8 = new javax.swing.JButton();
         FundTransfer = new javax.swing.JLabel();
         backtohome = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jPanel1.setForeground(new java.awt.Color(204, 204, 204));
         jPanel1.setPreferredSize(new java.awt.Dimension(780, 602));
 
         Fromaccount.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -260,6 +132,7 @@ public class FundTransfer extends javax.swing.JFrame {
 
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jTextField1.setText("User A/C - NPR 125,430.00");
+        jTextField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         Toaccountnumber.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -268,6 +141,7 @@ public class FundTransfer extends javax.swing.JFrame {
 
         Enteraccountnumber.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Enteraccountnumber.setText("Enter account number");
+        Enteraccountnumber.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
 
         Bank.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Bank.setForeground(new java.awt.Color(102, 102, 102));
@@ -275,6 +149,7 @@ public class FundTransfer extends javax.swing.JFrame {
 
         Selectbank.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Selectbank.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select bank" }));
+        Selectbank.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
         Selectbank.setMinimumSize(new java.awt.Dimension(72, 26));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -283,6 +158,7 @@ public class FundTransfer extends javax.swing.JFrame {
 
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jTextField2.setText("0.00");
+        jTextField2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
 
         Purpose.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Purpose.setForeground(new java.awt.Color(102, 102, 102));
@@ -290,6 +166,7 @@ public class FundTransfer extends javax.swing.JFrame {
 
         Selectpurpose.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Selectpurpose.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select purpose" }));
+        Selectpurpose.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
 
         Remarks.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Remarks.setForeground(new java.awt.Color(102, 102, 102));
@@ -297,8 +174,11 @@ public class FundTransfer extends javax.swing.JFrame {
 
         Optional.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Optional.setText("Optional");
+        Optional.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(229, 231, 235)));
 
-        jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel5.setBackground(new java.awt.Color(243, 246, 252));
+        jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jPanel5.setForeground(new java.awt.Color(204, 204, 204));
 
         Transferfee.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         Transferfee.setForeground(new java.awt.Color(102, 102, 102));
@@ -324,7 +204,7 @@ public class FundTransfer extends javax.swing.JFrame {
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Transferfee, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 498, Short.MAX_VALUE)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Totaldebit, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -347,8 +227,10 @@ public class FundTransfer extends javax.swing.JFrame {
         Cancel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         Cancel.setForeground(new java.awt.Color(51, 102, 255));
         Cancel.setText("Cancel");
-        Cancel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(51, 102, 255), 2));
+        Cancel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(51, 102, 255), 2, true));
+        Cancel.setContentAreaFilled(false);
         Cancel.setPreferredSize(new java.awt.Dimension(160, 48));
+        Cancel.addActionListener(this::CancelActionPerformed);
 
         Continue.setBackground(new java.awt.Color(51, 102, 255));
         Continue.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -364,36 +246,37 @@ public class FundTransfer extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(Purpose, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(262, 262, 262))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(Fromaccount, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(676, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTextField1)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                 .addComponent(Cancel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(36, 36, 36)
-                                .addComponent(Continue, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(Optional, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(Continue, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(18, 18, 18))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(Toaccountnumber, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jTextField2)
+                                    .addComponent(Enteraccountnumber, javax.swing.GroupLayout.DEFAULT_SIZE, 357, Short.MAX_VALUE))
+                                .addGap(14, 14, 14)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                        .addComponent(jTextField2)
-                                        .addComponent(Enteraccountnumber, javax.swing.GroupLayout.DEFAULT_SIZE, 365, Short.MAX_VALUE))
-                                    .addComponent(Toaccountnumber, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(48, 48, 48)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(Bank, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(Selectpurpose, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(Selectbank, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(Purpose, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(Bank, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                    .addComponent(Selectbank, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(Optional, javax.swing.GroupLayout.PREFERRED_SIZE, 736, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))
                         .addContainerGap())
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(Remarks, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(Remarks, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Fromaccount, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -403,154 +286,182 @@ public class FundTransfer extends javax.swing.JFrame {
                 .addComponent(Fromaccount, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(52, 52, 52)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Toaccountnumber)
                     .addComponent(Bank))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(Selectbank, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Enteraccountnumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(Enteraccountnumber)
+                        .addGap(2, 2, 2)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(Purpose))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Selectpurpose, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(Selectpurpose, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jTextField2)
+                        .addGap(2, 2, 2)))
                 .addGap(44, 44, 44)
                 .addComponent(Remarks)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(Optional, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(Optional, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
                 .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Continue, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Cancel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(47, 47, 47))
+                .addGap(26, 26, 26))
         );
 
-        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(47, 175, 760, 600));
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 0));
         jPanel2.setPreferredSize(new java.awt.Dimension(390, 410));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         RecentBeneficiaries.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         RecentBeneficiaries.setText("Recent Beneficiaries");
+        jPanel2.add(RecentBeneficiaries, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 19, 162, 29));
 
         AayushSharma.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         AayushSharma.setText("Aayush Sharma");
+        jPanel2.add(AayushSharma, new org.netbeans.lib.awtextra.AbsoluteConstraints(167, 74, -1, -1));
 
         jLabel4.setForeground(new java.awt.Color(102, 102, 102));
         jLabel4.setText("0123****890");
+        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(167, 106, 237, -1));
 
         SitaThapa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         SitaThapa.setText("Sita Thapa");
+        jPanel2.add(SitaThapa, new org.netbeans.lib.awtextra.AbsoluteConstraints(179, 161, 231, -1));
 
         jLabel5.setForeground(new java.awt.Color(102, 102, 102));
         jLabel5.setText("9801****22");
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(183, 199, -1, -1));
 
         RamKarki.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         RamKarki.setText("Ram Karki");
+        jPanel2.add(RamKarki, new org.netbeans.lib.awtextra.AbsoluteConstraints(179, 241, 189, -1));
 
         jLabel6.setForeground(new java.awt.Color(102, 102, 102));
         jLabel6.setText("0456****771");
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(179, 272, -1, -1));
 
         MinaShrestha.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         MinaShrestha.setText("Mina Shrestha");
+        jPanel2.add(MinaShrestha, new org.netbeans.lib.awtextra.AbsoluteConstraints(167, 323, -1, -1));
 
         jLabel7.setForeground(new java.awt.Color(102, 102, 102));
         jLabel7.setText("0789****345");
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(173, 353, -1, -1));
 
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Arrow icon (1).png"))); // NOI18N
-        jButton3.setBorderPainted(false);
-        jButton3.setContentAreaFilled(false);
+        jButton9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Arrow icon.png"))); // NOI18N
+        jButton9.setBorderPainted(false);
+        jButton9.setContentAreaFilled(false);
+        jPanel2.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 74, -1, -1));
 
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Arrow icon (1).png"))); // NOI18N
-        jButton4.setBorderPainted(false);
-        jButton4.setContentAreaFilled(false);
+        jButton10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Arrow icon.png"))); // NOI18N
+        jButton10.setBorderPainted(false);
+        jButton10.setContentAreaFilled(false);
+        jPanel2.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 161, -1, -1));
 
-        jButton6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Arrow icon (1).png"))); // NOI18N
-        jButton6.setBorderPainted(false);
-        jButton6.setContentAreaFilled(false);
+        jButton11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Arrow icon.png"))); // NOI18N
+        jButton11.setBorderPainted(false);
+        jButton11.setContentAreaFilled(false);
+        jPanel2.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 241, -1, -1));
 
-        jButton7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Arrow icon (1).png"))); // NOI18N
-        jButton7.setBorderPainted(false);
-        jButton7.setContentAreaFilled(false);
+        jButton12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Arrow icon.png"))); // NOI18N
+        jButton12.setBorderPainted(false);
+        jButton12.setContentAreaFilled(false);
+        jPanel2.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(84, 323, -1, -1));
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(RecentBeneficiaries, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(jButton3))
-                        .addGap(36, 36, 36)
-                        .addComponent(AayushSharma)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jButton7)
-                        .addGap(38, 38, 38)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(SitaThapa, javax.swing.GroupLayout.DEFAULT_SIZE, 342, Short.MAX_VALUE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(RamKarki, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel5)
-                                    .addComponent(jLabel6)
-                                    .addComponent(MinaShrestha)
-                                    .addComponent(jLabel7))
-                                .addGap(0, 0, Short.MAX_VALUE)))
-                        .addContainerGap())))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(RecentBeneficiaries, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+        jSeparator1.setForeground(new java.awt.Color(229, 231, 235));
+        jPanel2.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 139, 299, 10));
+        jPanel2.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 220, -1, -1));
+
+        jSeparator4.setForeground(new java.awt.Color(229, 231, 235));
+        jPanel2.add(jSeparator4, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 380, 290, 10));
+
+        jSeparator5.setForeground(new java.awt.Color(229, 231, 235));
+        jPanel2.add(jSeparator5, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 300, 290, 10));
+
+        jSeparator6.setForeground(new java.awt.Color(229, 231, 235));
+        jPanel2.add(jSeparator6, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 220, 290, -1));
+
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(825, 175, 410, 414));
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jPanel3.setForeground(new java.awt.Color(204, 204, 204));
+
+        Hiuser.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        Hiuser.setText("Hi User");
+        Hiuser.setToolTipText("");
+
+        jButton13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Notification icon.png"))); // NOI18N
+        jButton13.setBorderPainted(false);
+        jButton13.setContentAreaFilled(false);
+
+        jButton14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Search icon.png"))); // NOI18N
+        jButton14.setBorderPainted(false);
+        jButton14.setContentAreaFilled(false);
+
+        jButton15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/View icon.png"))); // NOI18N
+        jButton15.setBorderPainted(false);
+        jButton15.setContentAreaFilled(false);
+
+        jButton16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Home icon.png"))); // NOI18N
+        jButton16.setBorderPainted(false);
+        jButton16.setContentAreaFilled(false);
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(jButton16)
                 .addGap(26, 26, 26)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(AayushSharma)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel4))
-                    .addComponent(jButton3))
-                .addGap(37, 37, 37)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton4)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(SitaThapa)
-                        .addGap(18, 18, 18)
-                        .addComponent(jLabel5)))
-                .addGap(31, 31, 31)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton6)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(RamKarki)
-                        .addGap(18, 18, 18)
-                        .addComponent(jLabel6)))
-                .addGap(33, 33, 33)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(MinaShrestha)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel7))
-                    .addComponent(jButton7))
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addComponent(Hiuser, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 856, Short.MAX_VALUE)
+                .addComponent(jButton14)
+                .addGap(18, 18, 18)
+                .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButton15)
+                .addGap(20, 20, 20))
         );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jButton13, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButton15, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButton14, javax.swing.GroupLayout.Alignment.LEADING)))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(Hiuser, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton16))))
+                .addContainerGap(9, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 1240, 80));
+
+        jPanel6.setBackground(new java.awt.Color(243, 246, 252));
+        jPanel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         jPanel4.setBackground(new java.awt.Color(0, 0, 0));
-        jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         Transferlimit.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Transferlimit.setForeground(new java.awt.Color(255, 255, 255));
@@ -591,68 +502,11 @@ public class FundTransfer extends javax.swing.JFrame {
                 .addGap(28, 28, 28)
                 .addComponent(jLabel9)
                 .addGap(18, 18, 18)
-                .addComponent(jProgressBar2, javax.swing.GroupLayout.DEFAULT_SIZE, 15, Short.MAX_VALUE)
+                .addComponent(jProgressBar2, javax.swing.GroupLayout.DEFAULT_SIZE, 16, Short.MAX_VALUE)
                 .addGap(16, 16, 16))
         );
 
-        jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        Hiuser.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        Hiuser.setText("Hi User");
-        Hiuser.setToolTipText("");
-
-        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Notification icon.png"))); // NOI18N
-        jButton5.setBorderPainted(false);
-        jButton5.setContentAreaFilled(false);
-
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/View icon.png"))); // NOI18N
-        jButton2.setBorderPainted(false);
-        jButton2.setContentAreaFilled(false);
-
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Search icon.png"))); // NOI18N
-        jButton1.setBorderPainted(false);
-        jButton1.setContentAreaFilled(false);
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-
-        jButton8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Home icon.png"))); // NOI18N
-        jButton8.setBorderPainted(false);
-        jButton8.setContentAreaFilled(false);
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(49, 49, 49)
-                .addComponent(jButton8)
-                .addGap(18, 18, 18)
-                .addComponent(Hiuser, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton1)
-                .addGap(18, 18, 18)
-                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jButton5)
-                        .addComponent(jButton2)
-                        .addComponent(jButton1))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(Hiuser, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton8))
-                        .addGap(3, 3, 3)))
-                .addContainerGap(19, Short.MAX_VALUE))
-        );
-
-        FundTransfer.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        FundTransfer.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         FundTransfer.setText("Fund Transfer");
 
         backtohome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -662,61 +516,180 @@ public class FundTransfer extends javax.swing.JFrame {
         backtohome.setBorderPainted(false);
         backtohome.setContentAreaFilled(false);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addComponent(FundTransfer, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
+                .addContainerGap(809, Short.MAX_VALUE)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19))
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(FundTransfer, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(backtohome)
-                .addGap(26, 26, 26))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(27, 27, 27))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(12, 12, 12)
-                        .addComponent(FundTransfer))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(backtohome)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 596, Short.MAX_VALUE))
-                .addGap(13, 13, 13))
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(FundTransfer)
+                    .addComponent(backtohome))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 448, Short.MAX_VALUE)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18))
         );
+
+        getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, 1240, 690));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_jTextField1ActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void CancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CancelActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_CancelActionPerformed
+    private void msg(String text, String title, int type) {
+        javax.swing.JOptionPane.showMessageDialog(this, text, title, type);
+    }
 
+    private void addPlaceholder(javax.swing.JTextField field, String placeholder) {
+        field.setText(placeholder);
+        field.setForeground(GRAY);
+        field.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (field.getText().equals(placeholder)) {
+                    field.setText("");
+                    field.setForeground(java.awt.Color.BLACK);
+                }
+            }
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (field.getText().trim().isEmpty()) {
+                    field.setText(placeholder);
+                    field.setForeground(GRAY);
+                }
+            }
+        });
+    }
+
+    private void updateBalanceField() {
+        jTextField1.setText(String.format("User A/C - NPR %,.2f", balance));
+    }
+    private void updateLimitBar() {
+        jProgressBar2.setMinimum(0);
+        jProgressBar2.setMaximum((int) DAILY_LIMIT);
+        jProgressBar2.setValue((int) Math.min(usedToday, DAILY_LIMIT));
+
+        double percent = usedToday * 100.0 / DAILY_LIMIT;
+        if (percent >= 90) {
+            jProgressBar2.setForeground(new java.awt.Color(220, 38, 38));    // red
+        } else if (percent >= 50) {
+            jProgressBar2.setForeground(new java.awt.Color(245, 158, 11));   // orange
+        } else {
+            jProgressBar2.setForeground(new java.awt.Color(94, 196, 204));   // teal
+        }
+        jProgressBar2.setToolTipText(String.format("Used NPR %,.2f of NPR %,.2f today", usedToday, DAILY_LIMIT));
+    }
+    private double getAmount() {
+        try {
+            return Double.parseDouble(jTextField2.getText().trim().replace(",", ""));
+        } catch (NumberFormatException ex) {
+            return -1;
+        }
+    }
+
+    // example rule: free up to 25,000, NPR 10 above that. Change it to your rule.
+    private double calculateFee(double amount) {
+        return amount > 25000 ? 10 : 0;
+    }
+
+    private void updateTotals() {
+        double amount = Math.max(getAmount(), 0);
+        double fee = calculateFee(amount);
+        jLabel2.setText(String.format("NPR %,.2f", fee));
+        jLabel3.setText(String.format("NPR %,.2f", amount + fee));
+    }
+
+    private void selectBeneficiary(String account) {
+        Enteraccountnumber.setText(account);
+        Enteraccountnumber.setForeground(java.awt.Color.BLACK);
+    }
+
+    private void clearForm() {
+        Enteraccountnumber.setText("Enter account number");
+        Enteraccountnumber.setForeground(GRAY);
+        jTextField2.setText("0.00");
+        jTextField2.setForeground(GRAY);
+        Optional.setText("Optional");
+        Optional.setForeground(GRAY);
+        Selectbank.setSelectedIndex(0);
+        Selectpurpose.setSelectedIndex(0);
+        updateTotals();
+    }
+
+    private boolean askPin() {
+        javax.swing.JPasswordField pin = new javax.swing.JPasswordField();
+        int r = javax.swing.JOptionPane.showConfirmDialog(this, pin, "Enter transaction PIN",
+                javax.swing.JOptionPane.OK_CANCEL_OPTION, javax.swing.JOptionPane.PLAIN_MESSAGE);
+        if (r != javax.swing.JOptionPane.OK_OPTION) return false;
+        // demo PIN only. Replace with a database check later.
+        if (!new String(pin.getPassword()).equals("1234")) {
+            msg("Wrong PIN.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+
+    private void doTransfer() {
+        String account = Enteraccountnumber.getText().trim();
+        if (account.isEmpty() || account.equals("Enter account number")) {
+            msg("Enter the account number.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (Selectbank.getSelectedIndex() == 0) {
+            msg("Select a bank.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        double amount = getAmount();
+        if (amount <= 0) {
+            msg("Enter a valid amount.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (Selectpurpose.getSelectedIndex() == 0) {
+            msg("Select a purpose.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        double total = amount + calculateFee(amount);
+                if (usedToday + amount > DAILY_LIMIT) {
+            msg(String.format("Daily limit exceeded. You can still send NPR %,.2f today.",
+                    DAILY_LIMIT - usedToday), "Limit", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (total > balance) {
+            msg("Insufficient balance.", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (amount > PIN_LIMIT && !askPin()) return;
+
+        int ok = javax.swing.JOptionPane.showConfirmDialog(this,
+                String.format("Send NPR %,.2f to %s?%nTotal debit: NPR %,.2f", amount, account, total),
+                "Confirm transfer", javax.swing.JOptionPane.YES_NO_OPTION);
+        if (ok != javax.swing.JOptionPane.YES_OPTION) return;
+
+        balance -= total;
+        updateBalanceField();
+        msg("Transfer successful.", "Done", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        clearForm();
+    }
     /**
      * @param args the command line arguments
      */
@@ -765,14 +738,14 @@ public class FundTransfer extends javax.swing.JFrame {
     private javax.swing.JLabel Transferfee;
     private javax.swing.JLabel Transferlimit;
     private javax.swing.JButton backtohome;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton8;
+    private javax.swing.JButton jButton10;
+    private javax.swing.JButton jButton11;
+    private javax.swing.JButton jButton12;
+    private javax.swing.JButton jButton13;
+    private javax.swing.JButton jButton14;
+    private javax.swing.JButton jButton15;
+    private javax.swing.JButton jButton16;
+    private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -787,7 +760,13 @@ public class FundTransfer extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
     private javax.swing.JProgressBar jProgressBar2;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator3;
+    private javax.swing.JSeparator jSeparator4;
+    private javax.swing.JSeparator jSeparator5;
+    private javax.swing.JSeparator jSeparator6;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     // End of variables declaration//GEN-END:variables
