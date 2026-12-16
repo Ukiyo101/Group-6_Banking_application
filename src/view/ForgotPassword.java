@@ -35,7 +35,21 @@ public ForgotPassword() {
         // new Login().setVisible(true);
         this.dispose();
     });
-} 
+
+    // Contact support link
+    jLabel10.setText("<html>No longer have access to your email? <u>Contact support</u></html>");
+    jLabel10.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+            getContentPane().remove(jLabel10);
+        getContentPane().add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 690, 460, 20), 0);
+    jLabel10.addMouseListener(new java.awt.event.MouseAdapter() {
+        @Override
+        public void mouseClicked(java.awt.event.MouseEvent e) {
+            JOptionPane.showMessageDialog(ForgotPassword.this,
+                "Contact support:\nEmail: support@yourbank.com\nPhone: +977-1-XXXXXXX",
+                "Contact Support", JOptionPane.INFORMATION_MESSAGE);
+        }
+    });
+}
     
 
 
@@ -142,6 +156,8 @@ private void addPlaceholder(javax.swing.JTextField field, String placeholder) {
         Backtologin.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Backtologin.setForeground(new java.awt.Color(51, 102, 255));
         Backtologin.setText("Back to log in");
+        Backtologin.setBorderPainted(false);
+        Backtologin.setContentAreaFilled(false);
         getContentPane().add(Backtologin, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 610, -1, -1));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
