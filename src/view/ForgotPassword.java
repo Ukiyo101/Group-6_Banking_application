@@ -1,71 +1,166 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package view;
-import java.awt.Color;
-import java.util.Random;
-import javax.swing.JOptionPane;
 
-import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
+import controller.ForgotPasswordController;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import javax.swing.*;
 
-/**
- *
- * @author ~Aspire 5~
- */
-public class ForgotPassword extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ForgotPassword.class.getName());
+public class ForgotPassword extends JFrame {
 
-    /**
-     * Creates new form ForgotPassword
-     */
-   private String generatedCode = "";
-private boolean codeSent = false;
+    private final ForgotPasswordController controller;
 
-public ForgotPassword() {
-    initComponents();
-    setDefaultCloseOperation(DISPOSE_ON_CLOSE); // closing this window won't exit the whole app
-    setLocationRelativeTo(null);                // center the window
-    addPlaceholder(Enteryouremailaddress, "Enter your email address");
-    addPlaceholder(code, "Code");
+    private JTextField emailField;
+    private JTextField codeField;
+    private JPasswordField newPasswordField;
+    private JPasswordField confirmPasswordField;
+    private JLabel statusLabel;
 
-    // Back to log in button
-    Backtologin.addActionListener(e -> {
-        // new Login().setVisible(true);
-        this.dispose();
-    });
-} 
-    
+    public ForgotPassword() {
+        controller = new ForgotPasswordController();
 
+        setTitle("Forgot Password");
+        setSize(550, 520);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-// Placeholder text that disappears when the user clicks the field
-private void addPlaceholder(javax.swing.JTextField field, String placeholder) {
-    field.setForeground(Color.GRAY);
-    field.setText(placeholder);
-    field.addFocusListener(new java.awt.event.FocusAdapter() {
-        @Override
-        public void focusGained(java.awt.event.FocusEvent e) {
-            if (field.getText().equals(placeholder)) {
-                field.setText("");
-                field.setForeground(Color.BLACK);
+        createInterface();
+    }
+
+    private void createInterface() {
+        setLayout(new BorderLayout(15, 15));
+
+        JLabel heading = new JLabel(
+                "Reset Your Password",
+                SwingConstants.CENTER
+        );
+        heading.setFont(new java.awt.Font(
+                "Segoe UI", java.awt.Font.BOLD, 24
+        ));
+        add(heading, BorderLayout.NORTH);
+
+        JPanel form = new JPanel(new GridLayout(0, 1, 8, 8));
+        form.setBorder(BorderFactory.createEmptyBorder(
+                20, 35, 20, 35
+        ));
+
+        emailField = new JTextField();
+        codeField = new JTextField();
+        newPasswordField = new JPasswordField();
+        confirmPasswordField = new JPasswordField();
+        statusLabel = new JLabel("Enter your registered email address.");
+
+        JButton sendCodeButton = new JButton("Generate Verification Code");
+        JButton verifyButton = new JButton("Verify Code");
+        JButton resetButton = new JButton("Reset Password");
+        JButton backButton = new JButton("Back to Login");
+
+        form.add(new JLabel("Registered Email"));
+        form.add(emailField);
+        form.add(sendCodeButton);
+
+        form.add(new JLabel("Verification Code"));
+        form.add(codeField);
+        form.add(verifyButton);
+
+        form.add(new JLabel("New Password"));
+        form.add(newPasswordField);
+
+        form.add(new JLabel("Confirm New Password"));
+        form.add(confirmPasswordField);
+
+        form.add(resetButton);
+        form.add(statusLabel);
+        form.add(backButton);
+
+        add(form, BorderLayout.CENTER);
+
+        // Event listeners
+        sendCodeButton.addActionListener(e -> {
+            String code = controller.generateVerificationCode(
+                    emailField.getText()
+            );
+
+            if (code == null) {
+                showError(controller.getErrorMessage());
+            } else {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "DEMO MODE ONLY\n\nVerification code: "
+                        + code
+                        + "\n\nThis code has not been emailed.",
+                        "Verification Code",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+                statusLabel.setText("Verification code generated.");
             }
-        }
-        @Override
-        public void focusLost(java.awt.event.FocusEvent e) {
-            if (field.getText().trim().isEmpty()) {
-                field.setText(placeholder);
-                field.setForeground(Color.GRAY);
-            }
-        }
-    });
-}
+        });
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
+        verifyButton.addActionListener(e -> {
+            boolean verified = controller.verifyCode(
+                    emailField.getText(),
+                    codeField.getText()
+            );
+
+            if (verified) {
+                statusLabel.setText("Verification successful.");
+                JOptionPane.showMessageDialog(
+                        this, "Verification successful."
+                );
+            } else {
+                showError(controller.getErrorMessage());
+            }
+        });
+
+        resetButton.addActionListener(e -> {
+            String newPassword = new String(
+                    newPasswordField.getPassword()
+            );
+
+            String confirmPassword = new String(
+                    confirmPasswordField.getPassword()
+            );
+
+            boolean success = controller.resetPassword(
+                    emailField.getText(),
+                    codeField.getText(),
+                    newPassword,
+                    confirmPassword
+            );
+
+            if (success) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Password reset successfully!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+                dispose();
+            } else {
+                showError(controller.getErrorMessage());
+            }
+        });
+
+        backButton.addActionListener(e -> dispose());
+    }
+
+    private void showError(String message) {
+        JOptionPane.showMessageDialog(
+                this,
+                message,
+                "Password Reset Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() ->
+                new ForgotPassword().setVisible(true)
+        );
+    }
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -217,31 +312,6 @@ private void addPlaceholder(javax.swing.JTextField field, String placeholder) {
             }
         }
     }//GEN-LAST:event_SendresetlinkActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ForgotPassword().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Backtologin;

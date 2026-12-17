@@ -3,133 +3,165 @@ package controller;
 
 import dao.PasswordResetDao;
 import java.security.SecureRandom;
-import java.util.regex.Pattern;
 
 public class ForgotPasswordController {
 
-    private final PasswordResetDao resetDao = new PasswordResetDao();
+    private final PasswordResetDao passwordResetDao;
+    private String errorMessage;
 
-    private String errorMessage = "";
-
-    private static final Pattern EMAIL_PATTERN =
-            Pattern.compile("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
-
-    private final SecureRandom random = new SecureRandom();
-
-    public String generateVerificationCode() {
-        int code = random.nextInt(1000000);
-        return String.format("%06d", code);
+    public ForgotPasswordController() {
+        passwordResetDao = new PasswordResetDao();
     }
 
-    public boolean isValidEmail(String email) {
+    public String generateVerificationCode(String email) {
+        try {
+            email = validateEmail(email);
 
-        return email != null
-                && EMAIL_PATTERN.matcher(email.trim()).matches();
-    }
+            SecureRandom random = new SecureRandom();
+            String code = String.format(
+                    "%06d", random.nextInt(1000000)
+            );
 
-    // Call this after generating a code and before sending it by email.
-    public boolean saveVerificationCode(String email, String code) {
+            boolean saved = passwordResetDao.saveVerificationCode(
+                    email, code
+            );
 
-        errorMessage = "";
+            if (!saved) {
+                throw new IllegalStateException(
+                        "Could not save verification code."
+                );
+            }
 
-        if (!isValidEmail(email)) {
-            errorMessage = "Please enter a valid email address.";
-            return false;
+            errorMessage = null;
+
+            // Demo only: return the code for displaying in the test UI.
+            // Production version must send it through an email service.
+            return code;
+
+        } catch (Exception e) {
+            errorMessage = e.getMessage();
+            return null;
         }
-
-        if (code == null || !code.matches("[0-9]{6}")) {
-            errorMessage = "Invalid verification code.";
-            return false;
-        }
-
-        boolean saved = resetDao.saveVerificationCode(
-                email.trim().toLowerCase(),
-                code
-        );
-
-        if (!saved) {
-            errorMessage = "Could not save verification code.";
-        }
-
-        return saved;
     }
 
     public boolean verifyCode(String email, String code) {
+        try {
+            email = validateEmail(email);
 
-        errorMessage = "";
+            if (code == null || !code.trim().matches("\\d{6}")) {
+                throw new IllegalArgumentException(
+                        "Enter a valid six-digit verification code."
+                );
+            }
 
-        if (!isValidEmail(email)) {
-            errorMessage = "Please enter a valid email address.";
+            boolean valid = passwordResetDao.verifyCode(
+                    email, code.trim()
+            );
+
+            if (!valid) {
+                throw new IllegalArgumentException(
+                        "Invalid or expired verification code."
+                );
+            }
+
+            errorMessage = null;
+            return true;
+
+        } catch (Exception e) {
+            errorMessage = e.getMessage();
             return false;
         }
-
-        if (code == null || !code.matches("[0-9]{6}")) {
-            errorMessage = "Enter the six-digit verification code.";
-            return false;
-        }
-
-        boolean verified = resetDao.verifyCode(
-                email.trim().toLowerCase(),
-                code.trim()
-        );
-
-        if (!verified) {
-            errorMessage = "Incorrect or expired verification code.";
-        }
-
-        return verified;
     }
 
-    public boolean resetPassword(String email,
+    public boolean resetPassword(
+            String email,
             String code,
             String newPassword,
             String confirmPassword) {
 
-        errorMessage = "";
+        try {
+            email = validateEmail(email);
 
-        if (!isValidEmail(email)) {
-            errorMessage = "Please enter a valid email address.";
+            if (code == null || !code.trim().matches("\\d{6}")) {
+                throw new IllegalArgumentException(
+                        "Enter a valid six-digit verification code."
+                );
+            }
+
+            if (newPassword == null || newPassword.length() < 8) {
+                throw new IllegalArgumentException(
+                        "Password must contain at least 8 characters."
+                );
+            }
+
+            if (!newPassword.matches(".*[A-Z].*")) {
+                throw new IllegalArgumentException(
+                        "Password must contain at least one uppercase letter."
+                );
+            }
+
+            if (!newPassword.matches(".*[a-z].*")) {
+                throw new IllegalArgumentException(
+                        "Password must contain at least one lowercase letter."
+                );
+            }
+
+            if (!newPassword.matches(".*\\d.*")) {
+                throw new IllegalArgumentException(
+                        "Password must contain at least one number."
+                );
+            }
+
+            if (confirmPassword == null
+                    || !newPassword.equals(confirmPassword)) {
+                throw new IllegalArgumentException(
+                        "Passwords do not match."
+                );
+            }
+
+            boolean success = passwordResetDao.resetPassword(
+                    email,
+                    code.trim(),
+                    newPassword
+            );
+
+            if (!success) {
+                throw new IllegalArgumentException(
+                        "Password reset failed. The code may be invalid or expired."
+                );
+            }
+
+            errorMessage = null;
+            return true;
+
+        } catch (Exception e) {
+            errorMessage = e.getMessage();
             return false;
         }
+    }
 
-        if (code == null || !code.matches("[0-9]{6}")) {
-            errorMessage = "Enter the six-digit verification code.";
-            return false;
+    private String validateEmail(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Email address is required."
+            );
         }
 
-        if (newPassword == null || newPassword.length() < 8) {
-            errorMessage = "Password must contain at least 8 characters.";
-            return false;
+        email = email.trim();
+
+        if (!email.matches(
+                "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+            throw new IllegalArgumentException(
+                    "Enter a valid email address."
+            );
         }
 
-        if (!newPassword.matches(".*[A-Z].*")
-                || !newPassword.matches(".*[a-z].*")
-                || !newPassword.matches(".*[0-9].*")) {
-            errorMessage = "Password must contain uppercase, lowercase "
-                    + "and numeric characters.";
-            return false;
-        }
-
-        if (confirmPassword == null
-                || !newPassword.equals(confirmPassword)) {
-            errorMessage = "Passwords do not match.";
-            return false;
-        }
-
-        boolean success = resetDao.resetPassword(
-                email.trim().toLowerCase(),
-                code.trim(),
-                newPassword
-        );
-
-        if (!success) {
-            errorMessage = "Password reset failed. Check your code or try again.";
-        }
-
-        return success;
+        return email;
     }
 
     public String getErrorMessage() {
-        return errorMessage;
+        return errorMessage == null
+                ? "An unexpected password reset error occurred."
+                : errorMessage;
     }
 }
