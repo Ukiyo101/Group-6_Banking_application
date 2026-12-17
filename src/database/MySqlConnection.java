@@ -11,6 +11,8 @@ public class MySqlConnection implements DatabaseConnection {
     public Connection openConnection() {
 
         try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
             Connection connection = DriverManager.getConnection(
                     DatabaseConfig.getDatabaseUrl(),
                     DatabaseConfig.getUsername(),
@@ -18,10 +20,11 @@ public class MySqlConnection implements DatabaseConnection {
             );
 
             System.out.println("Database connected successfully.");
+
             return connection;
 
-        } catch (SQLException e) {
-            System.out.println("Database connection failed: "
+        } catch (ClassNotFoundException | SQLException e) {
+            System.err.println("Database connection failed: "
                     + e.getMessage());
             return null;
         }

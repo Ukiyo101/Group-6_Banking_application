@@ -263,5 +263,3 @@ private void addPlaceholder(javax.swing.JTextField field, String placeholder) {
     // End of variables declaration//GEN-END:variables
 }
 
-
-
