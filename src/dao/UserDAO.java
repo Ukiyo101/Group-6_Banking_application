@@ -61,8 +61,13 @@ public class UserDAO {
                         rs.getString("id_type"), rs.getString("id_number"));
                 user.setUserId(rs.getInt("user_id"));
                 user.setPasswordHash(rs.getString("password_hash"));
-                user.setDateOfBirth(rs.getDate("date_of_birth").toLocalDate());
-                user.setRegistrationDate(rs.getTimestamp("registration_date").toLocalDateTime());
+                Date dob = rs.getDate("date_of_birth");
+                if (dob != null) {
+                    user.setDateOfBirth(dob.toLocalDate());
+                }
+                java.sql.Timestamp registered = rs.getTimestamp("registration_date");
+                user.setRegistrationDate(registered != null ? registered.toLocalDateTime()
+                        : java.time.LocalDateTime.now());
 
                 return user;
             }

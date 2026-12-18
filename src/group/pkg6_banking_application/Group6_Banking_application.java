@@ -14,7 +14,7 @@ public class Group6_Banking_application {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        view.Login.main(args); // the app starts on the login page
     }
     
 }

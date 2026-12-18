@@ -18,7 +18,7 @@ public class LoginController {
     }
 
     public void login() {
-        String email = view.getEmailText();
+        String email = view.getEmailText().toLowerCase();
         char[] password = view.getPasswordChars();
         try {
             String error = Validator.validate(email, password);
@@ -36,7 +36,10 @@ public class LoginController {
                     JOptionPane.INFORMATION_MESSAGE);
             NavigationController.openDashboard(view, user);
         } catch (SQLException ex) {
-            show("Database error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            view.clearPassword();
+            show("Could not reach the database. Check that MySQL is running and the settings in "
+                    + "MySqlConnection.java are right.\n\nDetails: " + ex.getMessage(),
+                    "Database error", JOptionPane.ERROR_MESSAGE);
         } finally {
             Arrays.fill(password, '\0');
         }

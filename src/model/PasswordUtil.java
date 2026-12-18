@@ -31,11 +31,16 @@ public final class PasswordUtil {
 
     /** Returns true if the typed password matches the stored hash. */
     public static boolean matches(char[] password, String stored) {
-        String[] parts = stored.split(":");
-        int iterations = Integer.parseInt(parts[0]);
-        byte[] salt = Base64.getDecoder().decode(parts[1]);
-        byte[] expected = Base64.getDecoder().decode(parts[2]);
-        return MessageDigest.isEqual(expected, derive(password, salt, iterations));
+        try {
+            String[] parts = stored.split(":");
+            int iterations = Integer.parseInt(parts[0]);
+            byte[] salt = Base64.getDecoder().decode(parts[1]);
+            byte[] expected = Base64.getDecoder().decode(parts[2]);
+            return MessageDigest.isEqual(expected, derive(password, salt, iterations));
+        } catch (RuntimeException ex) {
+            // stored value is not in iterations:salt:hash format
+            return false;
+        }
     }
 
     private static byte[] derive(char[] password, byte[] salt, int iterations) {
