@@ -3,6 +3,7 @@ package controller;
 import model.UserData;
 import view.Dashboard;
 import view.ForgotPasswordDialog;
+import view.Loans;
 import view.Login;
 import view.Register;
 
@@ -32,7 +33,22 @@ public final class NavigationController {
             dashboard.dispose();
 
         });
+        dashboard.addLoansListener(e -> openLoans(dashboard, user));
         dashboard.setVisible(true);
         login.dispose();
+    }
+
+    /** Opens the Loans page for this user. The Dashboard is only hidden, so Back to home can show it again. */
+    public static void openLoans(Dashboard dashboard, UserData user) {
+        Loans loans = new Loans();
+        new LoansController(loans, user, dashboard);
+        loans.setVisible(true);
+        dashboard.setVisible(false);
+    }
+
+    /** Back to home: closes Loans and shows the same Dashboard (no second Dashboard is created). */
+    public static void backToDashboard(Loans loans, Dashboard dashboard) {
+        dashboard.setVisible(true);
+        loans.dispose();
     }
 }

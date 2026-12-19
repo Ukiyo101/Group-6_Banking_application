@@ -12,6 +12,12 @@
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/group/pkg6_banking_application/Group6_Banking_application.java</file>
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/model/PasswordUtil.java</file>
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/view/Login.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/controller/NavigationController.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/controller/LoansController.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/dao/LoanDAO.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/model/Loan.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/model/LoanCalculator.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/view/Dashboard.java</file>
         </group>
     </open-files>
 </project-private>
