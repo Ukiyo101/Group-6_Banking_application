@@ -71,7 +71,16 @@ public class CardManagement extends javax.swing.JFrame {
         makeNavItem(navAutoPayLabel, "Auto-Pay");
         makeNavItem(navFraudAlertsLabel, "Fraud Alerts");
         makeNavItem(navSecurityLabel, "Security");
-        makeNavItem(navNotificationsLabel, "Notifications");
+              navNotificationsLabel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        navNotificationsLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                Notification1 page = new Notification1();
+                page.setLocation(getLocation());
+                page.setVisible(true);
+                dispose();
+            }
+        });
         makeNavItem(navSupportLabel, "Support");
         makeNavItem(navLocatorLabel, "Locator");
 
@@ -84,7 +93,7 @@ public class CardManagement extends javax.swing.JFrame {
         });
        
     }
-        // Draws a pill-shaped switch picture (ON = blue, OFF = light grey)
+       
     private javax.swing.Icon makeToggleIcon(boolean on) {
         int w = 46, h = 26;
         java.awt.image.BufferedImage img =
@@ -93,24 +102,24 @@ public class CardManagement extends javax.swing.JFrame {
         g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
                 java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
 
-        // the pill-shaped track
+      
         g2.setColor(on ? new java.awt.Color(0x1D4ED8) : new java.awt.Color(0xD5DBE7));
         g2.fillRoundRect(0, 0, w, h, h, h);
 
-        // the white round knob (right side when ON, left side when OFF)
+     
         int d = h - 6;
         int x = on ? w - d - 3 : 3;
         g2.setColor(java.awt.Color.WHITE);
         g2.fillOval(x, 3, d, d);
         if (!on) {
-            g2.setColor(new java.awt.Color(0xC3CBDA));    // faint outline so the knob is visible on grey
+            g2.setColor(new java.awt.Color(0xC3CBDA));    
             g2.drawOval(x, 3, d - 1, d - 1);
         }
         g2.dispose();
         return new javax.swing.ImageIcon(img);
     }
 
-    // A cleaner slider: thick rounded track, blue filled part, white knob with a blue ring
+    
     private static class ModernSliderUI extends javax.swing.plaf.basic.BasicSliderUI {
 
         public ModernSliderUI() {
@@ -274,7 +283,7 @@ public class CardManagement extends javax.swing.JFrame {
         int answer = javax.swing.JOptionPane.showConfirmDialog(this,
                 "Do you want to log out?", "Log out", javax.swing.JOptionPane.YES_NO_OPTION);
         if (answer == javax.swing.JOptionPane.YES_OPTION) {
-            dispose();   // closes this window. Tomorrow we can open the login screen here
+            dispose();   
         }
     }
     private void makeConfirmToggle(javax.swing.JLabel toggle, boolean startsOn, String featureName) {
@@ -363,6 +372,7 @@ public class CardManagement extends javax.swing.JFrame {
 
         sidebarPanel.setBackground(new java.awt.Color(255, 255, 255));
         sidebarPanel.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(226, 232, 240)));
+        sidebarPanel.setPreferredSize(new java.awt.Dimension(300, 800));
         sidebarPanel.setVerifyInputWhenFocusTarget(false);
 
         logoLabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\IJgYqIyicCLccYDZ.png")); // NOI18N
@@ -458,7 +468,7 @@ public class CardManagement extends javax.swing.JFrame {
                     .addComponent(navNotificationsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(navSupportLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(navLocatorLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 52, Short.MAX_VALUE))
+                .addGap(0, 112, Short.MAX_VALUE))
             .addGroup(sidebarPanelLayout.createSequentialGroup()
                 .addGroup(sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(sidebarPanelLayout.createSequentialGroup()
@@ -496,29 +506,29 @@ public class CardManagement extends javax.swing.JFrame {
                 .addComponent(navSupportLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(navLocatorLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 232, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 192, Short.MAX_VALUE)
                 .addComponent(navLocatorLabel)
                 .addGap(54, 54, 54))
         );
 
-        mainPanel.add(sidebarPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 240, 840));
+        mainPanel.add(sidebarPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 300, 800));
 
         cardsTitleLabel.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
         cardsTitleLabel.setForeground(new java.awt.Color(23, 35, 63));
         cardsTitleLabel.setText("Cards");
         cardsTitleLabel.setPreferredSize(new java.awt.Dimension(300, 40));
-        mainPanel.add(cardsTitleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 40, -1, -1));
+        mainPanel.add(cardsTitleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 40, -1, -1));
 
         cardsSubtitleLabel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         cardsSubtitleLabel.setForeground(new java.awt.Color(132, 144, 165));
         cardsSubtitleLabel.setText("Manage your debit and credit cards");
-        mainPanel.add(cardsSubtitleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 80, -1, -1));
+        mainPanel.add(cardsSubtitleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 80, -1, -1));
 
         Debitcardlabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\card1.png")); // NOI18N
-        mainPanel.add(Debitcardlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 110, -1, -1));
+        mainPanel.add(Debitcardlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 110, -1, -1));
 
         CreditCardlabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\card2.png")); // NOI18N
-        mainPanel.add(CreditCardlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 300, -1, -1));
+        mainPanel.add(CreditCardlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 300, -1, -1));
 
         addNewCardButton.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         addNewCardButton.setForeground(new java.awt.Color(29, 78, 216));
@@ -526,7 +536,7 @@ public class CardManagement extends javax.swing.JFrame {
         addNewCardButton.setBorder(null);
         addNewCardButton.setFocusPainted(false);
         addNewCardButton.setPreferredSize(new java.awt.Dimension(400, 48));
-        mainPanel.add(addNewCardButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 500, 340, 50));
+        mainPanel.add(addNewCardButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 500, 340, 50));
 
         CardControlPanel.setBackground(new java.awt.Color(255, 255, 255));
         CardControlPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(232, 236, 244), 1, true));
@@ -639,18 +649,18 @@ public class CardManagement extends javax.swing.JFrame {
         jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\toggle-on.png")); // NOI18N
         CardControlPanel.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 300, -1, -1));
 
-        mainPanel.add(CardControlPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 110, 540, 603));
+        mainPanel.add(CardControlPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 110, 540, 603));
         CardControlPanel.getAccessibleContext().setAccessibleName("");
 
         Userlabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         Userlabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\PRASANNA\\Downloads\\user-profile.png")); // NOI18N
         Userlabel.setText("User");
         Userlabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 46));
-        mainPanel.add(Userlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 70, -1, -1));
+        mainPanel.add(Userlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1140, 70, -1, -1));
 
         getContentPane().add(mainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(-10, -20, 1300, 860));
 
-        setBounds(0, 0, 1297, 808);
+        setBounds(0, 0, 1294, 808);
     }// </editor-fold>//GEN-END:initComponents
 
     /**
