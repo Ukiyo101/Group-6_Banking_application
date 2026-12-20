@@ -4,49 +4,79 @@ package controller;
 import dao.DepositDao;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.sql.Date;
 import java.time.LocalDate;
 import model.DepositData;
 
 public class DepositController {
 
     private final DepositDao depositDao;
+
     private String errorMessage;
     private String lastMaturityAmount;
 
     public DepositController() {
         depositDao = new DepositDao();
+        errorMessage = "";
+        lastMaturityAmount = "0.00";
     }
 
     public String calculateMaturity(
             String amountText,
-            String rateText,
+            String interestRateText,
             String tenureText) {
 
+        errorMessage = "";
+
         try {
+
             BigDecimal amount = new BigDecimal(amountText.trim());
-            BigDecimal rate = new BigDecimal(rateText.trim());
+
+            BigDecimal interestRate =
+                    new BigDecimal(interestRateText.trim());
+
             int months = Integer.parseInt(tenureText.trim());
 
-            validateDeposit(amount, rate, months);
+            if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+                errorMessage = "Amount must be greater than zero.";
+                return null;
+            }
+
+            if (interestRate.compareTo(BigDecimal.ZERO) < 0
+                    || interestRate.compareTo(new BigDecimal("100")) > 0) {
+
+                errorMessage = "Interest rate must be between 0 and 100.";
+                return null;
+            }
+
+            if (months <= 0 || months > 600) {
+                errorMessage = "Tenure must be between 1 and 600 months.";
+                return null;
+            }
 
             BigDecimal interest = amount
-                    .multiply(rate)
+                    .multiply(interestRate)
                     .multiply(BigDecimal.valueOf(months))
-                    .divide(new BigDecimal("1200"), 2,
-                            RoundingMode.HALF_UP);
+                    .divide(
+                            new BigDecimal("1200"),
+                            2,
+                            RoundingMode.HALF_UP
+                    );
 
             BigDecimal maturity = amount.add(interest)
                     .setScale(2, RoundingMode.HALF_UP);
 
-            errorMessage = null;
-            return maturity.toPlainString();
+            lastMaturityAmount = maturity.toPlainString();
+
+            return lastMaturityAmount;
 
         } catch (NumberFormatException e) {
-            errorMessage = "Enter valid numbers for amount, interest and tenure.";
+
+            errorMessage = "Enter valid numeric values.";
             return null;
+
         } catch (Exception e) {
-            errorMessage = e.getMessage();
+
+            errorMessage = "Unable to calculate maturity amount.";
             return null;
         }
     }
@@ -55,114 +85,130 @@ public class DepositController {
             int accountId,
             String depositType,
             String amountText,
-            String rateText,
+            String interestRateText,
             String tenureText) {
 
+        errorMessage = "";
+
         try {
+
             if (accountId <= 0) {
-                throw new IllegalArgumentException("Invalid account.");
+                errorMessage = "Invalid account ID.";
+                return false;
             }
 
-            if (!"FIXED".equals(depositType)
-                    && !"RECURRING".equals(depositType)) {
-                throw new IllegalArgumentException(
-                        "Select a valid deposit type."
-                );
+            if (depositType == null
+                    || (!depositType.equalsIgnoreCase("FIXED")
+                    && !depositType.equalsIgnoreCase("RECURRING"))) {
+
+                errorMessage = "Please select a valid deposit type.";
+                return false;
+            }
+
+            String maturityResult = calculateMaturity(
+                    amountText,
+                    interestRateText,
+                    tenureText
+            );
+
+            if (maturityResult == null) {
+                return false;
             }
 
             BigDecimal amount = new BigDecimal(amountText.trim());
-            BigDecimal rate = new BigDecimal(rateText.trim());
+
+            BigDecimal interestRate =
+                    new BigDecimal(interestRateText.trim());
+
             int months = Integer.parseInt(tenureText.trim());
 
-            validateDeposit(amount, rate, months);
+            BigDecimal maturityAmount =
+                    new BigDecimal(maturityResult);
 
-            BigDecimal interest = amount
-                    .multiply(rate)
-                    .multiply(BigDecimal.valueOf(months))
-                    .divide(new BigDecimal("1200"), 2,
-                            RoundingMode.HALF_UP);
+            BigDecimal balance =
+                    depositDao.getAccountBalance(accountId);
 
-            BigDecimal maturity = amount.add(interest)
-                    .setScale(2, RoundingMode.HALF_UP);
+            if (balance == null) {
+                errorMessage = "Unable to retrieve account balance.";
+                return false;
+            }
 
-            LocalDate maturityDate = LocalDate.now().plusMonths(months);
+            if (balance.compareTo(amount) < 0) {
+                errorMessage = "Insufficient account balance.";
+                return false;
+            }
 
-            String depositNumber = "DEP"
-                    + System.currentTimeMillis();
+            String depositNumber =
+                    "DEP" + System.currentTimeMillis();
+
+            LocalDate maturityDate =
+                    LocalDate.now().plusMonths(months);
 
             DepositData deposit = new DepositData(
                     accountId,
                     depositNumber,
-                    depositType,
+                    depositType.toUpperCase(),
                     amount,
-                    rate,
+                    interestRate,
                     months,
-                    maturity,
-                    Date.valueOf(maturityDate)
+                    maturityAmount,
+                    maturityDate
             );
 
-            if (!depositDao.createDeposit(deposit)) {
-                throw new IllegalStateException(
-                        "Deposit could not be created. Check your balance and database."
-                );
+            boolean success = depositDao.createDeposit(deposit);
+
+            if (success) {
+
+                lastMaturityAmount =
+                        maturityAmount.toPlainString();
+
+                errorMessage = "";
+                return true;
+
+            } else {
+
+                errorMessage =
+                        "Deposit creation failed. Check your balance "
+                        + "and database connection.";
+
+                return false;
             }
 
-            lastMaturityAmount = maturity.toPlainString();
-            errorMessage = null;
-            return true;
-
         } catch (NumberFormatException e) {
-            errorMessage = "Enter valid numbers for amount, rate and tenure.";
+
+            errorMessage = "Please enter valid deposit details.";
             return false;
+
         } catch (Exception e) {
-            errorMessage = e.getMessage();
+
+            errorMessage = "Deposit error: " + e.getMessage();
             return false;
-        }
-    }
-
-    private void validateDeposit(
-            BigDecimal amount,
-            BigDecimal rate,
-            int months) {
-
-        if (amount.compareTo(BigDecimal.ZERO) <= 0
-                || amount.compareTo(new BigDecimal("10000000")) > 0) {
-            throw new IllegalArgumentException(
-                    "Deposit amount must be between NPR 0 and NPR 10,000,000."
-            );
-        }
-
-        if (amount.scale() > 2) {
-            throw new IllegalArgumentException(
-                    "Deposit amount can have a maximum of two decimal places."
-            );
-        }
-
-        if (rate.compareTo(BigDecimal.ZERO) < 0
-                || rate.compareTo(new BigDecimal("30")) > 0) {
-            throw new IllegalArgumentException(
-                    "Interest rate must be between 0 and 30 percent."
-            );
-        }
-
-        if (months < 1 || months > 120) {
-            throw new IllegalArgumentException(
-                    "Tenure must be between 1 and 120 months."
-            );
         }
     }
 
     public BigDecimal getAccountBalance(int accountId) {
-        return depositDao.getAccountBalance(accountId);
+
+        try {
+
+            if (accountId <= 0) {
+                errorMessage = "Invalid account ID.";
+                return null;
+            }
+
+            return depositDao.getAccountBalance(accountId);
+
+        } catch (Exception e) {
+
+            errorMessage = "Unable to retrieve account balance.";
+            return null;
+        }
     }
 
     public String getLastMaturityAmount() {
-        return lastMaturityAmount == null ? "0.00" : lastMaturityAmount;
+        return lastMaturityAmount;
     }
 
     public String getErrorMessage() {
-        return errorMessage == null
-                ? "An unexpected deposit error occurred."
-                : errorMessage;
+        return errorMessage;
     }
 }

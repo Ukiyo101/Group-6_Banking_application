@@ -2,198 +2,295 @@
 package view;
 
 import controller.DepositController;
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
 import java.math.BigDecimal;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import java.text.DecimalFormat;
+import javax.swing.ButtonGroup;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
 
-public class CashDeposit extends JFrame {
+public class CashDeposit extends javax.swing.JFrame {
 
     private final int accountId;
     private final DepositController controller;
-
-    private JComboBox<String> depositTypeBox;
-    private JTextField amountField;
-    private JTextField interestField;
-    private JTextField tenureField;
-    private JLabel balanceLabel;
-    private JLabel maturityLabel;
-    private JLabel statusLabel;
-    private DefaultTableModel tableModel;
+    private final ButtonGroup depositTypeGroup;
+    private JLabel availableBalanceLabel;
 
     public CashDeposit(int accountId) {
         this.accountId = accountId;
-        controller = new DepositController();
+        this.controller = new DepositController();
+        this.depositTypeGroup = new ButtonGroup();
 
-        setTitle("Fixed and Recurring Deposits");
-        setSize(950, 650);
+        initComponents();
+
+        setTitle("Banking Application - Deposits");
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setResizable(false);
 
-        createInterface();
+        setupDepositPage();
+        addListeners();
         refreshBalance();
     }
 
-    private void createInterface() {
-        setLayout(new BorderLayout(15, 15));
+    private void setupDepositPage() {
 
-        JLabel heading = new JLabel(
-                "Fixed and Recurring Deposits",
-                SwingConstants.CENTER
+        Rs100000.setText("");
+
+        cbmtenure.removeAllItems();
+        cbmtenure.addItem("3");
+        cbmtenure.addItem("6");
+        cbmtenure.addItem("12");
+        cbmtenure.addItem("24");
+        cbmtenure.addItem("36");
+
+        txtinterestrate.setText("6.8");
+
+        depositTypeGroup.add(fixeddepositbutton);
+        depositTypeGroup.add(recurringdepositbutton);
+
+        fixeddepositbutton.setSelected(true);
+
+        availableBalanceLabel = new JLabel(
+                "Available Balance: Loading...",
+                SwingConstants.LEFT
         );
-        heading.setFont(new java.awt.Font(
-                "Segoe UI", java.awt.Font.BOLD, 24
-        ));
-        add(heading, BorderLayout.NORTH);
 
-        JPanel mainPanel = new JPanel(new GridLayout(1, 2, 15, 15));
+        availableBalanceLabel.setFont(
+                new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 15)
+        );
 
-        JPanel form = new JPanel(new GridLayout(0, 1, 8, 8));
-        form.setBorder(BorderFactory.createTitledBorder(
-                "Create Deposit"
-        ));
+        getContentPane().add(
+                availableBalanceLabel,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                        310, 80, 400, 25
+                )
+        );
 
-        balanceLabel = new JLabel("Available Balance: Loading...");
+        rs106800.setText("NPR 0.00");
+        rs6800.setText("NPR 0.00");
 
-        depositTypeBox = new JComboBox<>(new String[]{
-            "FIXED", "RECURRING"
+        ProgressBar1.setMinimum(0);
+        ProgressBar1.setMaximum(100);
+        ProgressBar2.setMinimum(0);
+        ProgressBar2.setMaximum(100);
+        ProgressBar3.setMinimum(0);
+        ProgressBar3.setMaximum(100);
+
+        jButton1.setText("Create Deposit");
+    }
+
+    private void addListeners() {
+
+        fixeddepositbutton.addActionListener(e -> {
+            fixeddepositbutton.setSelected(true);
+            updateDepositType();
         });
 
-        amountField = new JTextField();
-        interestField = new JTextField("7.00");
-        tenureField = new JTextField("12");
+        recurringdepositbutton.addActionListener(e -> {
+            recurringdepositbutton.setSelected(true);
+            updateDepositType();
+        });
 
-        maturityLabel = new JLabel("Estimated maturity: NPR 0.00");
-        statusLabel = new JLabel("Enter deposit details.");
+        cbmtenure.addActionListener(e -> calculateDeposit());
 
-        JButton calculateButton = new JButton("Calculate Maturity");
-        JButton createButton = new JButton("Create Deposit");
-        JButton clearButton = new JButton("Clear");
+        Rs100000.addActionListener(e -> calculateDeposit());
 
-        form.add(balanceLabel);
-        form.add(new JLabel("Deposit Type"));
-        form.add(depositTypeBox);
-        form.add(new JLabel("Deposit Amount (NPR)"));
-        form.add(amountField);
-        form.add(new JLabel("Annual Interest Rate (%)"));
-        form.add(interestField);
-        form.add(new JLabel("Tenure (Months)"));
-        form.add(tenureField);
-        form.add(calculateButton);
-        form.add(maturityLabel);
-        form.add(createButton);
-        form.add(clearButton);
-        form.add(statusLabel);
+        txtinterestrate.addActionListener(e -> calculateDeposit());
 
-        mainPanel.add(form);
+        jButton1.addActionListener(e -> createDeposit());
 
-        JPanel historyPanel = new JPanel(new BorderLayout());
-        historyPanel.setBorder(BorderFactory.createTitledBorder(
-                "Deposits Created During This Session"
-        ));
+        logoutbutton.addActionListener(e -> logout());
 
-        tableModel = new DefaultTableModel(
-                new String[]{
-                    "Type", "Amount", "Rate", "Months", "Maturity"
-                }, 0
-        ) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
+        clearDepositFields();
+    }
 
-        historyPanel.add(
-                new JScrollPane(new JTable(tableModel)),
-                BorderLayout.CENTER
+    private void updateDepositType() {
+
+        if (fixeddepositbutton.isSelected()) {
+            createdepositleval.setText("Create Fixed Deposit");
+        } else {
+            createdepositleval.setText("Create Recurring Deposit");
+        }
+
+        calculateDeposit();
+    }
+
+    private void calculateDeposit() {
+
+        String amount = Rs100000.getText().trim();
+        String rate = txtinterestrate.getText().trim();
+        String months = (String) cbmtenure.getSelectedItem();
+
+        if (amount.isEmpty() || rate.isEmpty() || months == null) {
+            return;
+        }
+
+        String maturity = controller.calculateMaturity(
+                amount,
+                rate,
+                months
         );
 
-        mainPanel.add(historyPanel);
-        add(mainPanel, BorderLayout.CENTER);
+        if (maturity == null) {
+            rs106800.setText("NPR 0.00");
+            rs6800.setText("NPR 0.00");
+            return;
+        }
 
-        // Event listeners
-        calculateButton.addActionListener(e -> {
-            String result = controller.calculateMaturity(
-                    amountField.getText(),
-                    interestField.getText(),
-                    tenureField.getText()
+        try {
+            BigDecimal amountValue = new BigDecimal(amount);
+            BigDecimal maturityValue = new BigDecimal(maturity);
+
+            BigDecimal interest = maturityValue.subtract(amountValue);
+
+            rs106800.setText(
+                    "NPR " + formatMoney(maturityValue)
             );
 
-            if (result == null) {
-                JOptionPane.showMessageDialog(
-                        this,
-                        controller.getErrorMessage(),
-                        "Calculation Error",
-                        JOptionPane.ERROR_MESSAGE
-                );
-            } else {
-                maturityLabel.setText("Estimated maturity: NPR " + result);
-                statusLabel.setText("Calculation completed.");
-            }
-        });
+            rs6800.setText(
+                    "NPR " + formatMoney(interest)
+            );
 
-        createButton.addActionListener(e -> {
-            String type = (String) depositTypeBox.getSelectedItem();
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter a valid amount and interest rate."
+            );
+        }
+    }
 
+    private void createDeposit() {
+
+        String type = fixeddepositbutton.isSelected()
+                ? "FIXED"
+                : "RECURRING";
+
+        String amount = Rs100000.getText().trim();
+        String rate = txtinterestrate.getText().trim();
+        String months = (String) cbmtenure.getSelectedItem();
+
+        if (amount.isEmpty() || rate.isEmpty() || months == null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please complete all deposit details.",
+                    "Missing Information",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        int confirmation = JOptionPane.showConfirmDialog(
+                this,
+                "Create " + type + " deposit?\n"
+                + "Amount: NPR " + amount + "\n"
+                + "Interest Rate: " + rate + "%\n"
+                + "Tenure: " + months + " months",
+                "Confirm Deposit",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirmation != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        jButton1.setEnabled(false);
+
+        try {
             boolean success = controller.createDeposit(
                     accountId,
                     type,
-                    amountField.getText(),
-                    interestField.getText(),
-                    tenureField.getText()
+                    amount,
+                    rate,
+                    months
             );
 
             if (success) {
+
                 String maturity = controller.getLastMaturityAmount();
 
-                tableModel.addRow(new Object[]{
-                    type,
-                    "NPR " + amountField.getText(),
-                    interestField.getText() + "%",
-                    tenureField.getText(),
-                    "NPR " + maturity
-                });
-
                 JOptionPane.showMessageDialog(
-                        this, "Deposit created successfully!"
+                        this,
+                        "Deposit created successfully!\n\n"
+                        + "Deposit Type: " + type + "\n"
+                        + "Deposit Amount: NPR " + amount + "\n"
+                        + "Maturity Amount: NPR " + maturity,
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE
                 );
 
-                clearFields();
                 refreshBalance();
-                statusLabel.setText("Deposit created.");
+                clearDepositFields();
+
             } else {
+
                 JOptionPane.showMessageDialog(
                         this,
                         controller.getErrorMessage(),
-                        "Deposit Error",
+                        "Deposit Failed",
                         JOptionPane.ERROR_MESSAGE
                 );
             }
-        });
 
-        clearButton.addActionListener(e -> clearFields());
+        } catch (Exception ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Something went wrong: " + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+        } finally {
+            jButton1.setEnabled(true);
+        }
     }
 
     private void refreshBalance() {
+
         BigDecimal balance = controller.getAccountBalance(accountId);
 
-        balanceLabel.setText(balance == null
-                ? "Available Balance: Unavailable"
-                : "Available Balance: NPR " + balance.toPlainString());
+        if (balance == null) {
+            availableBalanceLabel.setText(
+                    "Available Balance: Unavailable"
+            );
+        } else {
+            availableBalanceLabel.setText(
+                    "Available Balance: NPR " + formatMoney(balance)
+            );
+        }
     }
 
-    private void clearFields() {
-        amountField.setText("");
-        interestField.setText("7.00");
-        tenureField.setText("12");
-        maturityLabel.setText("Estimated maturity: NPR 0.00");
+    private void clearDepositFields() {
+
+        Rs100000.setText("");
+        txtinterestrate.setText("6.8");
+        cbmtenure.setSelectedItem("12");
+
+        rs106800.setText("NPR 0.00");
+        rs6800.setText("NPR 0.00");
+
+        fixeddepositbutton.setSelected(true);
+        createdepositleval.setText("Create Fixed Deposit");
     }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() ->
-                new CashDeposit(1).setVisible(true)
+    private void logout() {
+
+        int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to log out?",
+                "Logout",
+                JOptionPane.YES_NO_OPTION
         );
+
+        if (choice == JOptionPane.YES_OPTION) {
+            dispose();
+            new Login().setVisible(true);
+        }
+    }
+
+    private String formatMoney(BigDecimal amount) {
+        return new DecimalFormat("#,##0.00").format(amount);
     }
 
     @SuppressWarnings("unchecked")

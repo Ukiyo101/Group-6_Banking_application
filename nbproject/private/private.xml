@@ -16,6 +16,18 @@
             <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/view/FundTransfer.java</file>
             <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/view/KYC_Verification.java</file>
             <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/view/LoginResetForm.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/view/CashDeposit.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/database/DatabaseConfig.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/database/DatabaseInitializer.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/model/BillPayment.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/model/DepositData.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/model/PasswordResetData.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/dao/BillPaymentDAO.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/dao/DepositDAO.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/dao/PassswordResetDAO.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/controller/BillPaymentController.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/controller/DepositController.java</file>
+            <file>file:/C:/Users/Asus/OneDrive/Documents/NetBeansProjects/Group-6_Banking_application/src/controller/ForgotPasswordController.java</file>
         </group>
     </open-files>
 </project-private>

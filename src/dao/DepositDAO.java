@@ -26,7 +26,8 @@ public class DepositDao {
                 || deposit.getMaturityAmount().compareTo(BigDecimal.ZERO) <= 0
                 || deposit.getMaturityDate() == null
                 || deposit.getDepositNumber() == null
-                || deposit.getDepositNumber().trim().isEmpty()) {
+                || deposit.getDepositNumber().trim().isEmpty()
+                || deposit.getDepositType() == null) {
             return false;
         }
 
@@ -59,6 +60,7 @@ public class DepositDao {
             connection.setAutoCommit(false);
 
             try {
+
                 BigDecimal balance;
 
                 try (PreparedStatement ps =
@@ -79,6 +81,7 @@ public class DepositDao {
 
                 if (balance == null
                         || balance.compareTo(deposit.getAmount()) < 0) {
+
                     connection.rollback();
                     return false;
                 }
@@ -107,7 +110,11 @@ public class DepositDao {
                     ps.setInt(6, deposit.getTenureMonths());
                     ps.setBigDecimal(7, deposit.getMaturityAmount());
                     ps.setString(8, "ACTIVE");
-                    ps.setDate(9, deposit.getMaturityDate());
+
+                    ps.setDate(
+                            9,
+                            java.sql.Date.valueOf(deposit.getMaturityDate())
+                    );
 
                     ps.executeUpdate();
                 }
@@ -118,8 +125,10 @@ public class DepositDao {
                     ps.setInt(1, deposit.getAccountId());
                     ps.setString(2, "DEPOSIT");
                     ps.setBigDecimal(3, deposit.getAmount());
-                    ps.setString(4,
-                            deposit.getDepositType() + " deposit created");
+                    ps.setString(
+                            4,
+                            deposit.getDepositType() + " deposit created"
+                    );
 
                     ps.executeUpdate();
                 }
@@ -128,23 +137,34 @@ public class DepositDao {
                 return true;
 
             } catch (SQLException e) {
-                connection.rollback();
-                System.err.println("Deposit error: " + e.getMessage());
-                return false;
 
-            } finally {
-                connection.setAutoCommit(true);
+                connection.rollback();
+
+                System.err.println(
+                        "Deposit transaction error: " + e.getMessage()
+                );
+
+                return false;
             }
 
         } catch (SQLException e) {
-            System.err.println("Database error: " + e.getMessage());
+
+            System.err.println(
+                    "Deposit database error: " + e.getMessage()
+            );
+
             return false;
         }
     }
 
     public BigDecimal getAccountBalance(int accountId) {
 
-        String sql = "SELECT balance FROM accounts WHERE account_id = ?";
+        if (accountId <= 0) {
+            return null;
+        }
+
+        String sql =
+                "SELECT balance FROM accounts WHERE account_id = ?";
 
         try (Connection connection = database.openConnection()) {
 
@@ -152,7 +172,8 @@ public class DepositDao {
                 return null;
             }
 
-            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            try (PreparedStatement ps =
+                    connection.prepareStatement(sql)) {
 
                 ps.setInt(1, accountId);
 
@@ -165,7 +186,10 @@ public class DepositDao {
             }
 
         } catch (SQLException e) {
-            System.err.println("Balance error: " + e.getMessage());
+
+            System.err.println(
+                    "Balance retrieval error: " + e.getMessage()
+            );
         }
 
         return null;
