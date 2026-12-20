@@ -5,6 +5,7 @@ import view.Dashboard;
 import view.ForgotPasswordDialog;
 import view.Loans;
 import view.Login;
+import view.MiniStatement;
 import view.Register;
 
 /** Opens and closes screens. */
@@ -34,6 +35,7 @@ public final class NavigationController {
 
         });
         dashboard.addLoansListener(e -> openLoans(dashboard, user));
+        dashboard.addMiniStatementListener(e -> openMiniStatement(dashboard, user));
         dashboard.setVisible(true);
         login.dispose();
     }
@@ -50,5 +52,26 @@ public final class NavigationController {
     public static void backToDashboard(Loans loans, Dashboard dashboard) {
         dashboard.setVisible(true);
         loans.dispose();
+    }
+
+    /** Opens the Mini Statement page for this user. The Dashboard is only hidden, so it can be shown again. */
+    public static void openMiniStatement(Dashboard dashboard, UserData user) {
+        MiniStatement statement = new MiniStatement();
+        new MiniStatementController(statement, user, dashboard);
+        statement.setVisible(true);
+        dashboard.setVisible(false);
+    }
+
+    /** Back to the profile / dashboard: closes Mini Statement and shows the same Dashboard. */
+    public static void backToDashboard(MiniStatement statement, Dashboard dashboard) {
+        dashboard.setVisible(true);
+        statement.dispose();
+    }
+
+    /** Log Out from Mini Statement: closes it and the hidden Dashboard, then shows the login page. */
+    public static void logout(MiniStatement statement, Dashboard dashboard) {
+        new Login().setVisible(true);
+        statement.dispose();
+        dashboard.dispose();
     }
 }

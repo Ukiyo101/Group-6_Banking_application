@@ -15,6 +15,7 @@ import model.UserData;
 /** Main page shown after a successful login. */
 public class Dashboard extends JFrame {
 
+    private final JButton miniStatementButton = new JButton("Mini Statement");
     private final JButton loansButton = new JButton("Loans");
     private final JButton logoutButton = new JButton("Logout");
 
@@ -40,6 +41,7 @@ public class Dashboard extends JFrame {
         addRow(details, "Registered on", String.valueOf(user.getRegistrationDate().toLocalDate()));
         panel.add(details, BorderLayout.CENTER);
         JPanel buttons = new JPanel(new GridLayout(1, 0, 10, 0));
+        buttons.add(miniStatementButton);
         buttons.add(loansButton);
         buttons.add(logoutButton);
         panel.add(buttons, BorderLayout.SOUTH);
@@ -58,6 +60,7 @@ public class Dashboard extends JFrame {
         panel.add(valueLabel);
     }
 
+    public void addMiniStatementListener(ActionListener listener) { miniStatementButton.addActionListener(listener); }
     public void addLoansListener(ActionListener listener) { loansButton.addActionListener(listener); }
     public void addLogoutListener(ActionListener listener) { logoutButton.addActionListener(listener); }
 }

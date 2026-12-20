@@ -18,6 +18,11 @@
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/model/Loan.java</file>
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/model/LoanCalculator.java</file>
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/view/Dashboard.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/controller/MiniStatementController.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/dao/TransactionDAO.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/model/Transaction.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/util/Format.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/util/StatementPdf.java</file>
         </group>
     </open-files>
 </project-private>
