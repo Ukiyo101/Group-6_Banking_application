@@ -104,7 +104,7 @@
                   <Component id="locatorbutton" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
                   <Component id="logoutbutton" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace pref="105" max="32767" attributes="0"/>
+                  <EmptySpace pref="179" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -124,6 +124,9 @@
               <Image iconType="3" name="/images/icon-qr.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="     QR Pay"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="dipositsbutton">
@@ -133,9 +136,7 @@
             </Property>
             <Property name="text" type="java.lang.String" value="     Deposits"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-              <Border info="org.netbeans.modules.form.compat2.border.EtchedBorderInfo">
-                <EtchetBorder/>
-              </Border>
+              <Border info="null"/>
             </Property>
           </Properties>
         </Component>
@@ -145,6 +146,9 @@
               <Image iconType="3" name="/images/icon-pin.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="  Locator"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="securitybutton">
@@ -153,6 +157,9 @@
               <Image iconType="3" name="/images/icon-shield.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value=" Security"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="supportbutton">
@@ -161,6 +168,9 @@
               <Image iconType="3" name="/images/icon-chat.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="  Support"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="notificationsbutton">
@@ -169,6 +179,9 @@
               <Image iconType="3" name="/images/icon-bell.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Notifications"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="logoutbutton">
@@ -185,6 +198,9 @@
               <Image iconType="3" name="/images/icon-zap.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="  Bills"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="autopaybutton">
@@ -193,6 +209,9 @@
               <Image iconType="3" name="/images/icon-repeat (1).png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="  Auto-Pay"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="cardbutton">
@@ -201,6 +220,9 @@
               <Image iconType="3" name="/images/icon-card (1).png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="  Cards"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="ststmentsbutton">
@@ -209,6 +231,9 @@
               <Image iconType="3" name="/images/icon-file (1).png"/>
             </Property>
             <Property name="text" type="java.lang.String" value=" Statments"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="froudalertsbutton">
@@ -217,6 +242,9 @@
               <Image iconType="3" name="/images/icon-alert.png"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Froud  Alerts"/>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="null"/>
+            </Property>
           </Properties>
         </Component>
       </SubComponents>

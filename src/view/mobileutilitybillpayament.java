@@ -259,40 +259,50 @@ public class mobileutilitybillpayament extends JFrame {
 
         qrpaybutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-qr.png"))); // NOI18N
         qrpaybutton.setText("     QR Pay");
+        qrpaybutton.setBorder(null);
 
         dipositsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-layers - Copy.png"))); // NOI18N
         dipositsbutton.setText("     Deposits");
-        dipositsbutton.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        dipositsbutton.setBorder(null);
 
         locatorbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-pin.png"))); // NOI18N
         locatorbutton.setText("  Locator");
+        locatorbutton.setBorder(null);
 
         securitybutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-shield.png"))); // NOI18N
         securitybutton.setText(" Security");
+        securitybutton.setBorder(null);
 
         supportbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-chat.png"))); // NOI18N
         supportbutton.setText("  Support");
+        supportbutton.setBorder(null);
 
         notificationsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-bell.png"))); // NOI18N
         notificationsbutton.setText("Notifications");
+        notificationsbutton.setBorder(null);
 
         logoutbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-user.png"))); // NOI18N
         logoutbutton.setText("     Log out");
 
         billsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-zap.png"))); // NOI18N
         billsbutton.setText("  Bills");
+        billsbutton.setBorder(null);
 
         autopaybutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-repeat (1).png"))); // NOI18N
         autopaybutton.setText("  Auto-Pay");
+        autopaybutton.setBorder(null);
 
         cardbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-card (1).png"))); // NOI18N
         cardbutton.setText("  Cards");
+        cardbutton.setBorder(null);
 
         ststmentsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-file (1).png"))); // NOI18N
         ststmentsbutton.setText(" Statments");
+        ststmentsbutton.setBorder(null);
 
         froudalertsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-alert.png"))); // NOI18N
         froudalertsbutton.setText("Froud  Alerts");
+        froudalertsbutton.setBorder(null);
 
         javax.swing.GroupLayout left_sidebarlevalLayout = new javax.swing.GroupLayout(left_sidebarleval);
         left_sidebarleval.setLayout(left_sidebarlevalLayout);
@@ -350,7 +360,7 @@ public class mobileutilitybillpayament extends JFrame {
                 .addComponent(locatorbutton)
                 .addGap(59, 59, 59)
                 .addComponent(logoutbutton)
-                .addContainerGap(105, Short.MAX_VALUE))
+                .addContainerGap(179, Short.MAX_VALUE))
         );
 
         getContentPane().add(left_sidebarleval, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 280, 880));
