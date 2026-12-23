@@ -265,17 +265,20 @@ public class Loans extends javax.swing.JFrame {
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Submit Application");
         jButton1.setBorder(null);
+        jButton1.setContentAreaFilled(false);
         getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(247, 683, 500, 40));
 
         jButton2.setForeground(new java.awt.Color(30, 91, 255));
-        jButton2.setText("Cancel");
         jButton2.setBorder(null);
+        jButton2.setContentAreaFilled(false);
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 690, 150, 30));
 
         repayment_Schedule_btn.setFont(new java.awt.Font("Inter 18pt", 1, 15)); // NOI18N
         repayment_Schedule_btn.setForeground(new java.awt.Color(30, 91, 255));
         repayment_Schedule_btn.setText("View Repayment Schedule");
         repayment_Schedule_btn.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(30, 91, 255)));
+        repayment_Schedule_btn.setContentAreaFilled(false);
         repayment_Schedule_btn.addActionListener(this::repayment_Schedule_btnActionPerformed);
         getContentPane().add(repayment_Schedule_btn, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 690, 370, 40));
 
@@ -310,12 +313,14 @@ public class Loans extends javax.swing.JFrame {
         back_home.setFont(new java.awt.Font("Inter 18pt", 1, 14)); // NOI18N
         back_home.setForeground(new java.awt.Color(30, 91, 255));
         back_home.setText("Back to home");
-        getContentPane().add(back_home, new org.netbeans.lib.awtextra.AbsoluteConstraints(1150, 100, -1, -1));
+        getContentPane().add(back_home, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 100, -1, -1));
 
         loans.setFont(new java.awt.Font("Inter 18pt", 1, 26)); // NOI18N
         loans.setText("Loans");
         getContentPane().add(loans, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 100, -1, -1));
-        getContentPane().add(back_to_home, new org.netbeans.lib.awtextra.AbsoluteConstraints(1150, 100, 100, 20));
+
+        back_to_home.setContentAreaFilled(false);
+        getContentPane().add(back_to_home, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 100, 100, 20));
 
         tenure_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/loan_use.png"))); // NOI18N
         getContentPane().add(tenure_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(418, 472, -1, -1));
@@ -438,6 +443,10 @@ public class Loans extends javax.swing.JFrame {
     private void repayment_Schedule_btnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_repayment_Schedule_btnActionPerformed
         // Handled by LoansController (it attaches its own listener with addScheduleListener).
     }//GEN-LAST:event_repayment_Schedule_btnActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments

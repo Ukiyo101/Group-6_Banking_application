@@ -118,7 +118,9 @@ public class Login extends javax.swing.JFrame {
         email.setText("Email");
         getContentPane().add(email, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 220, -1, -1));
 
+        passwordField.setBackground(new java.awt.Color(217, 217, 217));
         passwordField.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        passwordField.setOpaque(true);
         passwordField.addActionListener(this::passwordFieldActionPerformed);
         getContentPane().add(passwordField, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 350, 330, 50));
 
@@ -135,7 +137,11 @@ public class Login extends javax.swing.JFrame {
         loginButton.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 24)); // NOI18N
         loginButton.setForeground(new java.awt.Color(255, 255, 255));
         loginButton.setText("Login");
-        loginButton.setBorder(null);
+        loginButton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        loginButton.setContentAreaFilled(false);
+        loginButton.setFocusPainted(false);
+        loginButton.setFocusable(false);
+        loginButton.setRequestFocusEnabled(false);
         loginButton.addActionListener(this::loginButtonActionPerformed);
         getContentPane().add(loginButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 450, 330, 50));
 
@@ -154,7 +160,7 @@ public class Login extends javax.swing.JFrame {
         getContentPane().add(sheild, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 30, -1, -1));
 
         chart.setIcon(new javax.swing.ImageIcon("C:\\Users\\asus\\OneDrive\\Desktop\\Chart.png")); // NOI18N
-        getContentPane().add(chart, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 550, -1, -1));
+        getContentPane().add(chart, new org.netbeans.lib.awtextra.AbsoluteConstraints(990, 550, -1, -1));
 
         donthavelogin.setFont(new java.awt.Font("Plus Jakarta Sans SemiBold", 0, 16)); // NOI18N
         donthavelogin.setForeground(new java.awt.Color(85, 99, 122));
@@ -165,10 +171,12 @@ public class Login extends javax.swing.JFrame {
         KYCButton.setForeground(new java.awt.Color(31, 79, 216));
         KYCButton.setText("Register with KYC");
         KYCButton.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(31, 79, 216)));
+        KYCButton.setContentAreaFilled(false);
         KYCButton.setPreferredSize(new java.awt.Dimension(210, 48));
         KYCButton.addActionListener(this::KYCButtonActionPerformed);
         getContentPane().add(KYCButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 700, -1, -1));
 
+        email_box.setBackground(new java.awt.Color(217, 217, 217));
         email_box.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         email_box.addActionListener(this::email_boxActionPerformed);
         getContentPane().add(email_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 250, 330, 50));

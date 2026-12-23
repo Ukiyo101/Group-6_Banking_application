@@ -44,7 +44,79 @@ public class Instructions extends javax.swing.JFrame {
         fraud_icon = new javax.swing.JLabel();
         fraud_alert = new javax.swing.JLabel();
         security_icon = new javax.swing.JLabel();
+        security = new javax.swing.JLabel();
+        notif_icon = new javax.swing.JLabel();
+        notifications = new javax.swing.JLabel();
+        support_icon = new javax.swing.JLabel();
+        support = new javax.swing.JLabel();
+        locator_icon = new javax.swing.JLabel();
+        locator = new javax.swing.JLabel();
+        logo = new javax.swing.JLabel();
+        sidebar_Line = new javax.swing.JLabel();
+        user_icon = new javax.swing.JLabel();
+        log_out = new javax.swing.JLabel();
+        standing_instruction = new javax.swing.JLabel();
         side_Bar = new javax.swing.JLabel();
+        setup_payment = new javax.swing.JLabel();
+        active_inst = new javax.swing.JLabel();
+        home_icon = new javax.swing.JLabel();
+        blue_box = new javax.swing.JLabel();
+        elec_bill_icon = new javax.swing.JLabel();
+        blue_box_2 = new javax.swing.JLabel();
+        wifi_icon = new javax.swing.JLabel();
+        blue_box_3 = new javax.swing.JLabel();
+        deposit_icon = new javax.swing.JLabel();
+        blue_box_4 = new javax.swing.JLabel();
+        dollar_icon = new javax.swing.JLabel();
+        blue_box_5 = new javax.swing.JLabel();
+        room_rent = new javax.swing.JLabel();
+        elec_bill = new javax.swing.JLabel();
+        internet = new javax.swing.JLabel();
+        recurring_dep = new javax.swing.JLabel();
+        loan_EMI = new javax.swing.JLabel();
+        date_1 = new javax.swing.JLabel();
+        date_2 = new javax.swing.JLabel();
+        date_3 = new javax.swing.JLabel();
+        date_4 = new javax.swing.JLabel();
+        date_5 = new javax.swing.JLabel();
+        amt_1 = new javax.swing.JLabel();
+        amt_2 = new javax.swing.JLabel();
+        amt_3 = new javax.swing.JLabel();
+        amt_4 = new javax.swing.JLabel();
+        amt_5 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        jLabel21 = new javax.swing.JLabel();
+        on_btn = new javax.swing.JLabel();
+        on_btn1 = new javax.swing.JLabel();
+        on_btn3 = new javax.swing.JLabel();
+        on_btn4 = new javax.swing.JLabel();
+        off_btn = new javax.swing.JLabel();
+        active_inst_panel = new javax.swing.JLabel();
+        new_inst = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        amount = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jLabel16 = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
+        new_inst_panel = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
         background = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -113,8 +185,279 @@ public class Instructions extends javax.swing.JFrame {
         security_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/icon-shield.png"))); // NOI18N
         getContentPane().add(security_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(31, 371, -1, -1));
 
+        security.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        security.setForeground(new java.awt.Color(91, 103, 132));
+        security.setText("Security");
+        getContentPane().add(security, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 371, -1, -1));
+
+        notif_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/icon-bell.png"))); // NOI18N
+        getContentPane().add(notif_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 409, -1, -1));
+
+        notifications.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        notifications.setForeground(new java.awt.Color(91, 103, 132));
+        notifications.setText("Notifications");
+        getContentPane().add(notifications, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 409, -1, -1));
+
+        support_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/icon-chat.png"))); // NOI18N
+        getContentPane().add(support_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 448, -1, -1));
+
+        support.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        support.setForeground(new java.awt.Color(91, 103, 132));
+        support.setText("Support");
+        getContentPane().add(support, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 447, -1, -1));
+
+        locator_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/icon-pin.png"))); // NOI18N
+        getContentPane().add(locator_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 484, -1, -1));
+
+        locator.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        locator.setForeground(new java.awt.Color(91, 103, 132));
+        locator.setText("Locator");
+        getContentPane().add(locator, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 485, -1, -1));
+
+        logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/Component 1.png"))); // NOI18N
+        getContentPane().add(logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 24, -1, -1));
+
+        sidebar_Line.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/line.png"))); // NOI18N
+        getContentPane().add(sidebar_Line, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 736, -1, -1));
+
+        user_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/icon-user.png"))); // NOI18N
+        getContentPane().add(user_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(31, 758, -1, -1));
+
+        log_out.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        log_out.setForeground(new java.awt.Color(91, 103, 132));
+        log_out.setText("Log out");
+        getContentPane().add(log_out, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 757, -1, -1));
+
+        standing_instruction.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 26)); // NOI18N
+        standing_instruction.setText("Standing instructions");
+        getContentPane().add(standing_instruction, new org.netbeans.lib.awtextra.AbsoluteConstraints(272, 36, -1, -1));
+
         side_Bar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/sidebar.png"))); // NOI18N
         getContentPane().add(side_Bar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        setup_payment.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        setup_payment.setForeground(new java.awt.Color(91, 103, 132));
+        setup_payment.setText("Set up payments that run on their own");
+        getContentPane().add(setup_payment, new org.netbeans.lib.awtextra.AbsoluteConstraints(272, 74, -1, -1));
+
+        active_inst.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 16)); // NOI18N
+        active_inst.setText("Active Instruction");
+        getContentPane().add(active_inst, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 136, -1, -1));
+
+        home_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/icon-home2.png"))); // NOI18N
+        getContentPane().add(home_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(313, 196, -1, -1));
+
+        blue_box.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/blue_box.png"))); // NOI18N
+        getContentPane().add(blue_box, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 184, -1, -1));
+
+        elec_bill_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/icon-zap _inst.png"))); // NOI18N
+        getContentPane().add(elec_bill_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(313, 304, -1, -1));
+
+        blue_box_2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/blue_box.png"))); // NOI18N
+        getContentPane().add(blue_box_2, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 292, -1, -1));
+
+        wifi_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/icon-wifi.png"))); // NOI18N
+        getContentPane().add(wifi_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(312, 415, -1, -1));
+
+        blue_box_3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/blue_box.png"))); // NOI18N
+        getContentPane().add(blue_box_3, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 400, -1, -1));
+
+        deposit_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/icon-layers_blue.png"))); // NOI18N
+        getContentPane().add(deposit_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(312, 520, -1, -1));
+
+        blue_box_4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/blue_box.png"))); // NOI18N
+        getContentPane().add(blue_box_4, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 508, -1, -1));
+
+        dollar_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/icon-dollar (1).png"))); // NOI18N
+        getContentPane().add(dollar_icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(316, 627, -1, -1));
+
+        blue_box_5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/blue_box.png"))); // NOI18N
+        getContentPane().add(blue_box_5, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 616, -1, -1));
+
+        room_rent.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 14)); // NOI18N
+        room_rent.setText("Room rent");
+        getContentPane().add(room_rent, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 188, -1, -1));
+
+        elec_bill.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 14)); // NOI18N
+        elec_bill.setText("Electricity bill");
+        getContentPane().add(elec_bill, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 296, -1, -1));
+
+        internet.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 14)); // NOI18N
+        internet.setText("Internet");
+        getContentPane().add(internet, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 404, -1, -1));
+
+        recurring_dep.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 14)); // NOI18N
+        recurring_dep.setText("Recurring deposit");
+        getContentPane().add(recurring_dep, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 512, -1, -1));
+
+        loan_EMI.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 14)); // NOI18N
+        loan_EMI.setText("Loan EMI");
+        getContentPane().add(loan_EMI, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 620, -1, -1));
+
+        date_1.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 12)); // NOI18N
+        date_1.setForeground(new java.awt.Color(91, 103, 132));
+        date_1.setText("Monthly · next 01 Jan");
+        getContentPane().add(date_1, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 212, -1, -1));
+
+        date_2.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 12)); // NOI18N
+        date_2.setForeground(new java.awt.Color(91, 103, 132));
+        date_2.setText("Monthly · next 15 Dec");
+        getContentPane().add(date_2, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 320, -1, -1));
+
+        date_3.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 12)); // NOI18N
+        date_3.setForeground(new java.awt.Color(91, 103, 132));
+        date_3.setText("Monthly · next 10 Dec");
+        getContentPane().add(date_3, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 428, -1, -1));
+
+        date_4.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 12)); // NOI18N
+        date_4.setForeground(new java.awt.Color(91, 103, 132));
+        date_4.setText("Monthly · next 05 Jan");
+        getContentPane().add(date_4, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 536, -1, -1));
+
+        date_5.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 12)); // NOI18N
+        date_5.setForeground(new java.awt.Color(91, 103, 132));
+        date_5.setText("Monthly · next 15 Dec");
+        getContentPane().add(date_5, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 644, -1, -1));
+
+        amt_1.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 15)); // NOI18N
+        amt_1.setText("Rs.12,000");
+        getContentPane().add(amt_1, new org.netbeans.lib.awtextra.AbsoluteConstraints(651, 197, -1, -1));
+
+        amt_2.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 15)); // NOI18N
+        amt_2.setText("Rs.1,800");
+        getContentPane().add(amt_2, new org.netbeans.lib.awtextra.AbsoluteConstraints(661, 305, -1, -1));
+
+        amt_3.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 15)); // NOI18N
+        amt_3.setText("Rs.1,200");
+        getContentPane().add(amt_3, new org.netbeans.lib.awtextra.AbsoluteConstraints(662, 413, -1, -1));
+
+        amt_4.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 15)); // NOI18N
+        amt_4.setText("Rs.5,000");
+        getContentPane().add(amt_4, new org.netbeans.lib.awtextra.AbsoluteConstraints(657, 521, -1, -1));
+
+        amt_5.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 15)); // NOI18N
+        amt_5.setText("Rs.9,200");
+        getContentPane().add(amt_5, new org.netbeans.lib.awtextra.AbsoluteConstraints(659, 629, -1, -1));
+
+        jLabel20.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        jLabel20.setForeground(new java.awt.Color(91, 103, 132));
+        jLabel20.setText("Select payee");
+        getContentPane().add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 205, -1, -1));
+
+        jLabel21.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        jLabel21.setForeground(new java.awt.Color(91, 103, 132));
+        jLabel21.setText("rs.0.00");
+        getContentPane().add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 285, -1, -1));
+
+        on_btn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/toggle-on.png"))); // NOI18N
+        getContentPane().add(on_btn, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 201, -1, -1));
+
+        on_btn1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/toggle-on.png"))); // NOI18N
+        getContentPane().add(on_btn1, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 309, -1, -1));
+
+        on_btn3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/toggle-on.png"))); // NOI18N
+        getContentPane().add(on_btn3, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 417, -1, -1));
+
+        on_btn4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/toggle-on.png"))); // NOI18N
+        getContentPane().add(on_btn4, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 525, -1, -1));
+
+        off_btn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/toggle-off.png"))); // NOI18N
+        getContentPane().add(off_btn, new org.netbeans.lib.awtextra.AbsoluteConstraints(764, 633, -1, -1));
+
+        active_inst_panel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/activeinst_panel.png"))); // NOI18N
+        getContentPane().add(active_inst_panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(272, 116, -1, -1));
+
+        new_inst.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 16)); // NOI18N
+        new_inst.setText("New instruction");
+        getContentPane().add(new_inst, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 136, -1, -1));
+
+        jLabel1.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 12)); // NOI18N
+        jLabel1.setText("Pay to");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 172, -1, -1));
+
+        jComboBox1.setBackground(new java.awt.Color(238, 241, 246));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " ", " " }));
+        jComboBox1.setBorder(null);
+        getContentPane().add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 200, 310, 30));
+
+        amount.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 12)); // NOI18N
+        amount.setText("Amount");
+        getContentPane().add(amount, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 252, -1, -1));
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/Vector (2).png"))); // NOI18N
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 192, -1, -1));
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/Vector (2).png"))); // NOI18N
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 272, -1, -1));
+
+        jLabel4.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 12)); // NOI18N
+        jLabel4.setText("Frequency");
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 348, -1, -1));
+
+        jLabel6.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 13)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(29, 78, 216));
+        jLabel6.setText("Monthly");
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1022, 380, -1, -1));
+
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/30Days.png"))); // NOI18N
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 370, -1, -1));
+
+        jLabel8.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 13)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(91, 103, 132));
+        jLabel8.setText("Weekly");
+        getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(909, 380, -1, -1));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/days.png"))); // NOI18N
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 370, -1, -1));
+
+        jLabel10.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 13)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(91, 103, 132));
+        jLabel10.setText("Yearly");
+        getContentPane().add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(1145, 380, -1, -1));
+
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/days.png"))); // NOI18N
+        getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(1116, 370, -1, -1));
+
+        jLabel11.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 12)); // NOI18N
+        jLabel11.setText("Start date");
+        getContentPane().add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 430, -1, -1));
+
+        jLabel13.setText("jLabel13");
+        getContentPane().add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 200, -1, -1));
+
+        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/Vector (2).png"))); // NOI18N
+        getContentPane().add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 450, -1, -1));
+
+        jLabel14.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 12)); // NOI18N
+        jLabel14.setText("End date (optional)");
+        getContentPane().add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 510, -1, -1));
+
+        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/Vector (2).png"))); // NOI18N
+        getContentPane().add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 530, -1, -1));
+
+        jButton1.setContentAreaFilled(false);
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 660, 320, 30));
+
+        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/button-save-instruction.png"))); // NOI18N
+        getContentPane().add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 650, -1, -1));
+
+        jButton2.setContentAreaFilled(false);
+        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1190, 30, 30, 40));
+
+        new_inst_panel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/new-instruction.png"))); // NOI18N
+        getContentPane().add(new_inst_panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(856, 116, -1, -1));
+
+        jLabel18.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 14)); // NOI18N
+        jLabel18.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel18.setText("U");
+        getContentPane().add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(1202, 45, -1, -1));
+
+        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/user_icon.png"))); // NOI18N
+        getContentPane().add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(1190, 36, -1, -1));
+
+        jLabel19.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 14)); // NOI18N
+        jLabel19.setText("User");
+        getContentPane().add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(1144, 45, -1, -1));
 
         background.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/background _inst.png"))); // NOI18N
         getContentPane().add(background, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
@@ -149,22 +492,94 @@ public class Instructions extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel active;
+    private javax.swing.JLabel active_inst;
+    private javax.swing.JLabel active_inst_panel;
+    private javax.swing.JLabel amount;
+    private javax.swing.JLabel amt_1;
+    private javax.swing.JLabel amt_2;
+    private javax.swing.JLabel amt_3;
+    private javax.swing.JLabel amt_4;
+    private javax.swing.JLabel amt_5;
     private javax.swing.JLabel auto_pay;
     private javax.swing.JLabel autopay_icon;
     private javax.swing.JLabel background;
     private javax.swing.JLabel bills;
     private javax.swing.JLabel bills_icon;
+    private javax.swing.JLabel blue_box;
+    private javax.swing.JLabel blue_box_2;
+    private javax.swing.JLabel blue_box_3;
+    private javax.swing.JLabel blue_box_4;
+    private javax.swing.JLabel blue_box_5;
     private javax.swing.JLabel card_icon;
     private javax.swing.JLabel cards;
+    private javax.swing.JLabel date_1;
+    private javax.swing.JLabel date_2;
+    private javax.swing.JLabel date_3;
+    private javax.swing.JLabel date_4;
+    private javax.swing.JLabel date_5;
+    private javax.swing.JLabel deposit_icon;
     private javax.swing.JLabel deposits;
     private javax.swing.JLabel deposits_icon;
+    private javax.swing.JLabel dollar_icon;
+    private javax.swing.JLabel elec_bill;
+    private javax.swing.JLabel elec_bill_icon;
     private javax.swing.JLabel fraud_alert;
     private javax.swing.JLabel fraud_icon;
+    private javax.swing.JLabel home_icon;
+    private javax.swing.JLabel internet;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel loan_EMI;
+    private javax.swing.JLabel locator;
+    private javax.swing.JLabel locator_icon;
+    private javax.swing.JLabel log_out;
+    private javax.swing.JLabel logo;
+    private javax.swing.JLabel new_inst;
+    private javax.swing.JLabel new_inst_panel;
+    private javax.swing.JLabel notif_icon;
+    private javax.swing.JLabel notifications;
+    private javax.swing.JLabel off_btn;
+    private javax.swing.JLabel on_btn;
+    private javax.swing.JLabel on_btn1;
+    private javax.swing.JLabel on_btn3;
+    private javax.swing.JLabel on_btn4;
     private javax.swing.JLabel qr_icon;
     private javax.swing.JLabel qr_pay;
+    private javax.swing.JLabel recurring_dep;
+    private javax.swing.JLabel room_rent;
+    private javax.swing.JLabel security;
     private javax.swing.JLabel security_icon;
+    private javax.swing.JLabel setup_payment;
     private javax.swing.JLabel side_Bar;
+    private javax.swing.JLabel sidebar_Line;
+    private javax.swing.JLabel standing_instruction;
     private javax.swing.JLabel statement_icon;
     private javax.swing.JLabel statements;
+    private javax.swing.JLabel support;
+    private javax.swing.JLabel support_icon;
+    private javax.swing.JLabel user_icon;
+    private javax.swing.JLabel wifi_icon;
     // End of variables declaration//GEN-END:variables
 }

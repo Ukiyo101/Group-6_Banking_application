@@ -510,8 +510,9 @@ public class MiniStatement extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         Date = new javax.swing.JLabel();
         savings = new javax.swing.JLabel();
-        sidebar = new javax.swing.JLabel();
         sita_sharma = new javax.swing.JLabel();
+        logo = new javax.swing.JLabel();
+        sidebar = new javax.swing.JLabel();
         receipt_paper = new javax.swing.JLabel();
         amt_1 = new javax.swing.JLabel();
         line_3 = new javax.swing.JLabel();
@@ -626,6 +627,7 @@ public class MiniStatement extends javax.swing.JFrame {
         download_pdf.setForeground(new java.awt.Color(255, 255, 255));
         download_pdf.setText("Download PDF");
         download_pdf.setBorder(null);
+        download_pdf.setContentAreaFilled(false);
         download_pdf.addActionListener(this::download_pdfActionPerformed);
         getContentPane().add(download_pdf, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 610, 250, 40));
 
@@ -702,7 +704,8 @@ public class MiniStatement extends javax.swing.JFrame {
         jButton1.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 15)); // NOI18N
         jButton1.setText("Share receipt");
         jButton1.setBorder(null);
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 670, 260, 30));
+        jButton1.setContentAreaFilled(false);
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 660, 260, 50));
 
         download_PDF_base.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/download_pdf.png"))); // NOI18N
         getContentPane().add(download_PDF_base, new org.netbeans.lib.awtextra.AbsoluteConstraints(944, 606, -1, -1));
@@ -779,10 +782,10 @@ public class MiniStatement extends javax.swing.JFrame {
         jButton2.setBackground(new java.awt.Color(29, 78, 216));
         jButton2.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 15)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("U");
         jButton2.setBorder(null);
+        jButton2.setContentAreaFilled(false);
         jButton2.addActionListener(this::jButton2ActionPerformed);
-        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1200, 40, 20, 30));
+        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1190, 40, 40, 30));
 
         status.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 13)); // NOI18N
         status.setForeground(new java.awt.Color(91, 103, 132));
@@ -826,12 +829,15 @@ public class MiniStatement extends javax.swing.JFrame {
         savings.setText("Savings •••• 4821");
         getContentPane().add(savings, new org.netbeans.lib.awtextra.AbsoluteConstraints(1083, 320, -1, -1));
 
-        sidebar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/sidebar.png"))); // NOI18N
-        getContentPane().add(sidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
-
         sita_sharma.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 13)); // NOI18N
         sita_sharma.setText("Sita Sharma");
         getContentPane().add(sita_sharma, new org.netbeans.lib.awtextra.AbsoluteConstraints(1122, 356, -1, -1));
+
+        logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/instruction/Component 1.png"))); // NOI18N
+        getContentPane().add(logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 24, -1, -1));
+
+        sidebar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/sidebar.png"))); // NOI18N
+        getContentPane().add(sidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         receipt_paper.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newpackage/receipt-paper.png"))); // NOI18N
         getContentPane().add(receipt_paper, new org.netbeans.lib.awtextra.AbsoluteConstraints(944, 144, -1, -1));
@@ -1191,6 +1197,7 @@ public class MiniStatement extends javax.swing.JFrame {
     private javax.swing.JLabel locator;
     private javax.swing.JLabel locator_Icon;
     private javax.swing.JLabel log_out;
+    private javax.swing.JLabel logo;
     private javax.swing.JLabel mini_statement;
     private javax.swing.JLabel nea_electricity;
     private javax.swing.JLabel notification;
