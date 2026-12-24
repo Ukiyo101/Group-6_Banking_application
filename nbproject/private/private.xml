@@ -25,6 +25,11 @@
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/util/StatementPdf.java</file>
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/view/Instructions.java</file>
             <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/view/ForgotPasswordDialog.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/controller/ForgotPasswordController.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/controller/InstructionsController.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/controller/RegisterController.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/controller/Validator.java</file>
+            <file>file:/C:/NetBeansProjects/Group-6_Banking_application/src/dao/StandingInstructionDAO.java</file>
         </group>
     </open-files>
 </project-private>

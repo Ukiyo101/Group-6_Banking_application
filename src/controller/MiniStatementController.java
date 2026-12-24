@@ -26,7 +26,7 @@ public class MiniStatementController {
     private static final int RECENT_DAYS = 30;
     private static final int MISSING_TABLE = 1146;          // MySQL error code: table does not exist
     private static final String[] COMING_SOON = {
-        "Bills", "QR Pay", "Deposits", "Cards", "Auto-Pay", "Fraud Alert", "Security", "Notification", "Support", "Locator"};
+        "Bills", "QR Pay", "Deposits", "Cards", "Fraud Alert", "Security", "Notification", "Support", "Locator"};
 
     private enum Filter { LAST_10, LAST_30_DAYS, CUSTOM }
 
@@ -55,6 +55,7 @@ public class MiniStatementController {
         view.onDownloadPdf(this::downloadPdf);
         view.onShareReceipt(this::shareReceipt);
         view.onSidebar("Statements", () -> load(filter));
+        view.onSidebar("Auto-Pay", () -> NavigationController.openInstructions(view, dashboard, user));
         for (String item : COMING_SOON) {
             view.onSidebar(item, () -> view.showMessage(item + " is not available yet. It will be added in a later update.",
                     item, JOptionPane.INFORMATION_MESSAGE));

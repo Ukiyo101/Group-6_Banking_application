@@ -3,6 +3,7 @@ package controller;
 import model.UserData;
 import view.Dashboard;
 import view.ForgotPasswordDialog;
+import view.Instructions;
 import view.Loans;
 import view.Login;
 import view.MiniStatement;
@@ -72,6 +73,33 @@ public final class NavigationController {
     public static void logout(MiniStatement statement, Dashboard dashboard) {
         new Login().setVisible(true);
         statement.dispose();
+        dashboard.dispose();
+    }
+
+    /** Auto-Pay: opens Standing Instructions for this user. The Dashboard stays hidden. */
+    public static void openInstructions(MiniStatement statement, Dashboard dashboard, UserData user) {
+        Instructions instructions = new Instructions();
+        new InstructionsController(instructions, user, dashboard);
+        instructions.setVisible(true);
+        statement.dispose();
+    }
+
+    /** Close button on Standing Instructions: shows the same Dashboard again. */
+    public static void backToDashboard(Instructions instructions, Dashboard dashboard) {
+        dashboard.setVisible(true);
+        instructions.dispose();
+    }
+
+    /** Statements in the Standing Instructions sidebar. */
+    public static void openMiniStatement(Instructions instructions, Dashboard dashboard, UserData user) {
+        openMiniStatement(dashboard, user);
+        instructions.dispose();
+    }
+
+    /** Log out from Standing Instructions. */
+    public static void logout(Instructions instructions, Dashboard dashboard) {
+        new Login().setVisible(true);
+        instructions.dispose();
         dashboard.dispose();
     }
 }
