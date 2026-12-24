@@ -308,6 +308,7 @@ public class LoginResetForm extends javax.swing.JFrame {
         chartDecorationLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMinimumSize(new java.awt.Dimension(1280, 800));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         formPanel.setBackground(new java.awt.Color(255, 255, 255));
