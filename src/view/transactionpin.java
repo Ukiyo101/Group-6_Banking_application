@@ -28,317 +28,308 @@ public class transactionpin extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        daasbord = new javax.swing.JPanel();
-        logo = new javax.swing.JLabel();
-        billsbutton = new javax.swing.JButton();
-        locatorbutton = new javax.swing.JButton();
-        qrbutton = new javax.swing.JButton();
-        depositsbutton = new javax.swing.JButton();
-        cardsbutton = new javax.swing.JButton();
-        statementsbutton = new javax.swing.JButton();
+        Billsbutton = new javax.swing.JButton();
+        QRPaybutton = new javax.swing.JButton();
+        Depositbutton = new javax.swing.JButton();
+        Cardsbutton = new javax.swing.JButton();
+        Statementbutton = new javax.swing.JButton();
         autopaybutton = new javax.swing.JButton();
         fraudalertsbutton = new javax.swing.JButton();
         securitybutton = new javax.swing.JButton();
         notificationbutton = new javax.swing.JButton();
         supportbutton = new javax.swing.JButton();
+        locatorbutton = new javax.swing.JButton();
         logoutbutton = new javax.swing.JButton();
         transactionpin = new javax.swing.JLabel();
-        setnyourteansactionpin = new javax.swing.JLabel();
-        comfirmpin = new javax.swing.JLabel();
+        setyourtransaction = new javax.swing.JLabel();
         newpin = new javax.swing.JLabel();
-        newpin1 = new javax.swing.JPasswordField();
-        newpin2 = new javax.swing.JPasswordField();
-        newpin3 = new javax.swing.JPasswordField();
-        newpin4 = new javax.swing.JPasswordField();
-        coomfirmpin = new javax.swing.JLabel();
-        comfirmpin1 = new javax.swing.JPasswordField();
-        confirmpin2 = new javax.swing.JPasswordField();
-        comfirm3 = new javax.swing.JPasswordField();
-        comfirmpin4 = new javax.swing.JPasswordField();
-        askforpin = new javax.swing.JLabel();
-        rs10000 = new javax.swing.JLabel();
-        requirepinforqrpayament = new javax.swing.JLabel();
-        comfirmwithfingerprintorface = new javax.swing.JLabel();
-        savepinbutton = new javax.swing.JButton();
-        logoofu = new javax.swing.JLabel();
-        user = new javax.swing.JLabel();
-        bluebackgroundofu = new javax.swing.JLabel();
-        sineoflock = new javax.swing.JLabel();
-        entertransactionpin = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        witebackground = new javax.swing.JLabel();
-        jSlider1 = new javax.swing.JSlider();
+        comfirmpin = new javax.swing.JLabel();
+        newpin1 = new javax.swing.JTextField();
+        newpin2 = new javax.swing.JTextField();
+        newpin3 = new javax.swing.JTextField();
+        newpin4 = new javax.swing.JTextField();
         pin1 = new javax.swing.JButton();
-        pin0 = new javax.swing.JButton();
         pin2 = new javax.swing.JButton();
         pin3 = new javax.swing.JButton();
+        pin4 = new javax.swing.JButton();
         pin5 = new javax.swing.JButton();
-        pin9 = new javax.swing.JButton();
+        pin6 = new javax.swing.JButton();
         pin7 = new javax.swing.JButton();
         pin8 = new javax.swing.JButton();
-        pin6 = new javax.swing.JButton();
-        pin4 = new javax.swing.JButton();
-        iconbavk = new javax.swing.JButton();
+        pin9 = new javax.swing.JButton();
+        pin0 = new javax.swing.JButton();
+        arrobutton = new javax.swing.JButton();
+        forgetpinbutton = new javax.swing.JButton();
+        confirmpin1 = new javax.swing.JTextField();
+        confirmpin2 = new javax.swing.JTextField();
+        confirmpin3 = new javax.swing.JTextField();
+        confirmpin4 = new javax.swing.JTextField();
+        Askforpinabove = new javax.swing.JLabel();
+        rs10000 = new javax.swing.JLabel();
+        entertransactionpin = new javax.swing.JLabel();
+        requirepinforqrpayaments = new javax.swing.JLabel();
+        confirmwithfingerprintorface = new javax.swing.JLabel();
+        savepinbutton = new javax.swing.JButton();
+        logo = new javax.swing.JLabel();
+        slidebar = new javax.swing.JSlider();
+        sidebar = new javax.swing.JLabel();
+        right_part = new javax.swing.JLabel();
+
+        Billsbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        Billsbutton.setBorderPainted(false);
+        Billsbutton.setContentAreaFilled(false);
+        Billsbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        Billsbutton.addActionListener(this::BillsbuttonActionPerformed);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        daasbord.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        QRPaybutton.setBorderPainted(false);
+        QRPaybutton.setContentAreaFilled(false);
+        QRPaybutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        QRPaybutton.addActionListener(this::QRPaybuttonActionPerformed);
+        getContentPane().add(QRPaybutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 230, 30));
+
+        Depositbutton.setBorder(null);
+        Depositbutton.setBorderPainted(false);
+        Depositbutton.setContentAreaFilled(false);
+        Depositbutton.addActionListener(this::DepositbuttonActionPerformed);
+        getContentPane().add(Depositbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 183, 230, 30));
+
+        Cardsbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        Cardsbutton.setBorderPainted(false);
+        Cardsbutton.setContentAreaFilled(false);
+        Cardsbutton.addActionListener(this::CardsbuttonActionPerformed);
+        getContentPane().add(Cardsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 220, 240, 30));
+
+        Statementbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        Statementbutton.setBorderPainted(false);
+        Statementbutton.setContentAreaFilled(false);
+        Statementbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(Statementbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 263, 240, 30));
+
+        autopaybutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        autopaybutton.setBorderPainted(false);
+        autopaybutton.setContentAreaFilled(false);
+        autopaybutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(autopaybutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 300, 240, 30));
+
+        fraudalertsbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        fraudalertsbutton.setBorderPainted(false);
+        fraudalertsbutton.setContentAreaFilled(false);
+        fraudalertsbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(fraudalertsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 340, 230, 30));
+
+        securitybutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        securitybutton.setBorderPainted(false);
+        securitybutton.setContentAreaFilled(false);
+        securitybutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(securitybutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 370, 240, 40));
+
+        notificationbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        notificationbutton.setBorderPainted(false);
+        notificationbutton.setContentAreaFilled(false);
+        notificationbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(notificationbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 410, 240, 30));
+
+        supportbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        supportbutton.setBorderPainted(false);
+        supportbutton.setContentAreaFilled(false);
+        supportbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        supportbutton.setDefaultCapable(false);
+        getContentPane().add(supportbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 450, 240, 30));
+
+        locatorbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        locatorbutton.setBorderPainted(false);
+        locatorbutton.setContentAreaFilled(false);
+        locatorbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(locatorbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 490, 240, 30));
+
+        logoutbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        logoutbutton.setBorderPainted(false);
+        logoutbutton.setContentAreaFilled(false);
+        logoutbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 760, 240, 40));
+
+        transactionpin.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        transactionpin.setEnabled(false);
+        getContentPane().add(transactionpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 50, 210, 40));
+        getContentPane().add(setyourtransaction, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 156, 190, 20));
+        getContentPane().add(newpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 220, 50, 20));
+        getContentPane().add(comfirmpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 320, 70, 20));
+
+        newpin1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        newpin1.setEnabled(false);
+        newpin1.setFocusable(false);
+        getContentPane().add(newpin1, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 240, 56, 56));
+
+        newpin2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        newpin2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        newpin2.setEnabled(false);
+        newpin2.setFocusable(false);
+        getContentPane().add(newpin2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 240, 56, 56));
+
+        newpin3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        newpin3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        newpin3.setEnabled(false);
+        newpin3.setFocusable(false);
+        getContentPane().add(newpin3, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 240, 56, 56));
+
+        newpin4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        getContentPane().add(newpin4, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 240, 56, 56));
+
+        pin1.setBorder(null);
+        pin1.setBorderPainted(false);
+        pin1.setContentAreaFilled(false);
+        pin1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pin1.addActionListener(this::pin1ActionPerformed);
+        getContentPane().add(pin1, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 360, 100, 52));
+
+        pin2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin2.setBorderPainted(false);
+        pin2.setContentAreaFilled(false);
+        pin2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(pin2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 360, 100, 52));
+
+        pin3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin3.setBorderPainted(false);
+        pin3.setContentAreaFilled(false);
+        pin3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(pin3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 360, 100, 52));
+
+        pin4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin4.setBorderPainted(false);
+        pin4.setContentAreaFilled(false);
+        getContentPane().add(pin4, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 420, 100, 52));
+
+        pin5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin5.setBorderPainted(false);
+        pin5.setContentAreaFilled(false);
+        pin5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(pin5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 420, 100, 52));
+
+        pin6.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin6.setBorderPainted(false);
+        pin6.setContentAreaFilled(false);
+        pin6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(pin6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 420, 100, 52));
+
+        pin7.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin7.setBorderPainted(false);
+        pin7.setContentAreaFilled(false);
+        pin7.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(pin7, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 487, 100, 52));
+
+        pin8.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin8.setBorderPainted(false);
+        pin8.setContentAreaFilled(false);
+        pin8.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pin8.addActionListener(this::pin8ActionPerformed);
+        getContentPane().add(pin8, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 480, 100, 52));
+
+        pin9.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin9.setBorderPainted(false);
+        pin9.setContentAreaFilled(false);
+        pin9.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(pin9, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 480, 100, 52));
+
+        pin0.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        pin0.setBorderPainted(false);
+        pin0.setContentAreaFilled(false);
+        pin0.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(pin0, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 550, 100, 52));
+
+        arrobutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        arrobutton.setBorderPainted(false);
+        arrobutton.setContentAreaFilled(false);
+        arrobutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(arrobutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 550, 100, 52));
+
+        forgetpinbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        forgetpinbutton.setBorderPainted(false);
+        forgetpinbutton.setContentAreaFilled(false);
+        forgetpinbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(forgetpinbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 638, 90, 30));
+
+        confirmpin1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        confirmpin1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        confirmpin1.addActionListener(this::confirmpin1ActionPerformed);
+        getContentPane().add(confirmpin1, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 340, 52, 52));
+
+        confirmpin2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        confirmpin2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(confirmpin2, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 340, 56, 56));
+
+        confirmpin3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        confirmpin3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(confirmpin3, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 340, 56, 56));
+
+        confirmpin4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        confirmpin4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(confirmpin4, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 340, 56, 56));
+
+        Askforpinabove.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        Askforpinabove.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        Askforpinabove.setEnabled(false);
+        Askforpinabove.setFocusable(false);
+        getContentPane().add(Askforpinabove, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 440, 120, 20));
+
+        rs10000.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        rs10000.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        rs10000.setEnabled(false);
+        rs10000.setFocusable(false);
+        getContentPane().add(rs10000, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 430, 80, 30));
+        getContentPane().add(entertransactionpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 230, 190, 30));
+        getContentPane().add(requirepinforqrpayaments, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 570, 200, 20));
+        getContentPane().add(confirmwithfingerprintorface, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 630, 210, 20));
+
+        savepinbutton.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        savepinbutton.setBorderPainted(false);
+        savepinbutton.setContentAreaFilled(false);
+        savepinbutton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(savepinbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 670, 480, 50));
 
         logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo with blue bg.png"))); // NOI18N
         logo.setText("jLabel1");
+        getContentPane().add(logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(-30, 20, 260, 60));
+        getContentPane().add(slidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 460, 520, -1));
 
-        billsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-zap.png"))); // NOI18N
-        billsbutton.setText("    BILLS");
-        billsbutton.setBorder(null);
+        sidebar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/sidebar.png"))); // NOI18N
+        getContentPane().add(sidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -80, -1, 970));
 
-        locatorbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-pin.png"))); // NOI18N
-        locatorbutton.setText("  Locator");
-        locatorbutton.setBorder(null);
-
-        qrbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-qr.png"))); // NOI18N
-        qrbutton.setText(" QR pay");
-        qrbutton.setBorder(null);
-
-        depositsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-layers - Copy.png"))); // NOI18N
-        depositsbutton.setText("  Deposits");
-        depositsbutton.setBorder(null);
-
-        cardsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-card (1).png"))); // NOI18N
-        cardsbutton.setText("  Cards");
-        cardsbutton.setBorder(null);
-        cardsbutton.addActionListener(this::cardsbuttonActionPerformed);
-
-        statementsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-file (1).png"))); // NOI18N
-        statementsbutton.setText("  Statments");
-        statementsbutton.setBorder(null);
-
-        autopaybutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-repeat (1).png"))); // NOI18N
-        autopaybutton.setText("   Auto-pay");
-        autopaybutton.setBorder(null);
-
-        fraudalertsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-alert.png"))); // NOI18N
-        fraudalertsbutton.setText("  Fraud Alerts");
-        fraudalertsbutton.setBorder(null);
-
-        securitybutton.setBackground(new java.awt.Color(51, 102, 255));
-        securitybutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-shield.png"))); // NOI18N
-        securitybutton.setText("  Security");
-        securitybutton.setBorder(null);
-
-        notificationbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-bell.png"))); // NOI18N
-        notificationbutton.setText("  Notifications");
-        notificationbutton.setBorder(null);
-
-        supportbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-chat.png"))); // NOI18N
-        supportbutton.setText("    Support");
-        supportbutton.setBorder(null);
-
-        logoutbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-user.png"))); // NOI18N
-        logoutbutton.setText("  Log Out");
-        logoutbutton.setBorder(null);
-
-        javax.swing.GroupLayout daasbordLayout = new javax.swing.GroupLayout(daasbord);
-        daasbord.setLayout(daasbordLayout);
-        daasbordLayout.setHorizontalGroup(
-            daasbordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-            .addGroup(daasbordLayout.createSequentialGroup()
-                .addGroup(daasbordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(daasbordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(billsbutton, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(qrbutton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(depositsbutton, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE))
-                    .addComponent(statementsbutton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addComponent(logoutbutton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(daasbordLayout.createSequentialGroup()
-                .addGroup(daasbordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(daasbordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(securitybutton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(fraudalertsbutton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(notificationbutton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(locatorbutton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(daasbordLayout.createSequentialGroup()
-                            .addContainerGap()
-                            .addComponent(autopaybutton, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addComponent(supportbutton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(daasbordLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(cardsbutton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(125, Short.MAX_VALUE))
-        );
-        daasbordLayout.setVerticalGroup(
-            daasbordLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(daasbordLayout.createSequentialGroup()
-                .addComponent(logo)
-                .addGap(29, 29, 29)
-                .addComponent(billsbutton)
-                .addGap(18, 18, 18)
-                .addComponent(qrbutton)
-                .addGap(36, 36, 36)
-                .addComponent(depositsbutton)
-                .addGap(34, 34, 34)
-                .addComponent(cardsbutton)
-                .addGap(42, 42, 42)
-                .addComponent(statementsbutton)
-                .addGap(24, 24, 24)
-                .addComponent(autopaybutton)
-                .addGap(26, 26, 26)
-                .addComponent(fraudalertsbutton)
-                .addGap(26, 26, 26)
-                .addComponent(securitybutton)
-                .addGap(18, 18, 18)
-                .addComponent(notificationbutton)
-                .addGap(18, 18, 18)
-                .addComponent(supportbutton)
-                .addGap(18, 18, 18)
-                .addComponent(locatorbutton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 212, Short.MAX_VALUE)
-                .addComponent(logoutbutton)
-                .addGap(16, 16, 16))
-        );
-
-        getContentPane().add(daasbord, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 280, 880));
-
-        transactionpin.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
-        transactionpin.setText("Transaction PIN");
-        getContentPane().add(transactionpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 50, -1, -1));
-
-        setnyourteansactionpin.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        setnyourteansactionpin.setText("Set your transaction pin");
-        getContentPane().add(setnyourteansactionpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 140, -1, -1));
-
-        comfirmpin.setText("you'll enter this pin to Confirm large transfers");
-        getContentPane().add(comfirmpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 170, -1, -1));
-
-        newpin.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        newpin.setText("New PIN");
-        getContentPane().add(newpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 220, -1, -1));
-
-        newpin1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        getContentPane().add(newpin1, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 250, 30, 30));
-
-        newpin2.addActionListener(this::newpin2ActionPerformed);
-        getContentPane().add(newpin2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 250, 30, 30));
-        getContentPane().add(newpin3, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 250, 30, 30));
-
-        newpin4.setForeground(new java.awt.Color(0, 51, 255));
-        getContentPane().add(newpin4, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 250, 30, 30));
-
-        coomfirmpin.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        coomfirmpin.setText("Comfirm PIN");
-        getContentPane().add(coomfirmpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 300, -1, -1));
-        getContentPane().add(comfirmpin1, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 330, 30, 30));
-        getContentPane().add(confirmpin2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 330, 30, 30));
-        getContentPane().add(comfirm3, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 330, 30, 30));
-        getContentPane().add(comfirmpin4, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 330, 30, 30));
-
-        askforpin.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        askforpin.setText("Ask for PIN Above");
-        getContentPane().add(askforpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 390, -1, -1));
-
-        rs10000.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        rs10000.setText("Rs. 10,000");
-        getContentPane().add(rs10000, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 390, -1, -1));
-
-        requirepinforqrpayament.setText("Require PIN for QR payaments");
-        getContentPane().add(requirepinforqrpayament, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 480, -1, -1));
-
-        comfirmwithfingerprintorface.setText("Comfirm with fingerprint or face");
-        getContentPane().add(comfirmwithfingerprintorface, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 560, -1, -1));
-
-        savepinbutton.setBackground(new java.awt.Color(51, 51, 255));
-        savepinbutton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        savepinbutton.setForeground(new java.awt.Color(255, 255, 255));
-        savepinbutton.setText("save PIN");
-        getContentPane().add(savepinbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 640, 470, -1));
-
-        logoofu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/U - Copy.png"))); // NOI18N
-        getContentPane().add(logoofu, new org.netbeans.lib.awtextra.AbsoluteConstraints(1240, 30, 20, 20));
-
-        user.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        user.setText("User");
-        getContentPane().add(user, new org.netbeans.lib.awtextra.AbsoluteConstraints(1180, 20, -1, 30));
-
-        bluebackgroundofu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
-        getContentPane().add(bluebackgroundofu, new org.netbeans.lib.awtextra.AbsoluteConstraints(1230, 20, -1, -1));
-
-        sineoflock.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-lock.png"))); // NOI18N
-        getContentPane().add(sineoflock, new org.netbeans.lib.awtextra.AbsoluteConstraints(1120, 190, -1, -1));
-
-        entertransactionpin.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        entertransactionpin.setText("Enter transaction PIN");
-        getContentPane().add(entertransactionpin, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 240, -1, -1));
-
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(0, 51, 255));
-        jButton1.setText("Forgate PIN");
-        jButton1.setBorder(null);
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1060, 550, -1, -1));
-
-        witebackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector (1) - Copy.png"))); // NOI18N
-        getContentPane().add(witebackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 180, -1, -1));
-        getContentPane().add(jSlider1, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 420, 430, -1));
-
-        pin1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin1.setText("1");
-        getContentPane().add(pin1, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 320, 50, 30));
-
-        pin0.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin0.setText("0");
-        getContentPane().add(pin0, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 480, 50, 30));
-
-        pin2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin2.setText("2");
-        getContentPane().add(pin2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 320, 50, 30));
-
-        pin3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin3.setText("3");
-        getContentPane().add(pin3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 320, 50, 30));
-
-        pin5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin5.setText("5");
-        getContentPane().add(pin5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 380, 50, 30));
-
-        pin9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin9.setText("9");
-        getContentPane().add(pin9, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 430, 50, 30));
-
-        pin7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin7.setText("7");
-        getContentPane().add(pin7, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 430, 50, 30));
-
-        pin8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin8.setText("8");
-        getContentPane().add(pin8, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 430, 50, 30));
-
-        pin6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin6.setText("6");
-        getContentPane().add(pin6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 380, 50, 30));
-
-        pin4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pin4.setText("4");
-        getContentPane().add(pin4, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 380, 50, 30));
-
-        iconbavk.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icon-back.png"))); // NOI18N
-        getContentPane().add(iconbavk, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 480, 50, 30));
+        right_part.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Frame 8.png"))); // NOI18N
+        getContentPane().add(right_part, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1470, 840));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cardsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cardsbuttonActionPerformed
+    private void QRPaybuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_QRPaybuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_cardsbuttonActionPerformed
+    }//GEN-LAST:event_QRPaybuttonActionPerformed
 
-    private void newpin2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newpin2ActionPerformed
+    private void DepositbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DepositbuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_newpin2ActionPerformed
+    }//GEN-LAST:event_DepositbuttonActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void CardsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CardsbuttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_CardsbuttonActionPerformed
+
+    private void pin1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pin1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pin1ActionPerformed
+
+    private void pin8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pin8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pin8ActionPerformed
+
+    private void confirmpin1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmpin1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_confirmpin1ActionPerformed
+
+    private void BillsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BillsbuttonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BillsbuttonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -366,34 +357,31 @@ public class transactionpin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel askforpin;
+    private javax.swing.JLabel Askforpinabove;
+    private javax.swing.JButton Billsbutton;
+    private javax.swing.JButton Cardsbutton;
+    private javax.swing.JButton Depositbutton;
+    private javax.swing.JButton QRPaybutton;
+    private javax.swing.JButton Statementbutton;
+    private javax.swing.JButton arrobutton;
     private javax.swing.JButton autopaybutton;
-    private javax.swing.JButton billsbutton;
-    private javax.swing.JLabel bluebackgroundofu;
-    private javax.swing.JButton cardsbutton;
-    private javax.swing.JPasswordField comfirm3;
     private javax.swing.JLabel comfirmpin;
-    private javax.swing.JPasswordField comfirmpin1;
-    private javax.swing.JPasswordField comfirmpin4;
-    private javax.swing.JLabel comfirmwithfingerprintorface;
-    private javax.swing.JPasswordField confirmpin2;
-    private javax.swing.JLabel coomfirmpin;
-    private javax.swing.JPanel daasbord;
-    private javax.swing.JButton depositsbutton;
+    private javax.swing.JTextField confirmpin1;
+    private javax.swing.JTextField confirmpin2;
+    private javax.swing.JTextField confirmpin3;
+    private javax.swing.JTextField confirmpin4;
+    private javax.swing.JLabel confirmwithfingerprintorface;
     private javax.swing.JLabel entertransactionpin;
+    private javax.swing.JButton forgetpinbutton;
     private javax.swing.JButton fraudalertsbutton;
-    private javax.swing.JButton iconbavk;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JSlider jSlider1;
     private javax.swing.JButton locatorbutton;
     private javax.swing.JLabel logo;
-    private javax.swing.JLabel logoofu;
     private javax.swing.JButton logoutbutton;
     private javax.swing.JLabel newpin;
-    private javax.swing.JPasswordField newpin1;
-    private javax.swing.JPasswordField newpin2;
-    private javax.swing.JPasswordField newpin3;
-    private javax.swing.JPasswordField newpin4;
+    private javax.swing.JTextField newpin1;
+    private javax.swing.JTextField newpin2;
+    private javax.swing.JTextField newpin3;
+    private javax.swing.JTextField newpin4;
     private javax.swing.JButton notificationbutton;
     private javax.swing.JButton pin0;
     private javax.swing.JButton pin1;
@@ -405,17 +393,15 @@ public class transactionpin extends javax.swing.JFrame {
     private javax.swing.JButton pin7;
     private javax.swing.JButton pin8;
     private javax.swing.JButton pin9;
-    private javax.swing.JButton qrbutton;
-    private javax.swing.JLabel requirepinforqrpayament;
+    private javax.swing.JLabel requirepinforqrpayaments;
+    private javax.swing.JLabel right_part;
     private javax.swing.JLabel rs10000;
     private javax.swing.JButton savepinbutton;
     private javax.swing.JButton securitybutton;
-    private javax.swing.JLabel setnyourteansactionpin;
-    private javax.swing.JLabel sineoflock;
-    private javax.swing.JButton statementsbutton;
+    private javax.swing.JLabel setyourtransaction;
+    private javax.swing.JLabel sidebar;
+    private javax.swing.JSlider slidebar;
     private javax.swing.JButton supportbutton;
     private javax.swing.JLabel transactionpin;
-    private javax.swing.JLabel user;
-    private javax.swing.JLabel witebackground;
     // End of variables declaration//GEN-END:variables
 }
