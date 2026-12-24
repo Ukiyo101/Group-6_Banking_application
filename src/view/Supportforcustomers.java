@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view;
 
@@ -8,14 +8,12 @@ package view;
  *
  * @author ~Aspire 5~
  */
-public class Supportforcustomer extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Supportforcustomer.class.getName());
+public class Mistake extends javax.swing.JPanel {
 
     /**
      * Creates new form Supportforcustomer
      */
-    public Supportforcustomer() {
+    public Mistake() {
         initComponents();
     }
 
@@ -93,7 +91,7 @@ public class Supportforcustomer extends javax.swing.JFrame {
         lblUserLabel = new javax.swing.JLabel();
         lblUserAvatarText = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlMainBackground.setBackground(new java.awt.Color(238, 243, 255));
         pnlMainBackground.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -252,7 +250,7 @@ public class Supportforcustomer extends javax.swing.JFrame {
         btnCheckCardStatus.setText("Check card status");
         btnCheckCardStatus.setBorderPainted(false);
         btnCheckCardStatus.setContentAreaFilled(false);
-        pnlMainBackground.add(btnCheckCardStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 440, -1, -1));
+        pnlMainBackground.add(btnCheckCardStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(308, 438, -1, -1));
 
         pnlCheckCardStatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector (15).png"))); // NOI18N
         pnlMainBackground.add(pnlCheckCardStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 432, -1, -1));
@@ -292,7 +290,7 @@ public class Supportforcustomer extends javax.swing.JFrame {
         btnNewTicket.setText("New ticket");
         btnNewTicket.setBorderPainted(false);
         btnNewTicket.setContentAreaFilled(false);
-        pnlMainBackground.add(btnNewTicket, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 130, -1, -1));
+        pnlMainBackground.add(btnNewTicket, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 135, -1, -1));
 
         lblNewTicketBg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector (18).png"))); // NOI18N
         pnlMainBackground.add(lblNewTicketBg, new org.netbeans.lib.awtextra.AbsoluteConstraints(1092, 130, -1, -1));
@@ -398,28 +396,7 @@ public class Supportforcustomer extends javax.swing.JFrame {
         lblUserAvatarText.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/User avatar.png"))); // NOI18N
         pnlMainBackground.add(lblUserAvatarText, new org.netbeans.lib.awtextra.AbsoluteConstraints(1190, 36, -1, -1));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1280, Short.MAX_VALUE)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(pnlMainBackground, javax.swing.GroupLayout.PREFERRED_SIZE, 1280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 800, Short.MAX_VALUE)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(pnlMainBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
-        );
-
-        pack();
+        add(pnlMainBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 1280, 800));
     }// </editor-fold>//GEN-END:initComponents
 
     private void lblIconSecurityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lblIconSecurityActionPerformed
@@ -430,30 +407,6 @@ public class Supportforcustomer extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtChatMessageActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Supportforcustomer().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel blTicket1StatusBox;
