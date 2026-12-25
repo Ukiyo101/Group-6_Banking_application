@@ -17,6 +17,291 @@ public class Instructions extends javax.swing.JFrame {
      */
     public Instructions() {
         initComponents();
+        setUpInstructionsPage();
+    }
+
+    // ------------------------------------------------------------------
+    // Page set-up and the methods InstructionsController uses.
+    // The design itself stays in the generated initComponents() below.
+    // ------------------------------------------------------------------
+
+    /** Number of rows in the Active Instructions panel. */
+    public static final int ROWS = 5;
+
+    private static final java.awt.Cursor HAND = java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR);
+    private static final java.awt.Color BOX_COLOR = new java.awt.Color(238, 241, 246);
+    private static final java.awt.Color GREY = new java.awt.Color(91, 103, 132);
+    private static final java.awt.Color BLUE = new java.awt.Color(29, 78, 216);
+    private static final java.awt.Font INPUT_FONT = new java.awt.Font("Plus Jakarta Sans", 0, 14);
+
+    private javax.swing.JTextField amountField, startField, endField;
+    private javax.swing.JLabel[] names, details, amounts, toggles;
+    private javax.swing.JLabel[][] rowParts;       // everything that belongs to one row
+    private javax.swing.ImageIcon onIcon, offIcon, selectedPill, plainPill;
+    private String frequency = "MONTHLY";
+    private int userNameRight, amountRight;
+
+    private void setUpInstructionsPage() {
+        names = new javax.swing.JLabel[]{room_rent, elec_bill, internet, recurring_dep, loan_EMI};
+        details = new javax.swing.JLabel[]{date_1, date_2, date_3, date_4, date_5};
+        amounts = new javax.swing.JLabel[]{amt_1, amt_2, amt_3, amt_4, amt_5};
+        toggles = new javax.swing.JLabel[]{on_btn, on_btn1, on_btn3, on_btn4, off_btn};
+        javax.swing.JLabel[] icons = {home_icon, elec_bill_icon, wifi_icon, deposit_icon, dollar_icon};
+        javax.swing.JLabel[] boxes = {blue_box, blue_box_2, blue_box_3, blue_box_4, blue_box_5};
+        rowParts = new javax.swing.JLabel[ROWS][];
+        for (int i = 0; i < ROWS; i++) {
+            rowParts[i] = new javax.swing.JLabel[]{names[i], details[i], amounts[i], toggles[i], icons[i], boxes[i]};
+            // payee names are typed by users, so never treat them as HTML
+            names[i].putClientProperty("html.disable", Boolean.TRUE);
+            toggles[i].setCursor(HAND);
+        }
+        onIcon = (javax.swing.ImageIcon) on_btn.getIcon();
+        offIcon = (javax.swing.ImageIcon) off_btn.getIcon();
+        selectedPill = (javax.swing.ImageIcon) jLabel5.getIcon();
+        plainPill = (javax.swing.ImageIcon) jLabel7.getIcon();
+        amountRight = amt_1.getX() + amt_1.getPreferredSize().width;
+        userNameRight = jLabel19.getX() + jLabel19.getPreferredSize().width;
+        jLabel19.putClientProperty("html.disable", Boolean.TRUE);
+        jLabel18.putClientProperty("html.disable", Boolean.TRUE);
+
+        setUpForm();
+        showNoRows("", "");                  // no sample data before the real rows are loaded
+
+        setTitle("Unity - Standing Instructions");
+        setResizable(false);
+        setLocationRelativeTo(null);
+    }
+
+    private void setUpForm() {
+        // Pay to: the old placeholder labels would sit on top of the drop-down and block clicks
+        jLabel20.setVisible(false);
+        jLabel13.setVisible(false);
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[0]));
+        jComboBox1.setEditor(new javax.swing.plaf.basic.BasicComboBoxEditor() {
+            @Override
+            protected javax.swing.JTextField createEditorComponent() {
+                return hintField("Select payee");
+            }
+        });
+        jComboBox1.setEditable(true);
+        jComboBox1.setFont(INPUT_FONT);
+
+        jLabel21.setText("NPR");
+        amountField = addField("0.00", 938, 279, 262);
+        // Only digits, commas, one dot and a leading minus can be typed (minus gets its own message)
+        ((javax.swing.text.AbstractDocument) amountField.getDocument()).setDocumentFilter(
+                new javax.swing.text.DocumentFilter() {
+            @Override
+            public void replace(FilterBypass fb, int offset, int length, String text,
+                    javax.swing.text.AttributeSet attrs) throws javax.swing.text.BadLocationException {
+                String old = fb.getDocument().getText(0, fb.getDocument().getLength());
+                String added = text == null ? "" : text;
+                String result = old.substring(0, offset) + added + old.substring(offset + length);
+                if (result.matches("-?[0-9,]*[.]?[0-9]*")) {
+                    super.replace(fb, offset, length, text, attrs);
+                } else {
+                    java.awt.Toolkit.getDefaultToolkit().beep();
+                }
+            }
+        });
+        startField = addField("YYYY-MM-DD", 896, 457, 304);
+        endField = addField("YYYY-MM-DD", 896, 537, 304);
+
+        // Frequency: both the pill image and its text can be clicked
+        click(jLabel7, () -> selectFrequency("WEEKLY"));
+        click(jLabel8, () -> selectFrequency("WEEKLY"));
+        click(jLabel5, () -> selectFrequency("MONTHLY"));
+        click(jLabel6, () -> selectFrequency("MONTHLY"));
+        click(jLabel9, () -> selectFrequency("YEARLY"));
+        click(jLabel10, () -> selectFrequency("YEARLY"));
+
+        // The invisible Save button now covers exactly the blue button image
+        jButton1.setBorderPainted(false);
+        jButton1.setFocusPainted(false);
+        jButton1.setCursor(HAND);
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(884, 650, 328, 48), 0);
+        // Close: the invisible button over the user picture
+        jButton2.setBorderPainted(false);
+        jButton2.setFocusPainted(false);
+        jButton2.setCursor(HAND);
+        jButton2.setToolTipText("Close");
+    }
+
+    /** A see-through text box placed on top of one of the grey box images. */
+    private javax.swing.JTextField addField(String hint, int x, int y, int width) {
+        javax.swing.JTextField field = hintField(hint);
+        getContentPane().add(field, new org.netbeans.lib.awtextra.AbsoluteConstraints(x, y, width, 30), 0);
+        return field;
+    }
+
+    /** A text field without its own border that shows a grey hint while it is empty. */
+    private static javax.swing.JTextField hintField(String hint) {
+        javax.swing.JTextField field = new javax.swing.JTextField() {
+            @Override
+            protected void paintComponent(java.awt.Graphics g) {
+                g.setColor(BOX_COLOR);
+                g.fillRect(0, 0, getWidth(), getHeight());
+                super.paintComponent(g);
+                if (getText().isEmpty()) {
+                    g.setColor(GREY);
+                    g.setFont(getFont());
+                    java.awt.FontMetrics fm = g.getFontMetrics();
+                    g.drawString(hint, getInsets().left, (getHeight() - fm.getHeight()) / 2 + fm.getAscent());
+                }
+            }
+        };
+        field.setOpaque(false);
+        field.setBackground(new java.awt.Color(0, 0, 0, 0));
+        field.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 4));
+        field.setFont(INPUT_FONT);
+        return field;
+    }
+
+    private void selectFrequency(String chosen) {
+        frequency = chosen;
+        showPill(jLabel7, jLabel8, chosen.equals("WEEKLY"));
+        showPill(jLabel5, jLabel6, chosen.equals("MONTHLY"));
+        showPill(jLabel9, jLabel10, chosen.equals("YEARLY"));
+    }
+
+    private void showPill(javax.swing.JLabel pill, javax.swing.JLabel text, boolean selected) {
+        pill.setIcon(selected ? selectedPill : plainPill);
+        text.setFont(new java.awt.Font("Plus Jakarta Sans", selected ? java.awt.Font.BOLD : java.awt.Font.PLAIN, 13));
+        text.setForeground(selected ? BLUE : GREY);
+    }
+
+    private void click(javax.swing.JComponent component, Runnable action) {
+        component.setCursor(HAND);
+        component.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mousePressed(java.awt.event.MouseEvent e) {
+                if (javax.swing.SwingUtilities.isLeftMouseButton(e)) {
+                    action.run();
+                }
+            }
+        });
+    }
+
+    /** Moves a label or sets its size inside the AbsoluteLayout. */
+    private void place(javax.swing.JComponent c, int x, int y, int width) {
+        ((org.netbeans.lib.awtextra.AbsoluteLayout) getContentPane().getLayout()).addLayoutComponent(c,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(x, y, width, -1));
+        getContentPane().revalidate();
+    }
+
+    // ----- reading the form -----
+    public String getPayee() {
+        Object item = jComboBox1.getEditor().getItem();
+        return item == null ? "" : item.toString().trim();
+    }
+
+    public String getAmountText() { return amountField.getText().trim(); }
+    public String getFrequency() { return frequency; }
+    public String getStartDateText() { return startField.getText().trim(); }
+    public String getEndDateText() { return endField.getText().trim(); }
+
+    // ----- listeners (the controller attaches its methods here) -----
+    public void onSave(Runnable action) { jButton1.addActionListener(e -> action.run()); }
+    public void onClose(Runnable action) { jButton2.addActionListener(e -> action.run()); }
+
+    /** The action receives the row (0 to 4) whose ON/OFF picture was clicked. */
+    public void onToggle(java.util.function.IntConsumer action) {
+        for (int i = 0; i < ROWS; i++) {
+            int row = i;
+            click(toggles[i], () -> action.accept(row));
+        }
+    }
+
+    /** Mouse wheel: used when there are more than five instructions. */
+    public void onScroll(java.util.function.IntConsumer action) {
+        getContentPane().addMouseWheelListener(e -> {
+            if (active_inst_panel.getBounds().contains(e.getPoint()) && e.getWheelRotation() != 0) {
+                action.accept(e.getWheelRotation() > 0 ? 1 : -1);
+            }
+        });
+    }
+
+    /** A sidebar entry, named as it is written on screen. The icon and the text both react. */
+    public void onSidebar(String item, Runnable action) {
+        javax.swing.JLabel[][] items = {
+            {bills, bills_icon}, {qr_pay, qr_icon}, {deposits, deposits_icon}, {cards, card_icon},
+            {statements, statement_icon}, {auto_pay, autopay_icon, active}, {fraud_alert, fraud_icon},
+            {security, security_icon}, {notifications, notif_icon}, {support, support_icon},
+            {locator, locator_icon}, {log_out, user_icon}};
+        for (javax.swing.JLabel[] parts : items) {
+            if (parts[0].getText().equals(item)) {
+                for (javax.swing.JLabel part : parts) {
+                    click(part, action);
+                }
+            }
+        }
+    }
+
+    // ----- showing information -----
+    public void setUserName(String fullName) {
+        String firstName = fullName.trim().split(" ")[0];
+        jLabel19.setText(firstName);
+        int width = Math.min(jLabel19.getPreferredSize().width, 300);
+        place(jLabel19, userNameRight - width, jLabel19.getY(), width);
+        jLabel18.setText(firstName.isEmpty() ? "" : firstName.substring(0, 1).toUpperCase());
+    }
+
+    /** Fills the drop-down but keeps whatever the user is typing. */
+    public void setPayees(String[] payees) {
+        String typed = getPayee();
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(payees));
+        jComboBox1.setSelectedItem(typed);
+        jComboBox1.getEditor().setItem(typed);
+    }
+
+    public void showRow(int row, String payee, String detail, String amountText, boolean on) {
+        names[row].setText(payee);
+        place(names[row], 360, 188 + row * 108, 210);        // long names end with "..."
+        details[row].setText(detail);
+        place(details[row], 360, 212 + row * 108, 210);
+        amounts[row].setText(amountText);
+        int width = amounts[row].getPreferredSize().width;
+        place(amounts[row], amountRight - width, 197 + row * 108, width);
+        toggles[row].setIcon(on ? onIcon : offIcon);
+        toggles[row].setToolTipText(on ? "On - click to turn off" : "Off - click to turn on");
+        for (javax.swing.JLabel part : rowParts[row]) {
+            part.setVisible(true);
+        }
+    }
+
+    public void hideRow(int row) {
+        for (javax.swing.JLabel part : rowParts[row]) {
+            part.setVisible(false);
+        }
+    }
+
+    /** Hides every row and shows a short message where the first row would be. */
+    public void showNoRows(String title, String hint) {
+        for (int i = 0; i < ROWS; i++) {
+            hideRow(i);
+        }
+        room_rent.setText(title);
+        place(room_rent, 300, 188, 400);
+        room_rent.setVisible(true);
+        date_1.setText(hint);
+        place(date_1, 300, 212, 400);
+        date_1.setVisible(true);
+    }
+
+    public void setSaveEnabled(boolean enabled) { jButton1.setEnabled(enabled); }
+
+    /** Clears the form and goes back to Monthly. */
+    public void resetForm() {
+        jComboBox1.setSelectedItem("");
+        jComboBox1.getEditor().setItem("");
+        amountField.setText("");
+        startField.setText("");
+        endField.setText("");
+        selectFrequency("MONTHLY");
+    }
+
+    public void showMessage(String message, String title, int type) {
+        javax.swing.JOptionPane.showMessageDialog(this, message, title, type);
     }
 
     /**

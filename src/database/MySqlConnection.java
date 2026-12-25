@@ -19,7 +19,7 @@ public class MySqlConnection implements DatabaseConnection {
         try {
             String database = "banking_application";
             String username = "root";
-            String password = "hello123";
+            String password = "Sneyash3000$";
 
             Connection connection = DriverManager.getConnection(
                 "jdbc:mysql://localhost:3306/" + database,
