@@ -28,23 +28,60 @@ public class Transaction_categorization extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        notification_button = new javax.swing.JButton();
         home_button = new javax.swing.JButton();
+        search_button = new javax.swing.JButton();
+        notification_button = new javax.swing.JButton();
+        eye_button = new javax.swing.JButton();
+        This_month_button = new javax.swing.JButton();
+        three_months_button = new javax.swing.JButton();
+        this_year_button = new javax.swing.JButton();
         bg = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        notification_button.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        notification_button.setBorderPainted(false);
-        notification_button.setContentAreaFilled(false);
-        getContentPane().add(notification_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 30, 30, 30));
-
+        home_button.setToolTipText("");
         home_button.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         home_button.setBorderPainted(false);
         home_button.setContentAreaFilled(false);
         home_button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        getContentPane().add(home_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 40, 40));
+        getContentPane().add(home_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 44, 44));
+
+        search_button.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        search_button.setBorderPainted(false);
+        search_button.setContentAreaFilled(false);
+        search_button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(search_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(1118, 24, 36, 36));
+
+        notification_button.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        notification_button.setBorderPainted(false);
+        notification_button.setContentAreaFilled(false);
+        notification_button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(notification_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(1166, 24, 36, 36));
+
+        eye_button.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        eye_button.setBorderPainted(false);
+        eye_button.setContentAreaFilled(false);
+        eye_button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(eye_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(1214, 24, 36, 36));
+
+        This_month_button.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        This_month_button.setBorderPainted(false);
+        This_month_button.setContentAreaFilled(false);
+        This_month_button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(This_month_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 100, 110, 36));
+
+        three_months_button.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        three_months_button.setBorderPainted(false);
+        three_months_button.setContentAreaFilled(false);
+        three_months_button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(three_months_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 100, 110, 36));
+
+        this_year_button.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        this_year_button.setBorderPainted(false);
+        this_year_button.setContentAreaFilled(false);
+        this_year_button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        getContentPane().add(this_year_button, new org.netbeans.lib.awtextra.AbsoluteConstraints(1140, 100, 100, 36));
 
         bg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Spending_Analysis 1.png"))); // NOI18N
         getContentPane().add(bg, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
@@ -78,8 +115,13 @@ public class Transaction_categorization extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton This_month_button;
     private javax.swing.JLabel bg;
+    private javax.swing.JButton eye_button;
     private javax.swing.JButton home_button;
     private javax.swing.JButton notification_button;
+    private javax.swing.JButton search_button;
+    private javax.swing.JButton this_year_button;
+    private javax.swing.JButton three_months_button;
     // End of variables declaration//GEN-END:variables
 }
