@@ -10,6 +10,8 @@ package view;
  */
 public class KYC_Verification1 extends javax.swing.JFrame {
     
+    private String idPath, selfiePath;
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(KYC_Verification1.class.getName());
 
     /**
@@ -28,11 +30,11 @@ public class KYC_Verification1 extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Documents = new javax.swing.JComboBox<>();
+        cmbDoc = new javax.swing.JComboBox<>();
         opening_account_text = new javax.swing.JLabel();
-        Input_name = new javax.swing.JTextField();
-        Input_email = new javax.swing.JTextField();
-        Input_phone_number = new javax.swing.JTextField();
+        txtName = new javax.swing.JTextField();
+        txtEmail = new javax.swing.JTextField();
+        txtPhone = new javax.swing.JTextField();
         bg_for_name = new javax.swing.JLabel();
         bg_for_email = new javax.swing.JLabel();
         bg_for_phone = new javax.swing.JLabel();
@@ -45,13 +47,13 @@ public class KYC_Verification1 extends javax.swing.JFrame {
         steps = new javax.swing.JLabel();
         login_button = new javax.swing.JButton();
         Login_bg = new javax.swing.JLabel();
-        Submit_buttom = new javax.swing.JButton();
+        btnSubmit = new javax.swing.JButton();
         Submit_bg = new javax.swing.JLabel();
         logo = new javax.swing.JLabel();
         Tick_Mark = new javax.swing.JCheckBox();
         Decoration_on_left = new javax.swing.JLabel();
-        Button_for_ID = new javax.swing.JButton();
-        Button_for_SELFIE = new javax.swing.JButton();
+        btnId = new javax.swing.JButton();
+        btnSelfie = new javax.swing.JButton();
         ID_UPLOAD = new javax.swing.JLabel();
         SELFIE_UPLOAD = new javax.swing.JLabel();
         register_card = new javax.swing.JLabel();
@@ -61,38 +63,38 @@ public class KYC_Verification1 extends javax.swing.JFrame {
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        Documents.setBackground(new java.awt.Color(238, 241, 246));
-        Documents.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
-        Documents.setForeground(new java.awt.Color(91, 103, 132));
-        Documents.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " Citizenship", " Passport", " National ID" }));
-        Documents.setBorder(null);
-        getContentPane().add(Documents, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 340, 516, 44));
+        cmbDoc.setBackground(new java.awt.Color(238, 241, 246));
+        cmbDoc.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        cmbDoc.setForeground(new java.awt.Color(91, 103, 132));
+        cmbDoc.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " Citizenship", " Passport", " National ID" }));
+        cmbDoc.setBorder(null);
+        getContentPane().add(cmbDoc, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 340, 516, 44));
 
         opening_account_text.setFont(new java.awt.Font("Plus Jakarta Sans", 1, 44)); // NOI18N
         opening_account_text.setForeground(new java.awt.Color(15, 27, 61));
         opening_account_text.setText("Open Your Account");
         getContentPane().add(opening_account_text, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 126, -1, -1));
 
-        Input_name.setBackground(new java.awt.Color(238, 241, 246));
-        Input_name.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
-        Input_name.setForeground(new java.awt.Color(91, 103, 132));
-        Input_name.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Input_name.addActionListener(this::Input_nameActionPerformed);
-        getContentPane().add(Input_name, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 180, 500, 44));
+        txtName.setBackground(new java.awt.Color(238, 241, 246));
+        txtName.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        txtName.setForeground(new java.awt.Color(91, 103, 132));
+        txtName.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        txtName.addActionListener(this::txtNameActionPerformed);
+        getContentPane().add(txtName, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 180, 500, 44));
 
-        Input_email.setBackground(new java.awt.Color(238, 241, 246));
-        Input_email.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
-        Input_email.setForeground(new java.awt.Color(91, 103, 132));
-        Input_email.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Input_email.addActionListener(this::Input_emailActionPerformed);
-        getContentPane().add(Input_email, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 260, 230, 44));
+        txtEmail.setBackground(new java.awt.Color(238, 241, 246));
+        txtEmail.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        txtEmail.setForeground(new java.awt.Color(91, 103, 132));
+        txtEmail.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        txtEmail.addActionListener(this::txtEmailActionPerformed);
+        getContentPane().add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 260, 230, 44));
 
-        Input_phone_number.setBackground(new java.awt.Color(238, 241, 246));
-        Input_phone_number.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
-        Input_phone_number.setForeground(new java.awt.Color(91, 103, 132));
-        Input_phone_number.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Input_phone_number.addActionListener(this::Input_phone_numberActionPerformed);
-        getContentPane().add(Input_phone_number, new org.netbeans.lib.awtextra.AbsoluteConstraints(948, 260, 230, 44));
+        txtPhone.setBackground(new java.awt.Color(238, 241, 246));
+        txtPhone.setFont(new java.awt.Font("Plus Jakarta Sans", 0, 14)); // NOI18N
+        txtPhone.setForeground(new java.awt.Color(91, 103, 132));
+        txtPhone.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        txtPhone.addActionListener(this::txtPhoneActionPerformed);
+        getContentPane().add(txtPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(948, 260, 230, 44));
 
         bg_for_name.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
         getContentPane().add(bg_for_name, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 180, -1, -1));
@@ -148,12 +150,13 @@ public class KYC_Verification1 extends javax.swing.JFrame {
         Login_bg.setText("Already registered? Log in");
         getContentPane().add(Login_bg, new org.netbeans.lib.awtextra.AbsoluteConstraints(847, 687, -1, -1));
 
-        Submit_buttom.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Submit_buttom.setBorderPainted(false);
-        Submit_buttom.setContentAreaFilled(false);
-        Submit_buttom.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        Submit_buttom.setFocusPainted(false);
-        getContentPane().add(Submit_buttom, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 608, 516, 48));
+        btnSubmit.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        btnSubmit.setBorderPainted(false);
+        btnSubmit.setContentAreaFilled(false);
+        btnSubmit.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnSubmit.setFocusPainted(false);
+        btnSubmit.addActionListener(this::btnSubmitActionPerformed);
+        getContentPane().add(btnSubmit, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 608, 516, 48));
 
         Submit_bg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/button-submit-for-verification.png"))); // NOI18N
         getContentPane().add(Submit_bg, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 608, -1, -1));
@@ -177,17 +180,19 @@ public class KYC_Verification1 extends javax.swing.JFrame {
         Decoration_on_left.setToolTipText("");
         getContentPane().add(Decoration_on_left, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 22, -1, -1));
 
-        Button_for_ID.setBorderPainted(false);
-        Button_for_ID.setContentAreaFilled(false);
-        Button_for_ID.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        Button_for_ID.setFocusPainted(false);
-        getContentPane().add(Button_for_ID, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 410, 250, 130));
+        btnId.setBorderPainted(false);
+        btnId.setContentAreaFilled(false);
+        btnId.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnId.setFocusPainted(false);
+        btnId.addActionListener(this::btnIdActionPerformed);
+        getContentPane().add(btnId, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 410, 250, 130));
 
-        Button_for_SELFIE.setBorderPainted(false);
-        Button_for_SELFIE.setContentAreaFilled(false);
-        Button_for_SELFIE.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        Button_for_SELFIE.setFocusPainted(false);
-        getContentPane().add(Button_for_SELFIE, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 410, 250, 130));
+        btnSelfie.setBorderPainted(false);
+        btnSelfie.setContentAreaFilled(false);
+        btnSelfie.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnSelfie.setFocusPainted(false);
+        btnSelfie.addActionListener(this::btnSelfieActionPerformed);
+        getContentPane().add(btnSelfie, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 410, 250, 130));
 
         ID_UPLOAD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/upload-id-document.png"))); // NOI18N
         getContentPane().add(ID_UPLOAD, new org.netbeans.lib.awtextra.AbsoluteConstraints(672, 410, -1, -1));
@@ -205,21 +210,51 @@ public class KYC_Verification1 extends javax.swing.JFrame {
         setBounds(0, 0, 1280, 800);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void Input_nameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Input_nameActionPerformed
-             Input_email.requestFocus();        // TODO add your handling code here:
-    }//GEN-LAST:event_Input_nameActionPerformed
+    private void txtNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNameActionPerformed
+             txtEmail.requestFocus();        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNameActionPerformed
 
-    private void Input_emailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Input_emailActionPerformed
-         Input_phone_number.requestFocus();        // TODO add your handling code here:
-    }//GEN-LAST:event_Input_emailActionPerformed
+    private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
+         txtPhone.requestFocus();        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEmailActionPerformed
 
-    private void Input_phone_numberActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Input_phone_numberActionPerformed
-             Documents.requestFocus();        // TODO add your handling code here:
-    }//GEN-LAST:event_Input_phone_numberActionPerformed
+    private void txtPhoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPhoneActionPerformed
+             cmbDoc.requestFocus();        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPhoneActionPerformed
 
     private void Tick_MarkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Tick_MarkActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Tick_MarkActionPerformed
+
+    private void btnIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIdActionPerformed
+        idPath = controller.RegisterController.chooseFile();
+        String path = controller.RegisterController.chooseFile();
+    if (path != null) {
+        idPath = path;
+        showUploaded(btnId, "ID added", path);
+    }
+    }//GEN-LAST:event_btnIdActionPerformed
+
+    private void btnSelfieActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSelfieActionPerformed
+        selfiePath = controller.RegisterController.chooseFile();
+        String path = controller.RegisterController.chooseFile();
+    if (path != null) {
+        selfiePath = path;
+        showUploaded(btnSelfie, "Selfie added", path);
+    }
+    }//GEN-LAST:event_btnSelfieActionPerformed
+private void showUploaded(javax.swing.JButton button, String text, String path) {
+    button.setText(text);
+    button.setToolTipText(new java.io.File(path).getName());
+    button.setForeground(new java.awt.Color(0, 128, 0));
+}
+    private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
+         javax.swing.JOptionPane.showMessageDialog(null, "Email read: [" + txtEmail.getText() + "]");
+        model.User u = new model.User(txtName.getText().trim(), txtEmail.getText().trim(),
+            txtPhone.getText().trim(), cmbDoc.getSelectedItem().toString(), idPath, selfiePath);
+        if (controller.RegisterController.register(u))
+            ((MainFrame) javax.swing.SwingUtilities.getWindowAncestor(this)).showScreen("QR Pay");
+    }//GEN-LAST:event_btnSubmitActionPerformed
 
     /**
      * @param args the command line arguments
@@ -248,22 +283,19 @@ public class KYC_Verification1 extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Bg;
-    private javax.swing.JButton Button_for_ID;
-    private javax.swing.JButton Button_for_SELFIE;
     private javax.swing.JLabel Decoration_on_left;
-    private javax.swing.JComboBox<String> Documents;
     private javax.swing.JLabel ID_UPLOAD;
-    private javax.swing.JTextField Input_email;
-    private javax.swing.JTextField Input_name;
-    private javax.swing.JTextField Input_phone_number;
     private javax.swing.JLabel Login_bg;
     private javax.swing.JLabel SELFIE_UPLOAD;
     private javax.swing.JLabel Submit_bg;
-    private javax.swing.JButton Submit_buttom;
     private javax.swing.JCheckBox Tick_Mark;
     private javax.swing.JLabel bg_for_email;
     private javax.swing.JLabel bg_for_name;
     private javax.swing.JLabel bg_for_phone;
+    private javax.swing.JButton btnId;
+    private javax.swing.JButton btnSelfie;
+    private javax.swing.JButton btnSubmit;
+    private javax.swing.JComboBox<String> cmbDoc;
     private javax.swing.JLabel document_type;
     private javax.swing.JLabel email_text;
     private javax.swing.JButton login_button;
@@ -273,6 +305,9 @@ public class KYC_Verification1 extends javax.swing.JFrame {
     private javax.swing.JLabel phone_number;
     private javax.swing.JLabel register_card;
     private javax.swing.JLabel steps;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtPhone;
     private javax.swing.JLabel upload_text;
     private javax.swing.JLabel verify_text;
     // End of variables declaration//GEN-END:variables

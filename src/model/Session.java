@@ -8,6 +8,5 @@ package model;
  *
  * @author DELL
  */
-public class Test {
+public class Session { public static int userId; }
     
-}
