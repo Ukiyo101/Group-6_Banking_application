@@ -53,6 +53,7 @@ public class FundTransfer extends javax.swing.JFrame {
         Continue.addActionListener(e -> doTransfer());
         Cancel.addActionListener(e -> clearForm());
         backtohome.addActionListener(e -> dispose());
+       jButton14.addActionListener(e -> searchBeneficiary());
     }
 
     /**
@@ -228,7 +229,6 @@ public class FundTransfer extends javax.swing.JFrame {
         Cancel.setForeground(new java.awt.Color(51, 102, 255));
         Cancel.setText("Cancel");
         Cancel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(51, 102, 255), 2, true));
-        Cancel.setContentAreaFilled(false);
         Cancel.setPreferredSize(new java.awt.Dimension(160, 48));
         Cancel.addActionListener(this::CancelActionPerformed);
 
@@ -623,7 +623,50 @@ public class FundTransfer extends javax.swing.JFrame {
         Enteraccountnumber.setText(account);
         Enteraccountnumber.setForeground(java.awt.Color.BLACK);
     }
+private void searchBeneficiary() {
 
+    String search = javax.swing.JOptionPane.showInputDialog(
+            this,
+            "Enter beneficiary name or account number:",
+            "Search Beneficiary",
+            javax.swing.JOptionPane.QUESTION_MESSAGE
+    );
+
+    if (search == null || search.trim().isEmpty()) {
+        return;
+    }
+
+    search = search.trim().toLowerCase();
+
+    if (AayushSharma.getText().toLowerCase().contains(search)
+            || jLabel4.getText().toLowerCase().contains(search)) {
+
+        selectBeneficiary(jLabel4.getText());
+
+    } else if (SitaThapa.getText().toLowerCase().contains(search)
+            || jLabel5.getText().toLowerCase().contains(search)) {
+
+        selectBeneficiary(jLabel5.getText());
+
+    } else if (RamKarki.getText().toLowerCase().contains(search)
+            || jLabel6.getText().toLowerCase().contains(search)) {
+
+        selectBeneficiary(jLabel6.getText());
+
+    } else if (MinaShrestha.getText().toLowerCase().contains(search)
+            || jLabel7.getText().toLowerCase().contains(search)) {
+
+        selectBeneficiary(jLabel7.getText());
+
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Beneficiary not found!",
+                "Search Result",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+}
     private void clearForm() {
         Enteraccountnumber.setText("Enter account number");
         Enteraccountnumber.setForeground(GRAY);

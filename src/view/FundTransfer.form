@@ -438,7 +438,6 @@
                 </LineBorder>
               </Border>
             </Property>
-            <Property name="contentAreaFilled" type="boolean" value="false"/>
             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
               <Dimension value="[160, 48]"/>
             </Property>
