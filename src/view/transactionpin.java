@@ -176,7 +176,8 @@ public class transactionpin extends javax.swing.JFrame {
         getContentPane().add(newpin3, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 240, 56, 56));
 
         newpin4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        getContentPane().add(newpin4, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 240, 56, 56));
+        newpin4.addActionListener(this::newpin4ActionPerformed);
+        getContentPane().add(newpin4, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 150, 56, 56));
 
         pin1.setBorder(null);
         pin1.setBorderPainted(false);
@@ -330,6 +331,10 @@ public class transactionpin extends javax.swing.JFrame {
     private void BillsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BillsbuttonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_BillsbuttonActionPerformed
+
+    private void newpin4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newpin4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_newpin4ActionPerformed
 
     /**
      * @param args the command line arguments

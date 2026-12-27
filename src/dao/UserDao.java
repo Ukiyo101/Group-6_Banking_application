@@ -2,87 +2,299 @@
 package dao;
 
 import database.MySqlConnection;
+import model.TransactionPinData;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import model.UserData;
-import controller.PasswordUtil;
 
-public class UserDao {
+import java.security.SecureRandom;
+import java.security.MessageDigest;
+import java.security.spec.KeySpec;
 
-    private final MySqlConnection database = new MySqlConnection();
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 
-    public boolean registerUser(UserData user) {
+import java.util.Base64;
 
-        String sql = "INSERT INTO users (username, email, password) "
-                + "VALUES (?, ?, ?)";
+public class TransactionPinDao {
 
-        String hashedPassword =
-                PasswordUtil.hashPassword(user.getPassword());
+    private final MySqlConnection database;
 
-        try (Connection connection = database.openConnection()) {
+    private static final int ITERATIONS = 210000;
+    private static final int KEY_LENGTH = 256;
 
-            if (connection == null) {
-                return false;
-            }
+    public TransactionPinDao() {
+        database = new MySqlConnection();
+    }
 
-            try (PreparedStatement statement =
-                    connection.prepareStatement(sql)) {
+    public boolean createTable() {
 
-                statement.setString(1, user.getUsername());
-                statement.setString(2, user.getEmail());
-                statement.setString(3, hashedPassword);
+        String sql = "CREATE TABLE IF NOT EXISTS transaction_pin_settings ("
+                + "account_id INT PRIMARY KEY, "
+                + "pin_hash VARCHAR(255) NOT NULL, "
+                + "pin_salt VARCHAR(100) NOT NULL, "
+                + "pin_limit INT NOT NULL DEFAULT 10000, "
+                + "qr_pin_required BOOLEAN NOT NULL DEFAULT TRUE, "
+                + "biometric_enabled BOOLEAN NOT NULL DEFAULT FALSE, "
+                + "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP "
+                + "ON UPDATE CURRENT_TIMESTAMP"
+                + ")";
 
-                return statement.executeUpdate() > 0;
-            }
+        try (Connection con = database.openConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.executeUpdate();
+            return true;
 
         } catch (SQLException e) {
-            System.out.println("Registration error: " + e.getMessage());
+            e.printStackTrace();
             return false;
         }
     }
 
-    public UserData loginUser(String email, String password) {
+    private String generateSalt() {
 
-        String sql = "SELECT user_id, username, email, password "
-                + "FROM users WHERE email = ?";
+        byte[] salt = new byte[16];
+        new SecureRandom().nextBytes(salt);
 
-        try (Connection connection = database.openConnection()) {
+        return Base64.getEncoder().encodeToString(salt);
+    }
 
-            if (connection == null) {
-                return null;
+    private String hashPin(String pin, String salt) throws Exception {
+
+        byte[] saltBytes = Base64.getDecoder().decode(salt);
+
+        PBEKeySpec spec = new PBEKeySpec(
+                pin.toCharArray(),
+                saltBytes,
+                ITERATIONS,
+                KEY_LENGTH
+        );
+
+        try {
+            SecretKeyFactory factory =
+                    SecretKeyFactory.getInstance(
+                            "PBKDF2WithHmacSHA256"
+                    );
+
+            byte[] hash = factory.generateSecret(spec).getEncoded();
+
+            return Base64.getEncoder().encodeToString(hash);
+
+        } finally {
+            spec.clearPassword();
+        }
+    }
+
+    public boolean savePin(TransactionPinData data) {
+
+        if (data == null || !data.isValid()) {
+            return false;
+        }
+
+        String sql = "INSERT INTO transaction_pin_settings "
+                + "(account_id, pin_hash, pin_salt, pin_limit, "
+                + "qr_pin_required, biometric_enabled) "
+                + "VALUES (?, ?, ?, ?, ?, ?) "
+                + "ON DUPLICATE KEY UPDATE "
+                + "pin_hash = VALUES(pin_hash), "
+                + "pin_salt = VALUES(pin_salt), "
+                + "pin_limit = VALUES(pin_limit), "
+                + "qr_pin_required = VALUES(qr_pin_required), "
+                + "biometric_enabled = VALUES(biometric_enabled)";
+
+        try {
+
+            String salt = generateSalt();
+            String hash = hashPin(data.getNewPin(), salt);
+
+            try (Connection con = database.openConnection();
+                 PreparedStatement ps = con.prepareStatement(sql)) {
+
+                ps.setInt(1, data.getAccountId());
+                ps.setString(2, hash);
+                ps.setString(3, salt);
+                ps.setInt(4, data.getPinLimit());
+                ps.setBoolean(5, data.isQrPinRequired());
+                ps.setBoolean(6, data.isBiometricEnabled());
+
+                return ps.executeUpdate() > 0;
             }
 
-            try (PreparedStatement statement =
-                    connection.prepareStatement(sql)) {
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
-                statement.setString(1, email);
+    public boolean hasPin(int accountId) {
 
-                try (ResultSet result = statement.executeQuery()) {
+        String sql = "SELECT account_id "
+                + "FROM transaction_pin_settings "
+                + "WHERE account_id = ?";
 
-                    if (result.next()) {
+        try (Connection con = database.openConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
 
-                        String storedPassword =
-                                result.getString("password");
+            ps.setInt(1, accountId);
 
-                        if (PasswordUtil.verifyPassword(
-                                password, storedPassword)) {
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
 
-                            return new UserData(
-                                    result.getInt("user_id"),
-                                    result.getString("username"),
-                                    result.getString("email")
-                            );
-                        }
-                    }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean verifyPin(int accountId, String enteredPin) {
+
+        if (accountId <= 0 || enteredPin == null
+                || !enteredPin.matches("\\d{4}")) {
+            return false;
+        }
+
+        String sql = "SELECT pin_hash, pin_salt "
+                + "FROM transaction_pin_settings "
+                + "WHERE account_id = ?";
+
+        try (Connection con = database.openConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, accountId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+
+                    String storedHash = rs.getString("pin_hash");
+                    String salt = rs.getString("pin_salt");
+
+                    String enteredHash = hashPin(enteredPin, salt);
+
+                    byte[] storedBytes =
+                            Base64.getDecoder().decode(storedHash);
+
+                    byte[] enteredBytes =
+                            Base64.getDecoder().decode(enteredHash);
+
+                    return MessageDigest.isEqual(
+                            storedBytes,
+                            enteredBytes
+                    );
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+    public boolean updateSettings(
+            int accountId,
+            int pinLimit,
+            boolean qrPinRequired,
+            boolean biometricEnabled) {
+
+        if (accountId <= 0
+                || pinLimit < 1000
+                || pinLimit > 100000) {
+            return false;
+        }
+
+        String sql = "UPDATE transaction_pin_settings "
+                + "SET pin_limit = ?, "
+                + "qr_pin_required = ?, "
+                + "biometric_enabled = ? "
+                + "WHERE account_id = ?";
+
+        try (Connection con = database.openConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, pinLimit);
+            ps.setBoolean(2, qrPinRequired);
+            ps.setBoolean(3, biometricEnabled);
+            ps.setInt(4, accountId);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public int getPinLimit(int accountId) {
+
+        String sql = "SELECT pin_limit "
+                + "FROM transaction_pin_settings "
+                + "WHERE account_id = ?";
+
+        try (Connection con = database.openConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, accountId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getInt("pin_limit");
                 }
             }
 
         } catch (SQLException e) {
-            System.out.println("Login error: " + e.getMessage());
+            e.printStackTrace();
         }
 
-        return null;
+        return 10000;
+    }
+
+    public boolean isQrPinRequired(int accountId) {
+
+        return getBooleanSetting(accountId, "qr_pin_required");
+    }
+
+    public boolean isBiometricEnabled(int accountId) {
+
+        return getBooleanSetting(accountId, "biometric_enabled");
+    }
+
+    private boolean getBooleanSetting(int accountId, String column) {
+
+        if (accountId <= 0) {
+            return false;
+        }
+
+        if (!column.equals("qr_pin_required")
+                && !column.equals("biometric_enabled")) {
+            return false;
+        }
+
+        String sql = "SELECT " + column
+                + " FROM transaction_pin_settings "
+                + "WHERE account_id = ?";
+
+        try (Connection con = database.openConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, accountId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getBoolean(column);
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 }

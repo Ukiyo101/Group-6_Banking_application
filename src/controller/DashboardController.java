@@ -2,14 +2,19 @@
 package controller;
 
 import dao.AccountDao;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.regex.Pattern;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import view.Dashboardforusers;
 import view.FundTransfer;
+import view.transactionpin;
 import model.AccountData;
 
 public class DashboardController {
@@ -33,6 +38,7 @@ public class DashboardController {
         setupTransactionTable();
         loadAccountBalance();
         loadTransactionHistory();
+        setupTransactionPinButton();
     }
 
     private void setupTransactionTable() {
@@ -114,6 +120,73 @@ public class DashboardController {
         FundTransfer transfer = new FundTransfer();
         transfer.setLocationRelativeTo(view);
         transfer.setVisible(true);
+    }
+
+    public void openTransactionPin() {
+
+        if (userId <= 0) {
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Unable to open Transaction PIN. User account was not found."
+            );
+            return;
+        }
+
+        transactionpin pinView = new transactionpin();
+
+        new TransactionPinController(pinView, userId);
+
+        pinView.setDefaultCloseOperation(
+                transactionpin.DISPOSE_ON_CLOSE
+        );
+
+        pinView.setLocationRelativeTo(view);
+
+        pinView.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                view.setVisible(true);
+            }
+        });
+
+        view.setVisible(false);
+        pinView.setVisible(true);
+    }
+
+    private void setupTransactionPinButton() {
+
+        String[] possibleButtonNames = {
+            "transactionpinbutton",
+            "transactionPinButton",
+            "transactionPINButton",
+            "securitybutton",
+            "pinbutton"
+        };
+
+        for (String buttonName : possibleButtonNames) {
+
+            try {
+                Field field = view.getClass().getDeclaredField(buttonName);
+                field.setAccessible(true);
+
+                Object component = field.get(view);
+
+                if (component instanceof JButton) {
+                    JButton button = (JButton) component;
+
+                    button.addActionListener(e -> openTransactionPin());
+                    return;
+                }
+
+            } catch (NoSuchFieldException e) {
+            } catch (IllegalAccessException e) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Unable to connect the Transaction PIN button."
+                );
+                return;
+            }
+        }
     }
 
     public void openLoan() {
